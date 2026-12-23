@@ -1,0 +1,747 @@
+[
+  {
+    "id": "original-F33-0001",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "基礎模型在預訓練階段，通常怎麼從大量文字中學習？",
+    "options": [
+      {
+        "id": "A",
+        "text": "由人員替每一段文字標上正確答案後再學習"
+      },
+      {
+        "id": "B",
+        "text": "依使用者對回應的評分，調整回答的語氣"
+      },
+      {
+        "id": "C",
+        "text": "回答問題前，先到外部資料庫找出相關文字"
+      },
+      {
+        "id": "D",
+        "text": "從未標註的資料本身產生學習目標，不靠人工標註"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "預訓練多半使用未標註資料，以自監督式學習進行。",
+      "correctRationale": "模型可以利用資料本身當答案，例如預測被遮住的文字。因此能使用極大量的資料，而不必逐筆標註。",
+      "optionRationales": {
+        "A": "這是監督式學習的做法，預訓練的資料量太大，難以逐筆人工標註。",
+        "B": "這比較接近 RLHF，通常在預訓練之後進行。",
+        "C": "這是 RAG 的檢索步驟，不會訓練模型。",
+        "D": "正確。這就是自監督式學習，學習目標來自資料本身。"
+      },
+      "commonTrap": "看到「訓練」不要馬上想到「標註」。需要標註的通常是後面的監督式微調。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "訓練基礎模型的關鍵階段",
+    "sources": [
+      {
+        "title": "AWS: What are Foundation Models?",
+        "url": "https://aws.amazon.com/what-is/foundation-models/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "預訓練"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0002",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊拿一個已能辨識一般商品的模型，再用少量資料訓練它辨識自家的新產品，而不是從零開始。這是運用哪一個觀念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "遷移學習"
+      },
+      {
+        "id": "B",
+        "text": "提示工程"
+      },
+      {
+        "id": "C",
+        "text": "資料增強"
+      },
+      {
+        "id": "D",
+        "text": "從頭預訓練"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "把模型已學會的能力用在相關的新任務，就是遷移學習。",
+      "correctRationale": "模型已經學會辨識商品的基本特徵，只要再學新產品的差異，所以需要的資料、時間與運算都比較少。",
+      "optionRationales": {
+        "A": "正確。以現有模型為起點，再適應相關的新任務。",
+        "B": "提示工程只改變輸入，不會訓練模型。",
+        "C": "資料增強是產生更多訓練資料，題目強調的是沿用現有模型的能力。",
+        "D": "從頭預訓練沒有起點模型，和題目的做法相反。"
+      },
+      "commonTrap": "遷移學習是大觀念，微調是常見的實現方式。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "微調的方法怎麼選",
+    "sources": [
+      {
+        "title": "AWS: What is transfer learning?",
+        "url": "https://aws.amazon.com/what-is/transfer-learning/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "遷移學習"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0003",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家律師事務所有大量內部法律文件，但沒有任何標註或問答配對。通用模型常誤解專業用語，事務所希望模型本身更熟悉這個領域。哪一種訓練方式最符合現有資料與目標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "指令微調"
+      },
+      {
+        "id": "B",
+        "text": "模型蒸餾"
+      },
+      {
+        "id": "C",
+        "text": "持續預訓練"
+      },
+      {
+        "id": "D",
+        "text": "從頭預訓練"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "有大量未標註的領域文件，又想加深領域能力，適合持續預訓練。",
+      "correctRationale": "持續預訓練從現有模型出發，用未標註的領域資料繼續訓練，讓模型更熟悉該領域的用語與內容。",
+      "optionRationales": {
+        "A": "需要成對的指示與理想回應，事務所沒有這種資料。",
+        "B": "目的是把大模型的能力轉給小模型，這裡沒有縮小模型的需求。",
+        "C": "正確。資料未標註、數量多，目標是熟悉領域。",
+        "D": "從零開始需要更多資料與運算，現有模型已經可以當起點。"
+      },
+      "commonTrap": "先看手上有什麼資料：只有文件想到持續預訓練，有「指示與回應」才想到指令微調。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "微調的方法怎麼選",
+    "sources": [
+      {
+        "title": "Generative AI Lens: Select and customize the appropriate model for your use case",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Decision Guides: Choosing a generative AI service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "持續預訓練"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0004",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊整理了兩千組資料，每一組都有一句工作指示，以及專家寫好的理想回應。他們要用這些資料訓練模型，讓模型更穩定地依指示完成任務。這是哪一種方法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "持續預訓練"
+      },
+      {
+        "id": "B",
+        "text": "指令微調"
+      },
+      {
+        "id": "C",
+        "text": "少樣本提示"
+      },
+      {
+        "id": "D",
+        "text": "檢索增強生成"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "用成對的指示與回應訓練模型，就是指令微調。",
+      "correctRationale": "每一組資料都示範「收到這個指示，應該怎麼回應」。訓練會調整模型參數，讓模型更會依照指示做事。",
+      "optionRationales": {
+        "A": "使用的是未標註的領域文字，不是指示與回應的配對。",
+        "B": "正確。資料的形式與訓練目的都符合指令微調。",
+        "C": "範例只放在提示中，不會拿來訓練模型。",
+        "D": "是在回答前查資料，不會改變模型參數。"
+      },
+      "commonTrap": "少樣本提示和指令微調都用範例。差別在範例是「放進提示」還是「拿來訓練」。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "微調的方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon SageMaker AI Developer Guide: Fine-tune an LLM using prompt instructions",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "指令微調"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0005",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "在人類回饋強化學習（RLHF）中，獎勵模型（Reward model）的作用是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把大型文件切成區塊並轉成向量"
+      },
+      {
+        "id": "B",
+        "text": "把教師模型的知識轉給學生模型"
+      },
+      {
+        "id": "C",
+        "text": "過濾使用者輸入中的惡意指令"
+      },
+      {
+        "id": "D",
+        "text": "預測人員會替某個回應打幾分"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "獎勵模型從人的偏好中學習，用來估計回應有多符合人的喜好。",
+      "correctRationale": "人員先比較多個回應的好壞，獎勵模型學會這些偏好後，就能替新的回應打分數，引導語言模型往高分的方向改進。",
+      "optionRationales": {
+        "A": "這是 RAG 準備資料的步驟。",
+        "B": "這是模型蒸餾的目的。",
+        "C": "這是輸入檢查或護欄的工作。",
+        "D": "正確。它代替人員大量評分，讓訓練得以持續進行。"
+      },
+      "commonTrap": "人員不是逐一批改每次訓練，而是先提供偏好資料，讓獎勵模型學會怎麼評分。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "RLHF：用人的回饋訓練",
+    "sources": [
+      {
+        "title": "AWS: What is RLHF?",
+        "url": "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RLHF"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0006",
+    "domain": "F3",
+    "task": "F33",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司準備用過去五年的客服對話微調模型。檢查後發現內容有重複、部分答案已經過時，還有客戶的電話與地址。訓練之前，下列哪些處理最合適？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "全部保留，用更多資料抵銷錯誤的內容"
+      },
+      {
+        "id": "B",
+        "text": "移除重複、過時與錯誤的對話"
+      },
+      {
+        "id": "C",
+        "text": "先完成訓練，再視情況處理有問題的資料"
+      },
+      {
+        "id": "D",
+        "text": "移除或遮蔽電話與地址等個人資料"
+      },
+      {
+        "id": "E",
+        "text": "把過時答案留下，並調高 temperature"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "訓練前先清除不良內容，並處理個人資料。",
+      "correctRationale": "模型會從訓練資料中學習，錯誤的內容會變成錯誤的回答，個資也可能在回應中外流，所以都要在訓練前處理。",
+      "optionRationales": {
+        "A": "錯誤與重複的資料不會因為量多而抵銷，反而會被模型學起來。",
+        "B": "正確。資料篩選能提高品質，讓模型學到現行的做法。",
+        "C": "學進模型的內容很難單獨移除，事後處理的代價更高。",
+        "D": "正確。先移除個資，可以降低隱私外洩的風險。",
+        "E": "temperature 是推論參數，無法修正訓練資料的錯誤。"
+      },
+      "commonTrap": "資料的問題要在訓練之前解決。訓練之後才發現，往往得重新訓練。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "微調資料怎麼準備",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Data lifecycle in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Prescriptive Guidance: Data security considerations for generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料篩選"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0007",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "微調後的摘要模型，用留下的測試資料評估時表現很好。訓練與測試資料都來自正式公文，但上線後使用者送來的多半是口語的會議逐字稿，摘要品質明顯變差。最可能的原因是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "訓練資料缺乏代表性，沒有涵蓋實際的輸入"
+      },
+      {
+        "id": "B",
+        "text": "訓練資料的筆數過多，模型因此無法收斂"
+      },
+      {
+        "id": "C",
+        "text": "上線後的回應長度上限，改變了模型參數"
+      },
+      {
+        "id": "D",
+        "text": "測試資料沒有加入訓練，所以評估分數偏高"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "訓練與測試資料都和實際使用情況不同，問題出在代表性。",
+      "correctRationale": "測試資料和訓練資料一樣是公文，所以分數只能說明模型擅長處理公文。要改善，應該加入會議逐字稿來訓練與測試。",
+      "optionRationales": {
+        "A": "正確。資料沒有反映上線後真正會遇到的內容。",
+        "B": "題目沒有提到筆數過多，而且模型處理公文時表現很好。",
+        "C": "回應長度上限是推論參數，不會改變模型參數。",
+        "D": "測試資料本來就不該參與訓練，真正的問題是它和實際輸入不同。"
+      },
+      "commonTrap": "測試分數高，不代表上線就好。測試資料也必須像真實的使用情況。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "微調資料怎麼準備",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Data lifecycle in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Decision Guides: Choosing a generative AI service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "代表性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0008",
+    "domain": "F3",
+    "task": "F33",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "三位人員替客訴標註「急件」或「一般」，抽查時發現相似的客訴常被標成不同結果。下列哪些做法最能改善標註品質？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "請最快完成的人員負責全部標註"
+      },
+      {
+        "id": "B",
+        "text": "刪除被標為急件的客訴資料"
+      },
+      {
+        "id": "C",
+        "text": "訂出急件的明確定義並附上範例"
+      },
+      {
+        "id": "D",
+        "text": "讓標註較少的類別維持較寬鬆的標準"
+      },
+      {
+        "id": "E",
+        "text": "由多人標註同一筆，再整合成一個結果"
+      }
+    ],
+    "correctOptionIds": [
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "用清楚的標準減少判斷差異，再用多人標註找出並整合不同意見。",
+      "correctRationale": "相似的客訴得到不同答案，代表每個人的標準不一。明確定義可以統一判斷，多人標註則能降低單一人員判斷錯誤的影響。",
+      "optionRationales": {
+        "A": "速度快不代表標得準，也沒有解決標準不清楚的問題。",
+        "B": "會失去重要的類別，模型就學不到怎麼辨認急件。",
+        "C": "正確。有共同的定義與範例，不同人的判斷才會接近。",
+        "D": "同一批資料使用不同標準，會讓標註更不一致。",
+        "E": "正確。整合多人的結果可以提高正確性，但標註成本也會增加。"
+      },
+      "commonTrap": "標註不一致時，先檢查標準寫得清不清楚，而不是急著增加資料量。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "微調資料怎麼準備",
+    "sources": [
+      {
+        "title": "Amazon SageMaker AI Developer Guide: Annotation consolidation",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-annotation-consolidation.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Decision Guides: Choosing a generative AI service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Labeling - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/labeling.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "標註"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0009",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊要微調模型來撰寫產品規格說明。手上有八百筆由專家審過的範例，另有二十萬筆從網路蒐集、內容雜亂且未經檢查的文字。第一次微調最適合怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只用網路文字，因為筆數多，模型學得比較完整"
+      },
+      {
+        "id": "B",
+        "text": "把兩者直接合併，讓模型自行判斷哪些內容正確"
+      },
+      {
+        "id": "C",
+        "text": "先用專家審過的範例訓練並評估，不足再擴充"
+      },
+      {
+        "id": "D",
+        "text": "兩者都不用，改以大量資料從頭預訓練新模型"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "微調重視品質，先用乾淨又相關的資料，評估後再決定是否增加。",
+      "correctRationale": "微調所需的資料通常遠少於預訓練。先用高品質的範例建立基準，再依評估結果補充，才知道新增的資料有沒有幫助。",
+      "optionRationales": {
+        "A": "內容雜亂又未經檢查，模型可能學到錯誤或無關的寫法。",
+        "B": "模型不會自動分辨訓練資料的對錯，會把錯誤一起學起來。",
+        "C": "正確。先確保品質，再依評估結果逐步擴充。",
+        "D": "成本高出許多，而且現有模型加上微調就可能達成目標。"
+      },
+      "commonTrap": "「更多資料」只有在資料正確、相關時才有幫助。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "微調資料怎麼準備",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Data lifecycle in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Decision Guides: Choosing a generative AI service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料數量",
+      "資料品質"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0010",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "稽核人員詢問微調模型用了哪些資料、是否有權使用，以及誰改過內容，團隊卻答不出來。下次準備資料時，最該優先補強哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "資料治理：記錄來源與版本，並控管使用與修改權限"
+      },
+      {
+        "id": "B",
+        "text": "資料增強：用現有的內容，合成更多樣的訓練資料"
+      },
+      {
+        "id": "C",
+        "text": "推論參數：記錄 temperature 與回應長度上限的設定"
+      },
+      {
+        "id": "D",
+        "text": "模型大小：改用參數較多的模型，提高回答的品質"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "來源、使用權、版本與存取控管，都屬於資料治理。",
+      "correctRationale": "有完整的紀錄與權限控管，才能說明模型用過哪些資料，也能在發現問題時追查原因。",
+      "optionRationales": {
+        "A": "正確。直接回應稽核人員提出的三個問題。",
+        "B": "可以增加資料量，但無法說明原始資料的來源與使用權。",
+        "C": "推論設定值得記錄，但和訓練資料的來源無關。",
+        "D": "換更大的模型，仍然無法交代資料從哪裡來。"
+      },
+      "commonTrap": "治理不是訓練完才補的文件，要從收集資料時就開始記錄。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "微調資料怎麼準備",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Data security considerations for generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料治理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0011",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "微調模型時，為什麼要留下一部分資料不參與訓練？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用來減少模型上線後的輸入 token"
+      },
+      {
+        "id": "B",
+        "text": "用來檢查模型面對新資料的表現"
+      },
+      {
+        "id": "C",
+        "text": "用來當作模型回答時的檢索來源"
+      },
+      {
+        "id": "D",
+        "text": "用來讓模型在回答前先逐步推理"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "用沒看過的資料評估，才能知道模型是否真的學會。",
+      "correctRationale": "模型可能只是記住訓練過的內容。保留的資料能模擬上線後的新輸入，讓評估結果比較可信。",
+      "optionRationales": {
+        "A": "輸入 token 取決於提示的長度，和是否保留資料無關。",
+        "B": "正確。如果只用訓練過的資料測試，分數可能過於樂觀。",
+        "C": "當作檢索來源是 RAG 的做法，不是保留資料的目的。",
+        "D": "逐步推理屬於提示技巧，和資料分割無關。"
+      },
+      "commonTrap": "保留的資料一旦拿去訓練，就不能再用來公平地評估模型。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "practical",
+    "lessonSection": "微調資料怎麼準備",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Data lifecycle in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "評估資料"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F33-0012",
+    "domain": "F3",
+    "task": "F33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊想在 Amazon Bedrock 客製化模型，改善排班建議。他們很難寫出每一題的標準答案，但能用程式依人力、工時與成本替建議自動評分。哪一種方法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "監督式微調"
+      },
+      {
+        "id": "B",
+        "text": "提示快取"
+      },
+      {
+        "id": "C",
+        "text": "模型蒸餾"
+      },
+      {
+        "id": "D",
+        "text": "強化微調"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "沒有標準答案，但能自動評分，適合用獎勵函數進行強化微調。",
+      "correctRationale": "強化微調讓模型產生回應，再由獎勵函數評分，模型逐步往高分的方向學習，不必準備成對的標註資料。",
+      "optionRationales": {
+        "A": "需要成對的輸入與理想答案，正是團隊難以準備的資料。",
+        "B": "可以降低重複內容的延遲與成本，但不會訓練模型。",
+        "C": "需要一個已經做得好的教師模型，目的是得到較小的模型。",
+        "D": "正確。評分規則可以寫成獎勵函數，符合現有的條件。"
+      },
+      "commonTrap": "「有標準答案」用監督式微調，「有評分方法」用強化微調。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "微調的方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Customize a model with reinforcement fine-tuning",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "強化微調",
+      "Amazon Bedrock"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

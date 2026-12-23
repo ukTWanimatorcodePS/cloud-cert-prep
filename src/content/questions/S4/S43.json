@@ -1,0 +1,657 @@
+[
+  {
+    "id": "original-S43-0001",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某新創公司即將推出使用 Amazon DynamoDB 的應用程式。流量無法預測，可能連續數小時沒有請求，也可能突然暴增。團隊不想規劃容量，也不想為閒置的讀寫容量付費。應選擇哪種設定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "隨需（on-demand）容量模式"
+      },
+      {
+        "id": "B",
+        "text": "佈建（provisioned）容量模式，依尖峰設定容量"
+      },
+      {
+        "id": "C",
+        "text": "佈建（provisioned）容量模式，加購保留容量"
+      },
+      {
+        "id": "D",
+        "text": "Standard-IA 資料表類別搭配固定佈建容量"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "流量難預測又常閒置，選 DynamoDB 隨需模式。",
+      "correctRationale": "隨需模式按請求付費，流量暴增時自動擴展，閒置時不收讀寫費，也不需要容量規劃，正好對應題目的三個條件。",
+      "optionRationales": {
+        "A": "正確。它依實際的讀寫請求計費並自動擴展，沒有請求時就沒有讀寫費，也不必規劃容量。",
+        "B": "沒有請求時，依尖峰訂下的容量仍會按小時計費。",
+        "C": "這是用長期承諾換折扣，適合穩定可預測的流量。",
+        "D": "這個類別降低的是存放費，讀寫費反而較高，也沒有解決容量閒置的問題。"
+      },
+      "commonTrap": "以為先訂好容量比較便宜。佈建容量沒用完也要付費。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "3. Amazon DynamoDB 的容量模式",
+    "sources": [
+      {
+        "title": "DynamoDB throughput capacity",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon DynamoDB",
+      "容量模式"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0002",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某支付平台的 DynamoDB 資料表已運作兩年，使用 Standard 資料表類別。每秒讀寫量全天幾乎固定，預估未來三年也不會明顯改變，資料不需要複寫到其他區域。目前使用隨需模式。要把讀寫費用降到最低，應如何調整？",
+    "options": [
+      {
+        "id": "A",
+        "text": "維持隨需模式，並為資料表設定最大輸送量"
+      },
+      {
+        "id": "B",
+        "text": "維持隨需模式，並加購三年期保留容量"
+      },
+      {
+        "id": "C",
+        "text": "改用佈建模式，並加購三年期保留容量"
+      },
+      {
+        "id": "D",
+        "text": "改用 Standard-IA 類別，並加購三年期保留容量"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "長期穩定的流量，用佈建模式加保留容量。",
+      "correctRationale": "佈建模式按訂下的容量計費，流量固定時幾乎不會浪費。再用三年期保留容量涵蓋穩定用量，可以取得較深的折扣。保留容量只適用 Standard 類別的佈建容量。",
+      "optionRationales": {
+        "A": "最大輸送量可以限制意外超支，但不會降低穩定用量的單價。",
+        "B": "保留容量不適用於隨需模式。",
+        "C": "正確。流量穩定，佈建的容量幾乎都會用到；三年承諾再進一步降低單價。",
+        "D": "這個類別的讀寫費較高，而且不能使用保留容量。"
+      },
+      "commonTrap": "忽略保留容量的適用條件，以為它也能搭配隨需模式或 Standard-IA。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "3. Amazon DynamoDB 的容量模式",
+    "sources": [
+      {
+        "title": "DynamoDB reserved capacity",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/reserved-capacity.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "DynamoDB provisioned capacity mode",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon DynamoDB",
+      "保留容量"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0003",
+    "domain": "S4",
+    "task": "S43",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司把稽核紀錄存在 DynamoDB 隨需資料表，已累積數十 TB。紀錄寫入後很少讀取，帳單中八成是儲存費。每筆紀錄滿一年後就不再需要，晚幾天刪除也可以。哪兩項調整最能降低費用，又不必自行維護刪除程式？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "在資料表前加上 DynamoDB Accelerator（DAX）"
+      },
+      {
+        "id": "B",
+        "text": "把資料表改為 Standard-IA 類別"
+      },
+      {
+        "id": "C",
+        "text": "每月執行程式掃描全表，再逐筆刪除過期紀錄"
+      },
+      {
+        "id": "D",
+        "text": "把隨需模式改為依尖峰設定的佈建模式"
+      },
+      {
+        "id": "E",
+        "text": "為每筆紀錄設定存留時間（TTL）"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "很少讀寫的大表用 Standard-IA，過期資料用 TTL 自動刪除。",
+      "correctRationale": "主要費用是儲存，所以從兩方面處理：Standard-IA 降低每 GB 的存放費，TTL 減少存放的資料量。TTL 通常在到期後幾天內刪除，符合題目可接受的時間。",
+      "optionRationales": {
+        "A": "DAX 用來加速重複讀取，這些紀錄很少讀取，加上它只會增加費用。",
+        "B": "正確。儲存費占大部分、讀寫很少時，這個類別較低的存放費能抵過較高的讀寫費。",
+        "C": "掃描與刪除都會消耗讀寫費用，還要自行維護程式。",
+        "D": "讀寫費只占小部分，這項調整沒有處理主要的儲存費。",
+        "E": "正確。過期紀錄會自動刪除，不消耗寫入容量，也不必自己寫程式。"
+      },
+      "commonTrap": "看到 DynamoDB 費用高就先調整讀寫容量，沒有先看帳單的主要項目。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "3. Amazon DynamoDB 的容量模式",
+    "sources": [
+      {
+        "title": "Evaluate your DynamoDB table class selection",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableClass.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Using time to live (TTL) in DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon DynamoDB",
+      "TTL",
+      "Standard-IA"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0004",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司有 20 個內部工具，各自使用一個 PostgreSQL 相容的關聯式資料庫。每個工具一週只用幾次，時間不固定，使用時負載也時高時低。使用者可以接受第一次連線多等一會兒。哪個方案的運算費用與維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每個工具使用一台小型的 Aurora 佈建執行個體，並購買 Reserved Instances"
+      },
+      {
+        "id": "B",
+        "text": "每個工具使用 Amazon RDS，平時停止，需要時由人員手動啟動"
+      },
+      {
+        "id": "C",
+        "text": "每個工具使用 Aurora 佈建叢集，並加上一個讀取複本分攤負載"
+      },
+      {
+        "id": "D",
+        "text": "每個工具使用 Aurora Serverless，並把最低容量設為 0"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "偶爾使用、能等恢復的關聯式資料庫，用 Aurora Serverless 自動暫停。",
+      "correctRationale": "最低容量設為 0 個 ACU 後，資料庫在沒有使用者連線一段時間後會暫停，期間只付儲存等費用。連線時自動恢復，再隨負載增減容量，不需要人員開關。",
+      "optionRationales": {
+        "A": "單價有折扣，但資料庫大部分時間閒置，承諾的時數都浪費了。",
+        "B": "停滿七天會自動啟動，而且使用時間不固定，手動開關的負擔很高。",
+        "C": "主要問題是閒置，加上複本會讓執行個體費用倍增。",
+        "D": "正確。閒置後自動暫停，不收執行個體費；有連線時自動恢復，並隨負載調整容量。"
+      },
+      "commonTrap": "以為購買長期折扣就能解決閒置。沒有用到的時數，再便宜也是浪費。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "4. Amazon Aurora 與無伺服器資料庫",
+    "sources": [
+      {
+        "title": "Scaling to Zero ACUs with automatic pause and resume for Aurora serverless",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Using Aurora serverless",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Aurora",
+      "無伺服器"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0005",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某電商網站的 Amazon RDS for MySQL 讀取負載過高。分析發現九成查詢都在讀同一批熱門商品，約占商品總數的 2%；商品資訊晚五分鐘更新可以接受。團隊能修改應用程式，希望以最低費用減輕資料庫負載。應採用哪個做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "新增三個讀取複本，把查詢平均分散到各複本"
+      },
+      {
+        "id": "B",
+        "text": "使用小型 ElastiCache 快取，採延遲載入並設定存留時間"
+      },
+      {
+        "id": "C",
+        "text": "使用 ElastiCache 快取，啟動時預先載入全部商品資料"
+      },
+      {
+        "id": "D",
+        "text": "把資料庫執行個體升級為大兩級的規格"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "反覆讀取少量熱門資料，用延遲載入的快取最省。",
+      "correctRationale": "延遲載入在快取查不到時才向資料庫讀取，再存進快取，因此只保存真正被讀過的資料。熱門商品只占 2%，小型快取就能擋下大部分查詢，資料庫不必放大。設定存留時間可以控制資料過期。",
+      "optionRationales": {
+        "A": "每個複本都是一台按時計費的完整資料庫，只為了重複讀取少量熱門資料並不划算。",
+        "B": "正確。只有實際被查詢的商品才會放進快取，容量需求小；五分鐘的存留時間也符合可接受的延遲。",
+        "C": "98% 的商品很少被讀取，載入全部資料需要更大的快取容量。",
+        "D": "每小時費用大幅增加，仍然在重複執行相同的查詢。"
+      },
+      "commonTrap": "看到讀取負載高就加讀取複本。重複讀同一批資料時，快取通常較省。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 快取、讀取複本與連線代理",
+    "sources": [
+      {
+        "title": "Caching strategies",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Working with DB instance read replicas",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon ElastiCache",
+      "快取策略"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0006",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司的 Amazon RDS 資料庫要能還原到最近 14 天內的任一時間點。法規另要求保存每年年底的資料 7 年，這些資料只供稽核人員偶爾以 SQL 查詢，不需要還原成資料庫。哪個政策最具成本效益？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把自動備份的保留期限設為 7 年"
+      },
+      {
+        "id": "B",
+        "text": "自動備份保留 14 天，每天另建手動快照並保存 7 年"
+      },
+      {
+        "id": "C",
+        "text": "自動備份保留 14 天，另保留一個讀取複本 7 年"
+      },
+      {
+        "id": "D",
+        "text": "自動備份保留 14 天，每年把年底快照匯出到 Amazon S3"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "短期還原靠自動備份，只供查詢的長期資料匯出到 S3。",
+      "correctRationale": "兩項需求要分開處理。14 天在自動備份的範圍內。年度資料只要能查詢，不必還原，因此匯出成 Parquet 放在 Amazon S3，不需要維持資料庫，也不必用資料庫快照保存。",
+      "optionRationales": {
+        "A": "自動備份最多保留 35 天，無法設為 7 年。",
+        "B": "法規只要求每年一份，每天的快照保存 7 年會累積大量備份費。",
+        "C": "讀取複本會跟著來源變動，不能保存年底當時的資料，還要持續支付執行個體費。",
+        "D": "正確。短期還原由自動備份負責；年度資料以壓縮的 Parquet 存放在 S3，可用 Amazon Athena 查詢，並轉到低價儲存類別。"
+      },
+      "commonTrap": "用同一種備份滿足所有需求。保留越久、頻率越高，費用越高，應以法規要求為準。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "6. 備份與保留政策",
+    "sources": [
+      {
+        "title": "Exporting DB snapshot data to Amazon S3 for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ExportSnapshot.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Backup retention period",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon RDS",
+      "備份",
+      "保留政策"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0007",
+    "domain": "S4",
+    "task": "S43",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司想停用地端 Oracle 資料庫以節省授權費，改用 Amazon Aurora PostgreSQL。資料庫有大量預存程序，搬遷期間業務仍要持續寫入，切換時的停機要盡量短。哪兩項做法應一起使用？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 DMS Schema Conversion 評估並轉換結構與程式碼"
+      },
+      {
+        "id": "B",
+        "text": "用 AWS DMS 的同質資料遷移直接搬移"
+      },
+      {
+        "id": "C",
+        "text": "用 Oracle 備份檔直接還原到 Aurora PostgreSQL"
+      },
+      {
+        "id": "D",
+        "text": "用 AWS DMS 載入既有資料，並持續複寫變更"
+      },
+      {
+        "id": "E",
+        "text": "在 Aurora 建立地端 Oracle 的讀取複本，再提升為主要資料庫"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "異質遷移要先轉換結構，再用 AWS DMS 搬資料並持續複寫。",
+      "correctRationale": "Oracle 到 Aurora PostgreSQL 是異質遷移，資料型別、結構與預存程序都要轉換，這是 DMS Schema Conversion 的工作。資料搬移與持續同步則由 AWS DMS 負責，讓業務在切換前可以繼續寫入。",
+      "optionRationales": {
+        "A": "正確。來源與目標引擎不同，要先轉換結構與程式碼；無法自動轉換的部分會列入評估報告。",
+        "B": "同質遷移適用於來源與目標引擎相同的情況，這裡是不同引擎。",
+        "C": "兩種引擎的格式不同，Aurora PostgreSQL 無法還原 Oracle 的備份檔。",
+        "D": "正確。初次載入後，持續把來源的新變更同步到目標，切換時只需短暫停機。",
+        "E": "Aurora 不能替不同引擎的 Oracle 建立這種原生複本。"
+      },
+      "commonTrap": "以為 AWS DMS 搬資料時會一併改寫預存程序。結構與程式碼要另外轉換。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "9. 同質與異質遷移",
+    "sources": [
+      {
+        "title": "What is AWS Database Migration Service?",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Using DMS Schema Conversion",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/schema-conversion.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Migrating databases to their Amazon RDS equivalents with AWS DMS",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS DMS",
+      "異質遷移"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0008",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某訂單系統以 AWS Lambda 存取 Amazon RDS for PostgreSQL。尖峰時大量函式各自開啟短暫連線，連線數經常用盡，但資料庫的 CPU 與讀寫量都很低。團隊為了提高連線上限，把執行個體放大了三級。如何在不改寫資料存取邏輯的情況下，減少資料庫的連線數並降低執行個體費用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "新增兩個讀取複本，並讓函式輪流連線"
+      },
+      {
+        "id": "B",
+        "text": "在資料庫前加上 ElastiCache 快取查詢結果"
+      },
+      {
+        "id": "C",
+        "text": "使用 Amazon RDS Proxy 共用連線，並縮小執行個體"
+      },
+      {
+        "id": "D",
+        "text": "維持目前規格，並購買三年期 Reserved Instances"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "大量短連線造成的瓶頸，用 RDS Proxy 解決，不必放大資料庫。",
+      "correctRationale": "CPU 與讀寫量都很低，代表規格其實過大，問題只在連線數。RDS Proxy 建立連線池並重複使用連線，減少資料庫同時維持的連線，因此可以把執行個體縮回符合實際負載的大小。",
+      "optionRationales": {
+        "A": "瓶頸不是讀取量；複本會增加執行個體費，訂單寫入也仍要連到主要資料庫。",
+        "B": "讀取負載本來就低，寫入仍需連線，而且要修改應用程式。",
+        "C": "正確。連線由代理集中共用，資料庫不必為了連線數維持大規格，多數應用程式也不需要改程式碼。",
+        "D": "只降低單價，連線數沒有減少，還得繼續維持過大的規格。"
+      },
+      "commonTrap": "把連線數不足當成運算能力不足，直接換更大的執行個體。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 快取、讀取複本與連線代理",
+    "sources": [
+      {
+        "title": "Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon RDS Proxy",
+      "連線管理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0009",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某零售集團要對五年、數百億筆的銷售明細做 SQL 分析，並與多個維度表關聯。每次查詢只用到寬表格中的少數欄位，但會彙總大量資料列；一週集中分析幾小時，其餘時間沒有查詢。哪個資料庫最符合查詢方式與成本需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon DynamoDB，使用隨需容量模式"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Redshift Serverless"
+      },
+      {
+        "id": "C",
+        "text": "Amazon RDS for MySQL，使用大型執行個體"
+      },
+      {
+        "id": "D",
+        "text": "Amazon ElastiCache，把明細載入記憶體"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "大量彙總、只查少數欄位、偶爾使用，選欄式的 Redshift Serverless。",
+      "correctRationale": "先看查詢方式：掃描大量資料列、只取少數欄位，欄式儲存能大幅減少讀取量。再看用量：一週只用幾小時，無伺服器的運算費用跟著使用量走，不必讓叢集整週開著。",
+      "optionRationales": {
+        "A": "它擅長以鍵讀寫單筆資料，不適合跨表關聯與大量彙總。",
+        "B": "正確。欄式儲存只讀取需要的欄位，適合大量彙總；無伺服器的運算依使用量計費，沒有查詢時不必支付閒置叢集。",
+        "C": "列式的交易資料庫要讀取許多不需要的欄位，大型執行個體在閒置時也會計費。",
+        "D": "把數百億筆資料放在記憶體中非常昂貴，它也不是用來做 SQL 彙總分析的服務。"
+      },
+      "commonTrap": "因為使用 SQL 就選一般關聯式資料庫，忽略交易處理與分析的差別。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "7. 欄式與時間序列資料",
+    "sources": [
+      {
+        "title": "Columnar storage",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Billing for Amazon Redshift Serverless",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-billing.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Redshift",
+      "欄式儲存"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S43-0010",
+    "domain": "S4",
+    "task": "S43",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某能源公司把電表每分鐘的讀數以 CSV 存在 Amazon S3，已累積多年。工程師每月用 Amazon Athena 查詢數次，每次只看某幾天的兩三個欄位，卻發現每次都掃描整批資料，費用偏高。Athena 採依掃描量計費。哪個做法最能降低查詢費用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "改存為 Parquet，並依日期分區"
+      },
+      {
+        "id": "B",
+        "text": "維持 CSV，並依電表編號合併成單一大檔"
+      },
+      {
+        "id": "C",
+        "text": "把資料載入持續執行的 Amazon RDS"
+      },
+      {
+        "id": "D",
+        "text": "把 CSV 轉到 S3 Standard-IA"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "時間序列資料依日期分區，再用欄式格式，可大幅減少掃描量。",
+      "correctRationale": "時間序列查詢通常指定一段時間，依日期分區後只需讀取相關日期。查詢又只用到少數欄位，Parquet 可以只讀需要的欄位並壓縮資料。Athena 依掃描量計費，掃描越少費用越低。",
+      "optionRationales": {
+        "A": "正確。依日期分區讓查詢略過不相關的日期，欄式的 Parquet 再略過不需要的欄位，掃描量大幅下降。",
+        "B": "檔案數變少了，但查詢幾天的資料時，仍要掃描整個檔案。",
+        "C": "一個月只查詢數次，卻要為閒置的執行個體與佈建儲存付費。",
+        "D": "這降低的是存放單價，每次查詢仍要掃描整批資料，還會多出取回費。"
+      },
+      "commonTrap": "只降低儲存單價，忽略主要費用來自每次查詢的掃描量。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 欄式與時間序列資料",
+    "sources": [
+      {
+        "title": "Partition your data",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/partitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Use columnar storage formats",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Athena Pricing",
+        "url": "https://aws.amazon.com/athena/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Athena",
+      "時間序列",
+      "分區"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

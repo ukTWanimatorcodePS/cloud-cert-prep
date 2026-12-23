@@ -1,0 +1,747 @@
+[
+  {
+    "id": "original-S42-0001",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某動畫工作室每晚在 Amazon EC2 上執行數百個互相獨立的算圖工作。每個工作會定期把進度存到 Amazon S3，中斷後可以從上次進度繼續，完成時間也有彈性。哪一種購買選項的運算費用最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "On-Demand 執行個體"
+      },
+      {
+        "id": "B",
+        "text": "一年期 Compute Savings Plans"
+      },
+      {
+        "id": "C",
+        "text": "Spot 執行個體"
+      },
+      {
+        "id": "D",
+        "text": "Dedicated Hosts"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "可中斷、可接續、時間有彈性的工作，選 Spot。",
+      "correctRationale": "Spot 的折扣來自可能被收回的閒置容量，中斷前會有兩分鐘通知。工作彼此獨立又會把進度存到外部儲存，中斷的影響很小，因此能用最低的單價完成。",
+      "optionRationales": {
+        "A": "用多久付多久，不必承諾，但單價沒有折扣，適合不能中斷又難以預測的工作。",
+        "B": "它以長期承諾換折扣，折扣不如 Spot 深；工作只在夜間執行，白天的承諾金額也會浪費。",
+        "C": "正確。Spot 使用 AWS 的閒置容量，折扣最深；工作互相獨立、會保存進度，可以承受中斷。",
+        "D": "它提供整台專用實體主機，主要用於沿用既有軟體授權或法規需求，這裡用不到。"
+      },
+      "commonTrap": "以為長期承諾的折扣最深。Savings Plans 適合全天候的穩定用量，不適合只在夜間執行的工作。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "4. Spot：便宜，但要能被中斷",
+    "sources": [
+      {
+        "title": "Best practices for Amazon EC2 Spot",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon EC2 billing and purchasing options",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EC2",
+      "Spot"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0002",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司的運算花費多年來都很穩定。未來三年，團隊會陸續把 Amazon EC2 上的服務改用 AWS Fargate 與 AWS Lambda，部分工作也會搬到另一個區域。公司願意做三年承諾，希望搬遷期間持續享有折扣，而且不必手動交換或調整。應購買哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compute Savings Plans"
+      },
+      {
+        "id": "B",
+        "text": "EC2 Instance Savings Plans"
+      },
+      {
+        "id": "C",
+        "text": "Convertible Reserved Instances"
+      },
+      {
+        "id": "D",
+        "text": "Standard Reserved Instances"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "會跨服務、跨區域搬遷的穩定花費，選 Compute Savings Plans。",
+      "correctRationale": "題目的關鍵是花費穩定，但運算服務與區域會改變。Compute Savings Plans 承諾的是每小時花費，不綁定系列、大小、區域或服務，搬遷期間會自動套用折扣。",
+      "optionRationales": {
+        "A": "正確。它自動適用於任何系列、大小與區域的 EC2，也適用於 Fargate 與 Lambda，搬遷時折扣會跟著走。",
+        "B": "折扣上限較高，但只適用於單一區域的一個 EC2 系列，不涵蓋 Fargate 與 Lambda。",
+        "C": "可以交換成其他 EC2 規格，但要手動操作，也不適用於 Fargate 與 Lambda。",
+        "D": "折扣較高，但不能交換成其他系列，工作搬離 EC2 後承諾就會閒置。"
+      },
+      "commonTrap": "只比較折扣上限，選了較高的 EC2 Instance Savings Plans，忽略架構即將離開 EC2。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "3. Savings Plans 與 Reserved Instances",
+    "sources": [
+      {
+        "title": "Savings Plans types",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Compute Savings Plans and Reserved Instances",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Savings Plans",
+      "AWS Fargate",
+      "AWS Lambda"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0003",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司在單一區域的多個可用區域執行 M7i 系列主機，未來三年不會更換系列或區域，但會依負載調整執行個體大小，部分主機也會從 Windows 改為 Linux。公司不需要保留容量，希望折扣最高並自動套用。哪個選項最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "三年期 Compute Savings Plans"
+      },
+      {
+        "id": "B",
+        "text": "三年期 zonal Standard Reserved Instances"
+      },
+      {
+        "id": "C",
+        "text": "三年期 Convertible Reserved Instances"
+      },
+      {
+        "id": "D",
+        "text": "三年期 EC2 Instance Savings Plans"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "系列與區域固定、大小與作業系統會變，選 EC2 Instance Savings Plans。",
+      "correctRationale": "EC2 Instance Savings Plans 用較小的彈性換取較高的折扣上限。它綁定區域與系列，但不綁定大小、作業系統與可用區域，正好對應題目會變動的部分。",
+      "optionRationales": {
+        "A": "能自動適用，但它為了跨系列、跨區域的彈性，折扣上限較低，而這些彈性用不到。",
+        "B": "折扣高，但只適用指定可用區域與指定大小，調整大小或更換作業系統後就不再符合。",
+        "C": "折扣上限較低，更換規格時還要手動交換。",
+        "D": "正確。它承諾單一區域的一個系列，折扣上限較高，並自動適用於該系列的不同大小與作業系統。"
+      },
+      "commonTrap": "以為所有 Savings Plans 的折扣相同。彈性較大的 Compute Savings Plans，折扣上限較低。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "3. Savings Plans 與 Reserved Instances",
+    "sources": [
+      {
+        "title": "Savings Plans types",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Regional and zonal Reserved Instances (scope)",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Savings Plans",
+      "Reserved Instances"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0004",
+    "domain": "S4",
+    "task": "S42",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某訂票網站的主機大小已調整妥當。全年任何時刻至少用到 10 台，預計維持三年；熱門場次開賣時會不定時增加到 40 台，每次數小時。交易進行中不能被中斷。哪兩項做法合併使用，最能兼顧成本與可用性？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "購買足以涵蓋 40 台用量的三年期 Savings Plans"
+      },
+      {
+        "id": "B",
+        "text": "購買涵蓋 10 台基本用量的三年期 Savings Plans"
+      },
+      {
+        "id": "C",
+        "text": "尖峰時由 Auto Scaling 加開 Spot 執行個體處理交易"
+      },
+      {
+        "id": "D",
+        "text": "尖峰時由 Auto Scaling 加開 On-Demand 執行個體"
+      },
+      {
+        "id": "E",
+        "text": "固定執行 40 台 On-Demand，避免臨時擴展"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "基本用量用 Savings Plans，不可中斷的尖峰用 On-Demand 自動擴展。",
+      "correctRationale": "把用量分成兩層。長期都在的 10 台適合用承諾換折扣。短暫又無法預測的尖峰，用 Auto Scaling 按需加開與縮回；因為交易不能中斷，加開的部分選 On-Demand。",
+      "optionRationales": {
+        "A": "離峰時只用 10 台，其餘 30 台的承諾沒用到也要付費。",
+        "B": "正確。這部分全年都會用到，承諾不會閒置，可以穩定取得折扣。",
+        "C": "Spot 可能在兩分鐘通知後被收回，不符合交易不能中斷的條件。",
+        "D": "正確。需要時才加開，結束後自動縮回，也不會被 AWS 收回容量。",
+        "E": "大部分時間有 30 台閒置，仍要全額付費。"
+      },
+      "commonTrap": "用折扣承諾涵蓋尖峰用量。承諾是按小時計算，沒用到也要付。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "2. Amazon EC2 購買選項",
+    "sources": [
+      {
+        "title": "Amazon EC2 billing and purchasing options",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Auto Scaling groups with multiple instance types and purchase options",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Savings Plans",
+      "Amazon EC2 Auto Scaling"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0005",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某保險公司的客戶會把理賠文件上傳到 Amazon S3，每天約 300 份，時間不固定，深夜常有數小時沒有上傳。每份文件的格式轉換約需 20 秒，程式沒有特殊的作業系統需求。哪個架構的費用最低且維運負擔最小？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以一台小型 Amazon EC2 執行個體持續輪詢儲存貯體"
+      },
+      {
+        "id": "B",
+        "text": "以 Amazon S3 事件觸發 AWS Lambda 函式"
+      },
+      {
+        "id": "C",
+        "text": "以 AWS Fargate 常駐一個容器服務等待新文件"
+      },
+      {
+        "id": "D",
+        "text": "以 Amazon EC2 Auto Scaling 群組保留兩台主機待命"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "零星、短時間、事件觸發的工作，適合 AWS Lambda。",
+      "correctRationale": "每天 300 份、每份 20 秒，實際運算時間很少，大部分時間都在等待。AWS Lambda 按請求與執行時間計費，等待時不收運算費；20 秒也遠低於單次執行上限。",
+      "optionRationales": {
+        "A": "沒有文件時主機仍在計費，還要自行修補與監控。",
+        "B": "正確。只在有文件時執行並計費，每天總執行時間不到兩小時，也不必管理主機。",
+        "C": "免管理主機，但容器常駐期間即使沒有文件也會計費。",
+        "D": "兩台主機長時間閒置，費用與維護工作都比較多。"
+      },
+      "commonTrap": "以為最小台的主機最省。只要大部分時間閒置，常駐資源的費用就浪費了。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. AWS Lambda、AWS Fargate 與 Amazon EC2",
+    "sources": [
+      {
+        "title": "AWS Fargate or AWS Lambda?",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/fargate-or-lambda/fargate-or-lambda.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Lambda Pricing",
+        "url": "https://aws.amazon.com/lambda/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Lambda",
+      "無伺服器"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0006",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某團隊只有兩名工程師，要執行容器化的即時通訊服務。每條連線會持續數小時，不能任意中斷；全天都有連線，數量在白天較多。團隊不想管理或修補主機，也不想為整台主機的閒置容量付費。哪個方案最符合需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 Amazon ECS 上使用自行管理的 Amazon EC2 主機群"
+      },
+      {
+        "id": "B",
+        "text": "把每條連線交給一個 AWS Lambda 一般函式持續處理"
+      },
+      {
+        "id": "C",
+        "text": "在 Amazon ECS 上使用 AWS Fargate，並設定自動擴展"
+      },
+      {
+        "id": "D",
+        "text": "在 Amazon ECS 上以 Fargate Spot 執行全部容器"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "持續執行、不想管主機的容器，選 AWS Fargate。",
+      "correctRationale": "服務全天都在執行、連線長達數小時，不適合有執行時間上限的函式。Fargate 省去主機管理，按容器資源計費，再用自動擴展跟著連線數調整。連線不能任意中斷，所以不把全部容器放在 Fargate Spot。",
+      "optionRationales": {
+        "A": "團隊要自行管理與修補主機，沒塞滿的主機容量也要付費。",
+        "B": "一般函式單次執行有 30 分鐘上限，無法維持數小時的連線。",
+        "C": "正確。依容器設定的 vCPU 與記憶體計費，不必管理主機，並可隨連線數增減容器。",
+        "D": "單價較低，但容量可能在兩分鐘通知後被收回，會中斷進行中的連線。"
+      },
+      "commonTrap": "看到「無伺服器」就選 AWS Lambda，忽略單次執行時間。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. AWS Lambda、AWS Fargate 與 Amazon EC2",
+    "sources": [
+      {
+        "title": "Architect for AWS Fargate for Amazon ECS",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Configure Lambda Event Function timeout",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Fargate",
+      "容器"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0007",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "分析師每天上班時使用一台 Amazon EC2 主機。程式要花 40 分鐘把資料載入記憶體，載入後才能工作。主機目前整夜開著，只為了保留記憶體內容。公司即將重建這台主機，新規格符合所有功能的先決條件。如何降低夜間費用，又讓分析師隔天很快開始工作？",
+    "options": [
+      {
+        "id": "A",
+        "text": "下班時停止主機，上班前再啟動"
+      },
+      {
+        "id": "B",
+        "text": "下班時建立映像後終止主機，隔天由映像重建"
+      },
+      {
+        "id": "C",
+        "text": "維持整夜執行，並購買 EC2 Instance Savings Plans"
+      },
+      {
+        "id": "D",
+        "text": "建立時啟用休眠，下班時休眠，上班時再啟動"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "載入時間長、又要夜間停機，用執行個體休眠。",
+      "correctRationale": "休眠把記憶體內容寫到 Amazon EBS 根磁碟區，隔天啟動時再載回，程式從原本的狀態繼續。夜間只付 EBS 儲存費。休眠必須在建立執行個體時啟用，公司正要重建主機，剛好可以設定。",
+      "optionRationales": {
+        "A": "停止後不收執行個體費，但記憶體內容會清空，隔天仍要重新載入 40 分鐘。",
+        "B": "映像保存的是磁碟內容，不含記憶體，隔天仍要重新載入。",
+        "C": "單價降低了，但夜間仍在為閒置主機付費。",
+        "D": "正確。休眠會把記憶體內容存到 EBS 根磁碟區，停止期間不收執行個體費，啟動後從原狀態繼續。"
+      },
+      "commonTrap": "以為「停止」和「休眠」一樣。停止不會保留記憶體內容。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 擴展策略：水平、垂直與休眠",
+    "sources": [
+      {
+        "title": "Hibernate your Amazon EC2 instance",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Prerequisites for EC2 instance hibernation",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EC2",
+      "休眠"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0008",
+    "domain": "S4",
+    "task": "S42",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司的測試環境照搬正式環境：6 台大型 M 系列主機分散在三個可用區域，全天執行。實際上只在平日上班時間使用，平均 CPU 用量約 6%，記憶體用量也低；資料可隨時重建，停機數小時可以接受。哪三項做法最能降低費用？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把主機減為最少台數，並集中在單一可用區域"
+      },
+      {
+        "id": "B",
+        "text": "購買三年期 zonal Reserved Instances 鎖定目前規格"
+      },
+      {
+        "id": "C",
+        "text": "依排程在下班後與週末自動停止主機"
+      },
+      {
+        "id": "D",
+        "text": "改用 Dedicated Hosts 隔離測試環境"
+      },
+      {
+        "id": "E",
+        "text": "改用較小的 T 系列可爆發執行個體"
+      },
+      {
+        "id": "F",
+        "text": "為每台主機加上一台持續執行的備援主機"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "測試環境可減少備援、縮小規格，並在不用時停機。",
+      "correctRationale": "非正式環境的可用性需求較低，可以同時從三方面節省：減少台數與可用區域、換成符合實際用量的較小規格、只在上班時間執行。",
+      "optionRationales": {
+        "A": "正確。測試環境可以接受停機，不需要正式環境的多可用區域備援。",
+        "B": "目前規格過大，這等於把浪費鎖定三年，而且下班時間的承諾也用不到。",
+        "C": "正確。停止期間不收執行個體費，每週執行時數可大幅減少。",
+        "D": "專用主機是為了軟體授權或法規需求，會增加費用。",
+        "E": "正確。CPU 平均用量很低，T 系列平時提供基準效能，需要時再短暫拉高，費用較低。",
+        "F": "這會提高可用性，也讓費用倍增，超出測試環境的需求。"
+      },
+      "commonTrap": "直接對現有規格購買長期折扣。應先調整大小與執行時間，再考慮承諾。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "9. 正式環境與非正式環境",
+    "sources": [
+      {
+        "title": "Automate starting and stopping AWS instances",
+        "url": "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Burstable performance instances",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "How ExxonMobil reduced cloud costs with an AWS OLA",
+        "url": "https://aws.amazon.com/blogs/migration-and-modernization/how-exxonmobil-reduced-cloud-costs-with-an-aws-ola/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "非正式環境",
+      "排程停機",
+      "Right sizing"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0009",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司有 12 個低流量的 HTTPS 微服務，網址都在同一個網域下，例如 /orders 與 /users。目前每個服務各有一個 Application Load Balancer，流量都遠低於單一負載平衡器的能力。如何降低負載平衡費用，又維持依路徑分流？",
+    "options": [
+      {
+        "id": "A",
+        "text": "共用一個 Application Load Balancer，以路徑規則轉送到各目標群組"
+      },
+      {
+        "id": "B",
+        "text": "共用一個 Network Load Balancer，以路徑規則轉送到各目標群組"
+      },
+      {
+        "id": "C",
+        "text": "把每個 Application Load Balancer 換成 Network Load Balancer"
+      },
+      {
+        "id": "D",
+        "text": "共用一個 Gateway Load Balancer，把請求分配給各個微服務"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "多個低流量網站服務可共用一個 Application Load Balancer。",
+      "correctRationale": "負載平衡器按執行時數與處理量計費，12 個就有 12 份固定費用。Application Load Balancer 支援依主機名稱與網址路徑設定規則，能把不同路徑送到不同的目標群組，因此可以合併。",
+      "optionRationales": {
+        "A": "正確。它在第 7 層依網址路徑分流，一個就能服務 12 個微服務，省下多份按小時計算的費用。",
+        "B": "它在第 4 層處理連線，不會依 HTTP 網址路徑分流。",
+        "C": "仍然有 12 個負載平衡器按小時計費，也失去依路徑分流的能力。",
+        "D": "它在第 3 層把封包導向防火牆等虛擬設備，不是用來依網址分配網站請求。"
+      },
+      "commonTrap": "以為一個服務要配一個負載平衡器，或以為 Network Load Balancer 也能看網址路徑。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "8. 負載平衡策略",
+    "sources": [
+      {
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Elastic Load Balancing pricing",
+        "url": "https://aws.amazon.com/elasticloadbalancing/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Elastic Load Balancing",
+      "微服務"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0010",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某應用程式在一台 m7i.8xlarge（32 vCPU、128 GiB）上執行。監控顯示 CPU 用量長期低於 15%，尖峰也不到 25%；記憶體則固定使用約 100 GiB。程式無法拆到多台主機。要降低費用並維持記憶體需求，應改用哪個執行個體？",
+    "options": [
+      {
+        "id": "A",
+        "text": "m7i.4xlarge（16 vCPU、64 GiB）"
+      },
+      {
+        "id": "B",
+        "text": "r7i.4xlarge（16 vCPU、128 GiB）"
+      },
+      {
+        "id": "C",
+        "text": "r7i.8xlarge（32 vCPU、256 GiB）"
+      },
+      {
+        "id": "D",
+        "text": "c7i.8xlarge（32 vCPU、64 GiB）"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "記憶體用得多、CPU 很閒，換成較小的記憶體最佳化系列。",
+      "correctRationale": "目前為了取得 128 GiB 記憶體，買了過多的 vCPU。R 系列每個 vCPU 配到的記憶體較多，r7i.4xlarge 能保留 128 GiB，同時把 vCPU 減半。CPU 尖峰原本不到 25%，減半後仍有餘裕。",
+      "optionRationales": {
+        "A": "費用較低，但 64 GiB 不足以容納約 100 GiB 的記憶體需求。",
+        "B": "正確。記憶體維持 128 GiB，vCPU 減半後尖峰用量仍低於 50%，不再為閒置的處理器付費。",
+        "C": "記憶體加倍、vCPU 不變，兩者都超過需求，費用反而增加。",
+        "D": "運算最佳化系列的記憶體比例較低，這台記憶體不足，vCPU 也沒有減少。"
+      },
+      "commonTrap": "在同一系列直接縮小一級。M 系列縮小時，記憶體也會跟著減半。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "5. 執行個體系列與大小",
+    "sources": [
+      {
+        "title": "Specifications for Amazon EC2 memory optimized instances",
+        "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Specifications for Amazon EC2 general purpose instances",
+        "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Specifications for Amazon EC2 compute optimized instances",
+        "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon EC2 On-Demand Pricing",
+        "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EC2",
+      "執行個體系列",
+      "Right sizing"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S42-0011",
+    "domain": "S4",
+    "task": "S42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某工廠的產線控制程式需要在廠內以極低延遲運作，公司政策也要求控制資料在廠區內處理。報表與預測分析沒有這些限制，用量起伏很大。公司希望全部使用相同的 AWS API，並讓總費用最低。應採用哪個架構？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把控制程式與報表分析全部放在廠內的 AWS Outposts"
+      },
+      {
+        "id": "B",
+        "text": "把控制程式與報表分析全部放在附近的 AWS Local Zones"
+      },
+      {
+        "id": "C",
+        "text": "控制程式放在廠內的 AWS Outposts，報表分析放在 AWS 區域"
+      },
+      {
+        "id": "D",
+        "text": "控制程式放在 AWS Wavelength，報表分析放在 AWS 區域"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "只有必須留在現場的工作放 Outposts，其餘留在區域。",
+      "correctRationale": "AWS Outposts 把 AWS 的硬體與 API 帶進自家場地，符合低延遲與廠內處理的要求。但它依訂購的配置付費，不會隨用量縮小，因此把沒有限制、起伏大的分析放在區域較省。",
+      "optionRationales": {
+        "A": "符合廠內處理的要求，但 Outposts 依訂購的容量與合約付費，為起伏的分析用量多買容量並不划算。",
+        "B": "Local Zones 是 AWS 的據點，不在工廠內，不符合廠區內處理的政策。",
+        "C": "正確。必須留在現場的部分才占用 Outposts 容量，起伏的分析工作在區域按用量付費，兩邊使用相同的 API。",
+        "D": "Wavelength 位於電信業者的網路內，適合行動裝置的低延遲需求，也不在廠區內。"
+      },
+      "commonTrap": "把 Local Zones 或 Wavelength 當成自家機房。這兩者都不在客戶的場地內。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "comparison",
+    "lessonSection": "10. 全球基礎設施、邊緣與混合運算",
+    "sources": [
+      {
+        "title": "What is AWS Outposts?",
+        "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Local Zones?",
+        "url": "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Wavelength?",
+        "url": "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Outposts",
+      "混合運算"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

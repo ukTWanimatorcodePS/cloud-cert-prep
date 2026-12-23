@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "original-S22-0001",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個無狀態的公司網站跑在單一 EC2 執行個體上。公司要求單一可用區域故障時網站仍能服務，故障的機器要自動替換，並希望避免多區域帶來的額外成本。哪一種架構最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在同一個可用區域建立 Auto Scaling 群組，前面放 Application Load Balancer"
+      },
+      {
+        "id": "B",
+        "text": "建立跨兩個可用區域的 Auto Scaling 群組，前面放 Application Load Balancer"
+      },
+      {
+        "id": "C",
+        "text": "在兩個區域各部署一套網站，並以 Amazon Route 53 延遲路由分配使用者流量"
+      },
+      {
+        "id": "D",
+        "text": "把執行個體換成更大的規格，並每天為磁碟建立 Amazon EBS 快照"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "單一可用區域故障，用多可用區域架構就能應付。",
+      "correctRationale": "Auto Scaling 負責維持數量並替換故障機器，負載平衡器負責把流量導向健康的可用區域，範圍剛好符合需求。",
+      "optionRationales": {
+        "A": "機器會自動替換，但整個可用區域故障時仍會全部中斷。",
+        "B": "正確。流量只送給健康的機器，任一可用區域故障時另一區仍可服務。",
+        "C": "能提高可用性，但超出需求，還增加了想避免的多區域成本。",
+        "D": "仍是單點故障，快照只能幫助事後還原。"
+      },
+      "commonTrap": "看到「高可用」就選多區域；先看題目要防的是可用區域還是整個區域。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "負載平衡與自動修復",
+    "sources": [
+      {
+        "title": "REL10-BP01 Deploy the workload to multiple locations",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is Amazon EC2 Auto Scaling?",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "How Elastic Load Balancing works",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ALB",
+      "Auto Scaling",
+      "可用區域"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0002",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "網站的 EC2 執行個體在 Auto Scaling 群組中，前面有 Application Load Balancer。某天網站程式當掉，負載平衡器已停止送流量給那台機器，但 Auto Scaling 一直沒有替換它，因為作業系統仍正常運作。應該怎麼調整？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把 Auto Scaling 群組的最大執行個體數量調高"
+      },
+      {
+        "id": "B",
+        "text": "把負載平衡器健康檢查的間隔時間縮短"
+      },
+      {
+        "id": "C",
+        "text": "把目標追蹤的平均 CPU 使用率目標值調低"
+      },
+      {
+        "id": "D",
+        "text": "讓 Auto Scaling 群組採用負載平衡器的健康檢查"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "讓 Auto Scaling 也採用負載平衡器的健康檢查。",
+      "correctRationale": "Auto Scaling 內建使用 EC2 狀態檢查，只能發現機器層級的問題。加上 Elastic Load Balancing 健康檢查，才會因應用程式沒有回應而換機。",
+      "optionRationales": {
+        "A": "上限變高不會讓群組知道這台機器有問題。",
+        "B": "負載平衡器已經發現異常，問題是結果沒有交給 Auto Scaling。",
+        "C": "這會影響何時增加機器，不會替換當掉的機器。",
+        "D": "正確。負載平衡器判定不健康時，群組就會替換該機器。"
+      },
+      "commonTrap": "以為負載平衡器與 Auto Scaling 會自動共用健康狀態；這項檢查需要另外啟用。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "負載平衡與自動修復",
+    "sources": [
+      {
+        "title": "Health checks for instances in an Auto Scaling group",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Auto Scaling",
+      "健康檢查"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0003",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司使用單一可用區域的 Amazon RDS for PostgreSQL。管理階層要求主要資料庫故障時自動切換到另一個可用區域，不能遺失已提交的交易，而且應用程式不必更換連線位址。哪一種做法最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把資料庫改為 Multi-AZ 部署，使用同步的備用機"
+      },
+      {
+        "id": "B",
+        "text": "在另一個可用區域建立讀取複本，故障時手動升級"
+      },
+      {
+        "id": "C",
+        "text": "每小時建立資料庫快照，故障時還原到另一個可用區域"
+      },
+      {
+        "id": "D",
+        "text": "把資料庫換成更大的執行個體類別，降低故障機率"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "自動切換且不遺失資料，選 RDS Multi-AZ。",
+      "correctRationale": "Multi-AZ 在另一個可用區域維持同步備用機，故障時 RDS 自動切換，應用程式重新連到同一個端點即可。",
+      "optionRationales": {
+        "A": "正確。資料同步寫入備用機，故障時自動切換，連線端點不變。",
+        "B": "讀取複本是非同步複寫，可能遺失最近的資料，也需要更換連線位址。",
+        "C": "會遺失最多一小時的資料，還原也不是自動切換。",
+        "D": "效能提高，但仍是單點故障。"
+      },
+      "commonTrap": "讀取複本也能升級成主要資料庫，但它是非同步的，主要目的是分擔讀取。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料庫的高可用",
+    "sources": [
+      {
+        "title": "Failing over a Multi-AZ DB instance for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Multi-AZ DB instance deployments for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RDS",
+      "Multi-AZ"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0004",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "工程師在上午 10:05 誤刪了 Amazon RDS 資料庫中的重要資料表。這個資料庫已啟用 Multi-AZ，也保留 7 天的自動備份。應該怎麼救回 10:05 之前的資料？",
+    "options": [
+      {
+        "id": "A",
+        "text": "強制切換到 Multi-AZ 的備用機，由備用機取回資料表"
+      },
+      {
+        "id": "B",
+        "text": "建立新的讀取複本，再從複本匯出被刪除的資料表"
+      },
+      {
+        "id": "C",
+        "text": "使用時間點還原，建立一個 10:05 之前狀態的新資料庫"
+      },
+      {
+        "id": "D",
+        "text": "重新啟動資料庫執行個體，讓系統復原尚未完成的變更"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "誤刪要靠備份與時間點還原。",
+      "correctRationale": "時間點還原會建立新的資料庫執行個體，內容是指定時間的狀態，原本的資料庫不受影響。",
+      "optionRationales": {
+        "A": "刪除動作已同步到備用機，切換後資料表一樣不存在。",
+        "B": "複本來自目前的資料庫，裡面已經沒有這張表。",
+        "C": "正確。在備份保留期間內，可以還原到指定時間，再取回資料。",
+        "D": "刪除已經完成並提交，重新啟動不會還原。"
+      },
+      "commonTrap": "把複寫當成備份；Multi-AZ 會忠實同步每一個變更，包含錯誤的刪除。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "備份、耐久性與複寫",
+    "sources": [
+      {
+        "title": "Restoring a DB instance to a specified time for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Multi-AZ DB instance deployments for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RDS",
+      "時間點還原"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0005",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司要替訂單系統規劃跨區域災難復原。業務要求整個區域失效時，30 分鐘內恢復服務，資料最多遺失 5 分鐘。在符合這兩項條件的前提下，成本要最低。應該選擇哪一種策略？",
+    "options": [
+      {
+        "id": "A",
+        "text": "備份與還原：備份複製到另一個區域，災難時再重建環境"
+      },
+      {
+        "id": "B",
+        "text": "指示燈：資料持續複寫到另一個區域，災難時才啟動運算資源"
+      },
+      {
+        "id": "C",
+        "text": "暖待命：另一個區域持續執行縮小版環境，災難時再擴充到完整規模"
+      },
+      {
+        "id": "D",
+        "text": "主動-主動：兩個區域同時提供服務，災難時由另一個區域承接"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "RTO 數十分鐘、RPO 數分鐘且成本最低，選指示燈。",
+      "correctRationale": "指示燈保留持續複寫的資料，運算資源等災難時才啟動，剛好落在要求範圍內。",
+      "optionRationales": {
+        "A": "成本最低，但復原可能要數小時以上，不符合 30 分鐘的要求。",
+        "B": "正確。資料遺失在數分鐘內，數十分鐘可恢復，平時不必支付完整運算費用。",
+        "C": "符合時間要求，但平時持續執行運算資源，成本比較高。",
+        "D": "遠超過需求，成本與複雜度也最高。"
+      },
+      "commonTrap": "直接選最快的策略；題目要的是「符合條件中最便宜的」。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "RPO、RTO 與四種災難復原策略",
+    "sources": [
+      {
+        "title": "REL13-BP02 Use defined recovery strategies to meet the recovery objectives",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "DR",
+      "指示燈"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0006",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套支付服務要求區域失效時，備援區域要能立刻處理少量交易，並在幾分鐘內擴充到完整容量；資料遺失以秒計。公司不希望平時就在兩個區域都維持完整規模。哪一種災難復原策略最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "備份與還原"
+      },
+      {
+        "id": "B",
+        "text": "指示燈"
+      },
+      {
+        "id": "C",
+        "text": "暖待命"
+      },
+      {
+        "id": "D",
+        "text": "多站點主動-主動"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "縮小版持續運作，就是暖待命。",
+      "correctRationale": "關鍵在於「不必先啟動就能處理請求」，而且平時不是完整規模，這正是暖待命的特徵。",
+      "optionRationales": {
+        "A": "備援區域平時沒有運作中的環境，無法立刻處理交易。",
+        "B": "運算資源平時沒有啟動，要先啟動才能處理請求。",
+        "C": "正確。縮小版環境持續運作，可以立刻接手，再擴充容量。",
+        "D": "兩個區域都要服務正式流量，成本超出公司的期望。"
+      },
+      "commonTrap": "指示燈與暖待命都會持續複寫資料，差別在於運算環境平時能不能服務。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "RPO、RTO 與四種災難復原策略",
+    "sources": [
+      {
+        "title": "REL13-BP02 Use defined recovery strategies to meet the recovery objectives",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "DR",
+      "暖待命"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0007",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "業務主管說：「系統出事時，最多只能接受遺失最近 15 分鐘的訂單資料。」這項要求對應哪一個指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "復原時間目標（RTO）為 15 分鐘"
+      },
+      {
+        "id": "B",
+        "text": "可用性目標為每月停機 15 分鐘"
+      },
+      {
+        "id": "C",
+        "text": "備份保留期間為 15 分鐘"
+      },
+      {
+        "id": "D",
+        "text": "復原點目標（RPO）為 15 分鐘"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "能掉多少資料，看的是 RPO。",
+      "correctRationale": "RPO 是故障時間點往回算，最多可接受遺失的資料範圍，它決定備份或複寫要多頻繁。",
+      "optionRationales": {
+        "A": "RTO 說的是服務可以停多久，不是資料遺失多少。",
+        "B": "這是服務時間的目標，沒有說明資料遺失。",
+        "C": "保留期間是備份存放多久，和可接受的遺失量不同。",
+        "D": "正確。RPO 以時間表示最多能接受遺失多久的資料。"
+      },
+      "commonTrap": "兩個指標都用時間表示，容易混淆：RPO 看資料，RTO 看停機。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "RPO、RTO 與四種災難復原策略",
+    "sources": [
+      {
+        "title": "REL13-BP01 Define recovery objectives for downtime and data loss",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RPO",
+      "RTO"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0008",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司內部的報表封存系統每月使用幾次。若整個區域失效，業務可以接受 24 小時內恢復，資料最多遺失 12 小時。公司希望災難復原的平時成本最低。哪一種做法最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每 6 小時備份並複製到另一個區域，災難時以範本重建"
+      },
+      {
+        "id": "B",
+        "text": "把資料庫持續複寫到另一個區域，災難時再啟動伺服器"
+      },
+      {
+        "id": "C",
+        "text": "在另一個區域持續執行縮小版的環境，災難時再擴充"
+      },
+      {
+        "id": "D",
+        "text": "每 6 小時備份並存放在同一個區域，災難時再重建"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要求寬鬆時，跨區域的備份與還原最省。",
+      "correctRationale": "RTO 與 RPO 都以小時計，備份與還原就能達成，而且平時主要只付備份儲存與跨區域傳輸的費用。",
+      "optionRationales": {
+        "A": "正確。備份頻率符合 12 小時的 RPO，重建時間也在 24 小時內。",
+        "B": "可以符合要求，但持續複寫的平時成本較高。",
+        "C": "復原很快，但對少用的系統來說成本過高。",
+        "D": "備份和系統在同一個區域，整個區域失效時可能無法使用。"
+      },
+      "commonTrap": "注意備份放在哪裡；要防整個區域失效，備份就要複製到另一個區域。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "RPO、RTO 與四種災難復原策略",
+    "sources": [
+      {
+        "title": "REL13-BP02 Use defined recovery strategies to meet the recovery objectives",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Creating backup copies across AWS Regions",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "DR",
+      "備份與還原"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0009",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司的主要網站在東京區域，備援網站在新加坡區域。平時流量都要進主要網站，只有主要網站不健康時才導向備援網站。使用 Amazon Route 53 時應該怎麼設定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用加權路由，兩個網站各分配一半的流量"
+      },
+      {
+        "id": "B",
+        "text": "使用延遲路由，並替兩個網站設定健康檢查"
+      },
+      {
+        "id": "C",
+        "text": "使用簡單路由，在同一筆紀錄中填入兩個網站的位址"
+      },
+      {
+        "id": "D",
+        "text": "使用容錯移轉路由，並替主要網站設定健康檢查"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "主動-被動的切換，選容錯移轉路由。",
+      "correctRationale": "容錯移轉路由政策把紀錄分為主要與次要，Route 53 依健康檢查結果決定回應哪一個。",
+      "optionRationales": {
+        "A": "平時就有一半流量進入備援網站，不符合需求。",
+        "B": "連到新加坡延遲較低的使用者，平時就會進入備援網站。",
+        "C": "兩個位址都會被回應，也不會依健康狀態分出主要與備援。",
+        "D": "正確。主要網站健康時只回應它，不健康時才回應備援網站。"
+      },
+      "commonTrap": "延遲路由加健康檢查也會避開故障端點，但那是主動-主動，平時兩邊都收流量。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "Amazon Route 53 與容錯移轉",
+    "sources": [
+      {
+        "title": "Active-active and active-passive failover",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Route 53",
+      "容錯移轉"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0010",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個新聞服務在三個區域都部署了完整的網站。公司希望使用者連到延遲較低的區域，某個區域不健康時，自動改由其他區域回應。使用 Amazon Route 53 時，哪一種設定最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用延遲路由，並替每個區域的紀錄設定健康檢查"
+      },
+      {
+        "id": "B",
+        "text": "使用地理位置路由，並依使用者所在的國家指定區域"
+      },
+      {
+        "id": "C",
+        "text": "使用容錯移轉路由，把其中一個區域設為主要端點"
+      },
+      {
+        "id": "D",
+        "text": "使用加權路由，並替三個區域設定相同的權重"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "低延遲加自動避開故障，用延遲路由搭配健康檢查。",
+      "correctRationale": "容錯移轉以外的路由政策搭配健康檢查，就能形成主動-主動架構；其中延遲路由依延遲選擇區域。",
+      "optionRationales": {
+        "A": "正確。依延遲選擇區域，並排除不健康的紀錄。",
+        "B": "依所在地決定，不一定是延遲較低的區域，較適合法規或語言需求。",
+        "C": "平時流量集中在主要端點，其他區域不會分擔。",
+        "D": "平均分配流量，不會考慮使用者到各區域的延遲。"
+      },
+      "commonTrap": "把地理位置和延遲當成同一件事；距離近不代表網路延遲較低。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Amazon Route 53 與容錯移轉",
+    "sources": [
+      {
+        "title": "Choosing a routing policy",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Active-active and active-passive failover",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Route 53",
+      "主動-主動"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0011",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個無伺服器應用程式由大量 AWS Lambda 函式連接 Amazon RDS for MySQL。尖峰時常出現「連線過多」的錯誤，資料庫切換時函式也會大量失敗。查詢本身不重，團隊希望程式改動最少。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "替資料庫建立多個讀取複本，並由函式隨機選擇連線"
+      },
+      {
+        "id": "B",
+        "text": "把 Lambda 函式的記憶體調高，縮短每次查詢的時間"
+      },
+      {
+        "id": "C",
+        "text": "在函式與資料庫之間加上 Amazon RDS Proxy"
+      },
+      {
+        "id": "D",
+        "text": "在函式與資料庫之間加上 Application Load Balancer"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "大量短連線加上切換問題，選 RDS Proxy。",
+      "correctRationale": "RDS Proxy 維護連線池，讓許多函式共用較少的資料庫連線，並在容錯移轉時保留應用程式連線。多數應用程式不必修改程式邏輯。",
+      "optionRationales": {
+        "A": "寫入仍集中在主要資料庫，程式也要自己管理連線選擇。",
+        "B": "連線數量問題仍在，也無法改善資料庫切換時的失敗。",
+        "C": "正確。它共用並重複使用連線，切換時也會自動接到新的主要資料庫。",
+        "D": "ALB 處理 HTTP 流量，不能用來管理資料庫連線。"
+      },
+      "commonTrap": "讀取複本解決的是讀取量；這題的瓶頸是連線數。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料庫的高可用",
+    "sources": [
+      {
+        "title": "Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RDS Proxy",
+      "Lambda"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0012",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司採用指示燈策略。演練時，備援區域的 Auto Scaling 只啟動了一部分 EC2 執行個體，錯誤訊息指出已達到執行個體的用量上限。正式環境的區域沒有這個問題。應該如何預防？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在備援區域增加更多可用區域的子網路，分散執行個體"
+      },
+      {
+        "id": "B",
+        "text": "事先申請提高備援區域的服務配額，並監控用量"
+      },
+      {
+        "id": "C",
+        "text": "把正式環境的執行個體改成較小的規格，減少總用量"
+      },
+      {
+        "id": "D",
+        "text": "等災難發生時，再向 AWS 申請提高備援區域的配額"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "備援區域的配額要事先提高。",
+      "correctRationale": "服務配額多數以帳號加區域計算，正式環境提高過，不代表備援區域也提高。要依災難時的完整規模預留空間。",
+      "optionRationales": {
+        "A": "用量上限不會因為分散到更多子網路而增加。",
+        "B": "正確。多數配額依區域分開計算，要先留足容錯移轉所需的額度。",
+        "C": "這會影響正式環境，也沒有處理備援區域的上限。",
+        "D": "申請需要時間，災難當下才處理會拖長復原。"
+      },
+      "commonTrap": "以為同一個帳號的配額在每個區域都一樣。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "服務配額、限流與分散式設計",
+    "sources": [
+      {
+        "title": "REL01-BP06 Verify that a sufficient gap exists between the current quotas and the maximum usage to accommodate failover",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp06.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "服務配額",
+      "DR"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0013",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一組正式環境的 EC2 執行個體常被人登入修改設定，久而久之每台都不同，出錯時也難以退回。團隊想改採不可變基礎設施，之後更新軟體時應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以自動化腳本登入每台執行個體，依序安裝更新"
+      },
+      {
+        "id": "B",
+        "text": "先更新一台執行個體，確認後再逐台登入套用"
+      },
+      {
+        "id": "C",
+        "text": "更新前替每台執行個體建立快照，再登入修改"
+      },
+      {
+        "id": "D",
+        "text": "製作新的 AMI，再以新的執行個體逐步替換舊的"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "不修改舊機器，用新映像檔替換。",
+      "correctRationale": "不可變基礎設施的重點是以新的資源取代舊的。新的 AMI 搭配 Auto Scaling 執行個體重新整理，可以逐步汰換，也容易退回前一版。",
+      "optionRationales": {
+        "A": "雖然自動化，仍是在原機器上修改，設定還是可能逐漸不同。",
+        "B": "仍是就地修改，退回舊版也困難。",
+        "C": "快照有助於還原，但做法還是修改現有機器。",
+        "D": "正確。機器建立後不再修改，有變更就整台換新。"
+      },
+      "commonTrap": "把「自動化修改」當成不可變；只要在原機器上改，就不是不可變。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "自動化與不可變基礎設施",
+    "sources": [
+      {
+        "title": "REL08-BP04 Deploy using immutable infrastructure",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08-bp04.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Use an instance refresh to update instances in an Auto Scaling group",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "不可變基礎設施",
+      "AMI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0014",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個請求會經過 Amazon API Gateway、三個 AWS Lambda 函式與 Amazon DynamoDB。使用者反映偶爾很慢，團隊想看出每個請求的時間花在哪一段。最適合使用哪一項服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS X-Ray"
+      },
+      {
+        "id": "B",
+        "text": "AWS Config"
+      },
+      {
+        "id": "C",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "D",
+        "text": "AWS Backup"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "跨服務追蹤請求，選 X-Ray。",
+      "correctRationale": "X-Ray 收集請求的追蹤資料並畫出追蹤地圖，可以找出瓶頸與延遲突然升高的位置。",
+      "optionRationales": {
+        "A": "正確。它追蹤單一請求經過的各個服務，並顯示每一段花費的時間。",
+        "B": "記錄資源設定的變更歷史，不追蹤請求。",
+        "C": "記錄誰呼叫了哪些 AWS API，用於稽核，不分析請求延遲。",
+        "D": "集中管理備份，和效能追蹤無關。"
+      },
+      "commonTrap": "CloudTrail 的名稱也有「追蹤」的意思，但它記錄的是帳號的 API 活動。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "可觀測性：找出哪裡慢、哪裡壞",
+    "sources": [
+      {
+        "title": "What is AWS X-Ray?",
+        "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "X-Ray",
+      "可觀測性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0015",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "應用伺服器分散在兩個可用區域的私有子網路，都經由第一個可用區域裡的一個可用區型 NAT 閘道連到外部付款服務。第一個可用區域故障時，另一區的伺服器也無法付款。下列哪一種調整最能消除這個問題？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在第一個可用區域再增加一個 NAT 閘道，兩個輪流使用"
+      },
+      {
+        "id": "B",
+        "text": "替現有的 NAT 閘道增加彈性 IP 位址，提高連線數量"
+      },
+      {
+        "id": "C",
+        "text": "在每個可用區域各放一個 NAT 閘道，私有子網路走同區的那個"
+      },
+      {
+        "id": "D",
+        "text": "把應用伺服器集中到第一個可用區域，靠近 NAT 閘道"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "每個可用區域各有自己的 NAT 閘道與路由。",
+      "correctRationale": "可用區型 NAT 閘道只在所在的可用區域內備援。每區各放一個，並調整路由表讓流量留在同區，就沒有跨區的單點故障。",
+      "optionRationales": {
+        "A": "兩個 NAT 閘道在同一區，該區故障時會一起失效。",
+        "B": "可以增加同時連線數，但仍依賴同一個可用區域。",
+        "C": "正確。各區有自己的出口，一區故障不影響另一區。",
+        "D": "該區故障時伺服器也一起停擺，風險更高。"
+      },
+      "commonTrap": "伺服器跨了兩區就以為沒有單點故障，忽略了共用的網路出口。區域型 NAT 閘道是另一種自動跨區的做法。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "區域、可用區域與網路",
+    "sources": [
+      {
+        "title": "NAT gateway basics",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "NAT 閘道",
+      "單點故障",
+      "路由表"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0016",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司的訂單系統使用 Amazon Aurora MySQL。為了應付整個區域失效，公司要在另一個區域保留資料庫，資料遺失以秒計，並能快速接手寫入；平時寫入都在主要區域。哪一種做法最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在同一個區域的其他可用區域增加 Aurora 讀取節點"
+      },
+      {
+        "id": "B",
+        "text": "使用 Aurora Global Database，在另一個區域建立次要叢集"
+      },
+      {
+        "id": "C",
+        "text": "每天把資料庫快照複製到另一個區域，災難時再還原"
+      },
+      {
+        "id": "D",
+        "text": "把資料匯出到 Amazon S3，再以跨區域複寫傳到另一個區域"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "關聯式資料庫的跨區域低 RPO 復原，選 Aurora Global Database。",
+      "correctRationale": "Aurora Global Database 在儲存層進行跨區域複寫，延遲低，且次要區域的叢集可以在主要區域失效時接手。",
+      "optionRationales": {
+        "A": "可以應付可用區域故障，但整個區域失效時一起受影響。",
+        "B": "正確。資料以很低的延遲複寫到另一區，災難時可將它升級為主要叢集。",
+        "C": "最多可能遺失一天的資料，還原也需要時間。",
+        "D": "匯出有間隔，災難時還要重新匯入資料庫，無法快速接手。"
+      },
+      "commonTrap": "Aurora 本來就跨可用區域存放資料，但那只防可用區域故障，不防整個區域失效。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料庫的高可用",
+    "sources": [
+      {
+        "title": "Using Amazon Aurora Global Database",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Aurora",
+      "跨區域"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0017",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一款手機遊戲在美國、歐洲、亞洲三個區域都有後端。玩家資料以玩家編號查詢，每個區域都要能在本地讀取與寫入；任一區域失效時，其他區域要能繼續提供讀寫。哪一種資料庫做法的維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Amazon RDS，並在另外兩個區域建立跨區域讀取複本"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon ElastiCache，並在三個區域各自建立獨立叢集"
+      },
+      {
+        "id": "C",
+        "text": "使用 Amazon DynamoDB，並由應用程式把資料寫入三個區域的資料表"
+      },
+      {
+        "id": "D",
+        "text": "使用 Amazon DynamoDB 全域資料表，在三個區域建立複本"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "多區域都要讀寫，選 DynamoDB 全域資料表。",
+      "correctRationale": "全域資料表是受管的多區域、多主動資料庫，應用程式讀寫就近的區域即可，不必自行開發複寫機制。",
+      "optionRationales": {
+        "A": "複本是唯讀的，其他區域無法在本地寫入。",
+        "B": "各叢集資料不會自動同步，也不適合當玩家資料的主要儲存。",
+        "C": "可以做到，但同步、重試與衝突都要自己處理。",
+        "D": "正確。每個複本都能讀寫，跨區域複寫由服務負責。"
+      },
+      "commonTrap": "跨區域讀取複本能改善讀取延遲，但不能在當地寫入。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料庫的高可用",
+    "sources": [
+      {
+        "title": "Global tables - multi-active, multi-Region replication",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "DynamoDB",
+      "全域資料表",
+      "主動-主動"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0018",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套無法修改的舊版應用程式只支援單機運作，不能由多台主機一起服務，資料存放在共用檔案目錄。目前跑在單一 Linux EC2 執行個體上。公司希望機器或可用區域故障時能自動恢復，可以接受幾分鐘的中斷。哪一種做法最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用跨可用區域、數量固定為 1 的 Auto Scaling 群組，資料放 Amazon EFS"
+      },
+      {
+        "id": "B",
+        "text": "使用跨可用區域、數量至少為 2 的 Auto Scaling 群組，資料放 Amazon EFS"
+      },
+      {
+        "id": "C",
+        "text": "使用單一可用區域、數量固定為 1 的 Auto Scaling 群組，資料放執行個體儲存體"
+      },
+      {
+        "id": "D",
+        "text": "保留原本的執行個體，並以 Amazon CloudWatch 警示通知人員手動重建"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "數量為 1 的跨區 Auto Scaling 群組，加上外部共用儲存。",
+      "correctRationale": "即使不能多台一起服務，Auto Scaling 仍會以一台為目標，自動替換故障的機器，期間可能短暫中斷。資料放在區域型的 EFS，新機器在哪個可用區域啟動都讀得到。",
+      "optionRationales": {
+        "A": "正確。機器故障時會在健康的可用區域重建，並掛載同一份資料。",
+        "B": "會長期由兩台一起服務，應用程式不支援。",
+        "C": "無法應付可用區域故障，機器替換後資料也會遺失。",
+        "D": "需要人工處理，不是自動恢復。"
+      },
+      "commonTrap": "以為 Auto Scaling 只用來增減容量；它也能用來自動替換單一機器。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "提高舊系統的可靠性",
+    "sources": [
+      {
+        "title": "What is Amazon EC2 Auto Scaling?",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Elastic File System?",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "舊系統",
+      "Auto Scaling",
+      "EFS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0019",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "客服中心每天有大量通話錄音。公司想知道客戶的情緒是正面還是負面，沒有機器學習團隊，也不想自己訓練模型。哪一種服務組合最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先用 Amazon Polly 處理錄音，再用 Amazon Translate 判斷情緒"
+      },
+      {
+        "id": "B",
+        "text": "先用 Amazon Transcribe 轉成文字，再用 Amazon Comprehend 分析情緒"
+      },
+      {
+        "id": "C",
+        "text": "先用 Amazon Textract 擷取內容，再用 Amazon Comprehend 分析情緒"
+      },
+      {
+        "id": "D",
+        "text": "先用 Amazon Transcribe 轉成文字，再用 Amazon Rekognition 分析情緒"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Transcribe 負責語音轉文字，Comprehend 負責文字情緒。",
+      "correctRationale": "兩者都是受管的 AI 服務，可以直接呼叫，不需要訓練模型。",
+      "optionRationales": {
+        "A": "Polly 是文字轉語音，方向相反；Translate 用來翻譯。",
+        "B": "正確。先把語音變成文字，再分析文字中的情緒。",
+        "C": "Textract 從文件影像擷取文字，不處理錄音。",
+        "D": "Rekognition 分析圖片與影片，不分析文字。"
+      },
+      "commonTrap": "Polly 和 Transcribe 方向相反：前者把文字變成聲音，後者把聲音變成文字。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "專用服務的使用情境",
+    "sources": [
+      {
+        "title": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Transcribe",
+      "Comprehend"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0020",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某儲存服務暫時無法連線一小時，恢復後檢查，存放的檔案一個都沒有少。下列哪一項描述最正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "耐久性受到影響，可用性沒有受到影響"
+      },
+      {
+        "id": "B",
+        "text": "耐久性與可用性都受到影響"
+      },
+      {
+        "id": "C",
+        "text": "可用性受到影響，耐久性沒有受到影響"
+      },
+      {
+        "id": "D",
+        "text": "耐久性與可用性都沒有受到影響"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "連不上是可用性，資料不見才是耐久性。",
+      "correctRationale": "可用性衡量需要時能不能存取，耐久性衡量資料能不能長期完整保存，兩者是不同的指標。",
+      "optionRationales": {
+        "A": "剛好相反；檔案沒有遺失，表示耐久性沒有問題。",
+        "B": "資料完整保留，耐久性沒有受到影響。",
+        "C": "正確。一小時無法使用屬於可用性問題，資料沒有遺失。",
+        "D": "有一小時無法存取，可用性確實受到影響。"
+      },
+      "commonTrap": "S3 Standard 的耐久性與可用性設計目標數字不同，看題目時要分清楚是哪一個。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "可用性、容錯與耐久性",
+    "sources": [
+      {
+        "title": "Data protection in Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "耐久性",
+      "可用性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0021",
+    "domain": "S2",
+    "task": "S22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司的網路、伺服器與資料庫設定都是人工建立。災難演練時，團隊花了兩天才在另一個區域重建環境，而且設定和正式環境不一致。哪一種做法最能縮短重建時間並維持一致？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把建置步驟寫成詳細文件，並由兩人一組操作"
+      },
+      {
+        "id": "B",
+        "text": "替正式環境的每台伺服器定期建立磁碟快照"
+      },
+      {
+        "id": "C",
+        "text": "用 AWS Config 記錄正式環境的資源設定歷史"
+      },
+      {
+        "id": "D",
+        "text": "用 AWS CloudFormation 範本定義並部署環境"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "用 CloudFormation 範本重建環境。",
+      "correctRationale": "基礎設施即程式碼把設定寫成範本，部署可重複、可版本控管，正式與備援區域也能使用同一份定義。",
+      "optionRationales": {
+        "A": "仍然是人工操作，速度慢，也容易遺漏。",
+        "B": "只保存磁碟內容，網路與其他資源仍要重新設定。",
+        "C": "可以查出設定差異，但不會自動建立整套環境。",
+        "D": "正確。同一份範本可以在另一個區域重複建立一致的環境。"
+      },
+      "commonTrap": "AWS Config 看得到設定，但它的用途是記錄與稽核，不是部署整套環境。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "自動化與不可變基礎設施",
+    "sources": [
+      {
+        "title": "What is CloudFormation?",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Managing stacks across accounts and Regions with StackSets",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "CloudFormation",
+      "基礎設施即程式碼"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0022",
+    "domain": "S2",
+    "task": "S22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司把合約檔案存放在 Amazon S3。需要能救回被員工誤刪或覆寫的檔案，也要在整個區域失效時，於另一個區域保有新上傳的檔案。應該啟用哪些功能？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 版本控制，保留檔案的先前版本"
+      },
+      {
+        "id": "B",
+        "text": "S3 傳輸加速，加快檔案上傳的速度"
+      },
+      {
+        "id": "C",
+        "text": "S3 跨區域複寫，把新物件複製到另一個區域"
+      },
+      {
+        "id": "D",
+        "text": "S3 同區域複寫，把新物件複製到另一個儲存貯體"
+      },
+      {
+        "id": "E",
+        "text": "S3 生命週期規則，把舊檔案移到較便宜的儲存類別"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "版本控制防誤刪，跨區域複寫防區域失效。",
+      "correctRationale": "兩個需求對應兩種故障：人為錯誤要能回到過去版本，區域失效要在別的區域有副本。",
+      "optionRationales": {
+        "A": "正確。誤刪或覆寫後，可以取回先前的版本。",
+        "B": "改善遠距離上傳速度，不提供保護或備援。",
+        "C": "正確。新上傳的物件會自動非同步複製到另一個區域。",
+        "D": "副本仍在同一個區域，無法應付整個區域失效。",
+        "E": "用來降低儲存成本，不能救回誤刪的檔案。"
+      },
+      "commonTrap": "只選複寫；複寫的目的是多一份副本，回到過去版本要靠版本控制。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "備份、耐久性與複寫",
+    "sources": [
+      {
+        "title": "Retaining multiple versions of objects with S3 Versioning",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Replicating objects within and across Regions",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "S3",
+      "版本控制",
+      "CRR"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0023",
+    "domain": "S2",
+    "task": "S22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個網站的架構如下：一個跨可用區域的 Application Load Balancer；後面只有一台 EC2 執行個體，工作階段存在它的記憶體；資料庫是單一可用區域的 Amazon RDS。公司要讓網站在單一可用區域故障時仍能服務，登入狀態也不能只存在單一機器上。應該做哪些調整？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "以跨兩個可用區域的 Auto Scaling 群組執行至少兩台執行個體"
+      },
+      {
+        "id": "B",
+        "text": "把唯一的執行個體換成更大的規格，並啟用詳細監控"
+      },
+      {
+        "id": "C",
+        "text": "把工作階段移到跨可用區域、具自動容錯移轉的 Amazon ElastiCache"
+      },
+      {
+        "id": "D",
+        "text": "在負載平衡器啟用黏性工作階段，保留使用者的登入狀態"
+      },
+      {
+        "id": "E",
+        "text": "把 Amazon RDS 改為 Multi-AZ 部署"
+      },
+      {
+        "id": "F",
+        "text": "替 Amazon RDS 在同一個可用區域建立一個讀取複本"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "運算、工作階段、資料庫三層都要跨可用區域。",
+      "correctRationale": "負載平衡器已經跨可用區域，剩下的單點故障是唯一的執行個體、記憶體中的狀態與單一可用區域的資料庫。",
+      "optionRationales": {
+        "A": "正確。任一可用區域故障時，另一區仍有機器服務。",
+        "B": "仍是單點故障，只是效能較好、看得更清楚。",
+        "C": "正確。登入狀態不再依賴某一台機器或某一個可用區域。",
+        "D": "狀態仍在單一機器上，機器故障就會遺失。",
+        "E": "正確。資料庫故障時會自動切換到另一個可用區域。",
+        "F": "可以分擔讀取，但該可用區域故障時一起受影響。"
+      },
+      "commonTrap": "只處理其中一層；整體可用性取決於每一個必要元件。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "負載平衡與自動修復",
+    "sources": [
+      {
+        "title": "What is Amazon EC2 Auto Scaling?",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Multi-AZ DB instance deployments for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "REL10-BP01 Deploy the workload to multiple locations",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Minimizing downtime in ElastiCache by using Multi-AZ with Valkey and Redis OSS",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "單點故障",
+      "高可用"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0024",
+    "domain": "S2",
+    "task": "S22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "應用程式呼叫 AWS API 時偶爾收到限流錯誤。目前程式一失敗就立刻重試，而且不限次數，尖峰時錯誤反而越來越多。哪些做法能改善？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "逐次拉長重試間隔，並加入隨機的等待時間"
+      },
+      {
+        "id": "B",
+        "text": "在失敗時同時送出多個相同的請求，提高成功機會"
+      },
+      {
+        "id": "C",
+        "text": "把每次重試的間隔固定為 1 毫秒，加快恢復速度"
+      },
+      {
+        "id": "D",
+        "text": "限制重試次數，超過後回報失敗或改用備用處理"
+      },
+      {
+        "id": "E",
+        "text": "把同一個請求輪流改用不同的名稱送出，避開限制"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "指數退避加隨機間隔，並限制重試次數。",
+      "correctRationale": "限流代表短時間內請求過多。拉開時間、錯開彼此、設定上限，才能讓系統有機會恢復。",
+      "optionRationales": {
+        "A": "正確。指數退避加上隨機間隔，能避免大量請求同時重試。",
+        "B": "請求變得更多，限流會更嚴重。",
+        "C": "間隔太短，等於持續增加負擔。",
+        "D": "正確。設定上限可避免無止盡的重試拖垮系統。",
+        "E": "限流依用量計算，換名稱不會減少請求數，也增加除錯難度。"
+      },
+      "commonTrap": "以為重試越快越容易成功；密集重試會形成重試風暴。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "服務配額、限流與分散式設計",
+    "sources": [
+      {
+        "title": "REL05-BP03 Control and limit retry calls",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "限流",
+      "指數退避"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0025",
+    "domain": "S2",
+    "task": "S22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司使用 Amazon EC2、Amazon EFS、Amazon RDS 與 Amazon DynamoDB，目前各服務各自備份。稽核要求集中設定備份排程，在另一個區域保留一份，並防止任何人在保留期間內刪除備份。應該採用哪些做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 AWS Backup 的備份計畫統一排程，並設定複製到另一個區域"
+      },
+      {
+        "id": "B",
+        "text": "替每個服務各寫一個 AWS Lambda 函式，定時建立備份"
+      },
+      {
+        "id": "C",
+        "text": "用 AWS Config 記錄每個服務的設定，作為還原依據"
+      },
+      {
+        "id": "D",
+        "text": "用法規遵循模式的 AWS Backup Vault Lock 鎖定備份保存庫"
+      },
+      {
+        "id": "E",
+        "text": "把備份保存庫的名稱設為機密，並只告訴備份管理員"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "AWS Backup 集中管理，Vault Lock 防止刪除。",
+      "correctRationale": "AWS Backup 的備份計畫涵蓋排程、保留與跨區域複製；Vault Lock 的法規遵循模式在生效後，連管理員也不能提前刪除備份。",
+      "optionRationales": {
+        "A": "正確。一份計畫就能管理多種服務，並自動建立跨區域副本。",
+        "B": "備份邏輯分散，程式也要自己維護，不符合集中管理。",
+        "C": "它保存的是設定歷史，不是資料備份。",
+        "D": "正確。鎖定生效後，保留期間內的備份無法被刪除。",
+        "E": "隱藏名稱不是存取控制，有權限的人仍可刪除。"
+      },
+      "commonTrap": "只做集中備份而忽略「任何人都不能刪除」；治理模式下，有足夠權限的人仍可移除鎖定。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "備份、耐久性與複寫",
+    "sources": [
+      {
+        "title": "What is AWS Backup?",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Creating backup copies across AWS Regions",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Backup Vault Lock",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Backup",
+      "Vault Lock"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S22-0026",
+    "domain": "S2",
+    "task": "S22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "業務部門要求「客戶在 99.9% 的時間都能成功結帳」。架構師要選擇指標來衡量是否達成。下列哪些最適合？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "結帳請求的成功比例"
+      },
+      {
+        "id": "B",
+        "text": "EC2 執行個體的平均 CPU 使用率"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EBS 磁碟區的剩餘空間"
+      },
+      {
+        "id": "D",
+        "text": "定時模擬結帳流程的腳本成功率"
+      },
+      {
+        "id": "E",
+        "text": "每月新建立的執行個體數量"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "選能反映客戶體驗的指標。",
+      "correctRationale": "可用性目標來自業務需求，所以要衡量客戶真正在意的結果。可以用服務指標計算成功比例，並用 CloudWatch Synthetics 定時模擬操作。",
+      "optionRationales": {
+        "A": "正確。它直接反映客戶能否完成結帳。",
+        "B": "有助於調整容量，但 CPU 正常時結帳仍可能失敗。",
+        "C": "屬於資源狀態，無法代表客戶是否成功結帳。",
+        "D": "正確。即使沒有真實流量，也能持續驗證結帳是否可用。",
+        "E": "反映資源變動，和結帳是否成功沒有直接關係。"
+      },
+      "commonTrap": "拿容易取得的資源指標代替業務指標；伺服器正常不等於客戶可以使用。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "可觀測性：找出哪裡慢、哪裡壞",
+    "sources": [
+      {
+        "title": "Service level objectives (SLOs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Synthetic monitoring (canaries)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "指標",
+      "CloudWatch"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

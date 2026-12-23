@@ -1,0 +1,652 @@
+{
+  "lastVerifiedAt": "2026-12-22",
+  "notes": "領域名稱、比重與任務編號依官方考試指南；中文名稱為本站自譯。代碼為本站自編：F 開頭是 AIF-C01，S 開頭是 SAA-C03，例如 F11 對應 AIF-C01 的 Task 1.1。questionTarget 是本站的出題目標，不是官方題數。scopeTerms 是講義必須教到的詞（正規表示式，任一寫法出現即可）。",
+  "exams": [
+    {
+      "id": "aif",
+      "code": "AIF-C01",
+      "name": "AWS Certified AI Practitioner",
+      "nameZh": "AI 從業人員（基礎級）",
+      "guideVersion": "AIF-C01 v1.2",
+      "guidePublishedAt": "2026-10-29",
+      "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+      "revisionsUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
+      "examPageUrl": "https://aws.amazon.com/tw/certification/certified-ai-practitioner/",
+      "rules": {
+        "totalQuestions": 65,
+        "scoredQuestions": 50,
+        "unscoredQuestions": 15,
+        "durationMinutes": 90,
+        "scaledScoreMin": 100,
+        "scaledScoreMax": 1000,
+        "passingScaledScore": 700,
+        "feeUsd": 100
+      },
+      "lessonChars": [
+        4000,
+        9000
+      ],
+      "domains": [
+        {
+          "code": "F1",
+          "name": "AI 與機器學習基礎",
+          "nameEn": "Fundamentals of AI and ML",
+          "weight": 20,
+          "tasks": [
+            {
+              "code": "F11",
+              "official": "1.1",
+              "name": "AI 基本概念與名詞",
+              "questionTarget": 14,
+              "scopeTerms": [
+                "深度學習",
+                "神經網路",
+                "代理式",
+                "批次",
+                "即時",
+                "非同步",
+                "無伺服器|serverless",
+                "監督式",
+                "非監督式",
+                "強化學習",
+                "時間序列",
+                "過度擬合|過擬合",
+                "公平"
+              ]
+            },
+            {
+              "code": "F12",
+              "official": "1.2",
+              "name": "AI 的實際應用情境",
+              "questionTarget": 14,
+              "scopeTerms": [
+                "迴歸",
+                "分類",
+                "分群",
+                "SageMaker AI",
+                "Transcribe",
+                "Translate",
+                "Comprehend",
+                "Lex",
+                "Polly",
+                "詐欺",
+                "可解釋",
+                "成本效益"
+              ]
+            },
+            {
+              "code": "F13",
+              "official": "1.3",
+              "name": "AI／ML 開發生命週期",
+              "questionTarget": 14,
+              "scopeTerms": [
+                "MLOps",
+                "Bedrock",
+                "Amazon Quick",
+                "Kiro",
+                "SageMaker AI",
+                "準確率",
+                "精確率",
+                "召回率",
+                "F1",
+                "ROI|投資報酬",
+                "技術債",
+                "重新訓練|再訓練"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "F2",
+          "name": "生成式 AI 基礎",
+          "nameEn": "Fundamentals of GenAI",
+          "weight": 24,
+          "tasks": [
+            {
+              "code": "F21",
+              "official": "2.1",
+              "name": "生成式 AI 基本概念",
+              "questionTarget": 20,
+              "scopeTerms": [
+                "[Tt]oken",
+                "分塊|切塊|chunking",
+                "嵌入",
+                "向量",
+                "Transformer",
+                "多模態",
+                "擴散模型",
+                "預訓練",
+                "微調",
+                "上下文工程|情境工程|context engineering",
+                "MCP",
+                "多代理",
+                "記憶"
+              ]
+            },
+            {
+              "code": "F22",
+              "official": "2.2",
+              "name": "生成式 AI 的能力與限制",
+              "questionTarget": 14,
+              "scopeTerms": [
+                "幻覺",
+                "不確定性|非確定性",
+                "可解釋|可詮釋",
+                "延遲",
+                "合規",
+                "轉換率",
+                "ROI|投資報酬",
+                "顧客終身價值|客戶終身價值"
+              ]
+            },
+            {
+              "code": "F23",
+              "official": "2.3",
+              "name": "AWS 的生成式 AI 服務與基礎設施",
+              "questionTarget": 16,
+              "scopeTerms": [
+                "Bedrock",
+                "SageMaker AI",
+                "JumpStart",
+                "Amazon Quick",
+                "Kiro",
+                "Strands Agents",
+                "AgentCore",
+                "[Pp]rovisioned [Tt]hroughput|佈建輸送量",
+                "區域|Region"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "F3",
+          "name": "基礎模型的應用",
+          "nameEn": "Applications of Foundation Models",
+          "weight": 28,
+          "tasks": [
+            {
+              "code": "F31",
+              "official": "3.1",
+              "name": "基礎模型應用的設計考量",
+              "questionTarget": 17,
+              "scopeTerms": [
+                "[Tt]emperature|溫度",
+                "RAG",
+                "Knowledge Bases",
+                "OpenSearch",
+                "Aurora",
+                "Neptune",
+                "PostgreSQL",
+                "提示快取|prompt caching",
+                "蒸餾",
+                "代理"
+              ]
+            },
+            {
+              "code": "F32",
+              "official": "3.2",
+              "name": "提示工程技巧",
+              "questionTarget": 14,
+              "scopeTerms": [
+                "思維鏈|chain-of-thought",
+                "零樣本|zero-shot",
+                "少樣本|few-shot",
+                "負面提示|negative prompt",
+                "範本|模板",
+                "越獄|jailbreak",
+                "劫持|hijack",
+                "Prompt Management"
+              ]
+            },
+            {
+              "code": "F33",
+              "official": "3.3",
+              "name": "基礎模型的訓練與微調",
+              "questionTarget": 12,
+              "scopeTerms": [
+                "預訓練",
+                "持續預訓練",
+                "指令微調|指令調校",
+                "遷移學習",
+                "蒸餾",
+                "RLHF",
+                "標註|標記",
+                "代表性"
+              ]
+            },
+            {
+              "code": "F34",
+              "official": "3.4",
+              "name": "基礎模型的效能評估",
+              "questionTarget": 16,
+              "scopeTerms": [
+                "ROUGE",
+                "BLEU",
+                "BERTScore",
+                "LLM-as-a-judge|LLM 評審",
+                "基準資料集|benchmark",
+                "人工評估|human-in-the-loop",
+                "任務完成率",
+                "每次互動成本"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "F4",
+          "name": "負責任的 AI",
+          "nameEn": "Guidelines for Responsible AI",
+          "weight": 14,
+          "tasks": [
+            {
+              "code": "F41",
+              "official": "4.1",
+              "name": "開發負責任的 AI 系統",
+              "questionTarget": 17,
+              "scopeTerms": [
+                "偏差|偏見",
+                "公平",
+                "包容",
+                "穩健|強健",
+                "真實性",
+                "Guardrails",
+                "永續",
+                "智慧財產",
+                "變異|方差",
+                "欠擬合|低度擬合",
+                "子群體|次群體|分組分析"
+              ]
+            },
+            {
+              "code": "F42",
+              "official": "4.2",
+              "name": "透明且可解釋的模型",
+              "questionTarget": 12,
+              "scopeTerms": [
+                "透明",
+                "可解釋",
+                "Model Cards",
+                "開源|開放原始碼",
+                "授權",
+                "以人為本|以人為中心",
+                "回饋"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "F5",
+          "name": "AI 的安全、合規與治理",
+          "nameEn": "Security, Compliance, and Governance for AI Solutions",
+          "weight": 14,
+          "tasks": [
+            {
+              "code": "F51",
+              "official": "5.1",
+              "name": "保護 AI 系統",
+              "questionTarget": 17,
+              "scopeTerms": [
+                "IAM",
+                "加密",
+                "Macie",
+                "PrivateLink",
+                "共同責任|共享責任|責任共擔",
+                "AgentCore Identity",
+                "Policy in AgentCore|AgentCore Policy",
+                "Guardrails",
+                "資料歷程|資料譜系|data lineage",
+                "提示注入|prompt injection",
+                "信心分數|信賴分數|confidence"
+              ]
+            },
+            {
+              "code": "F52",
+              "official": "5.2",
+              "name": "AI 的治理與法規遵循",
+              "questionTarget": 13,
+              "scopeTerms": [
+                "AWS Config",
+                "Inspector",
+                "Artifact",
+                "CloudTrail",
+                "Trusted Advisor",
+                "駐留|落地|residency",
+                "保留|留存",
+                "Generative AI Security Scoping Matrix"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saa",
+      "code": "SAA-C03",
+      "name": "AWS Certified Solutions Architect – Associate",
+      "nameZh": "解決方案架構師（助理級）",
+      "guideVersion": "SAA-C03 v1.1",
+      "guidePublishedAt": "2026-10-29",
+      "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
+      "revisionsUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-revisions.html",
+      "examPageUrl": "https://aws.amazon.com/tw/certification/certified-solutions-architect-associate/",
+      "rules": {
+        "totalQuestions": 65,
+        "scoredQuestions": 50,
+        "unscoredQuestions": 15,
+        "durationMinutes": 130,
+        "scaledScoreMin": 100,
+        "scaledScoreMax": 1000,
+        "passingScaledScore": 720,
+        "feeUsd": 150
+      },
+      "lessonChars": [
+        5000,
+        14000
+      ],
+      "domains": [
+        {
+          "code": "S1",
+          "name": "設計安全的架構",
+          "nameEn": "Design Secure Architectures",
+          "weight": 30,
+          "tasks": [
+            {
+              "code": "S11",
+              "official": "1.1",
+              "name": "設計 AWS 資源的安全存取",
+              "questionTarget": 21,
+              "scopeTerms": [
+                "IAM Identity Center",
+                "MFA",
+                "最小權限",
+                "角色",
+                "STS",
+                "跨帳戶|跨帳號",
+                "Control Tower",
+                "SCP",
+                "資源型政策|資源政策|resource-based",
+                "聯合|federat",
+                "共同責任|共享責任|責任共擔",
+                "可用區域|Availability Zone"
+              ]
+            },
+            {
+              "code": "S12",
+              "official": "1.2",
+              "name": "設計安全的工作負載與應用程式",
+              "questionTarget": 21,
+              "scopeTerms": [
+                "安全群組|security group",
+                "網路 ACL|network ACL",
+                "路由表|route table",
+                "NAT 閘道|NAT gateway",
+                "私有子網路|private subnet",
+                "Shield",
+                "WAF",
+                "Secrets Manager",
+                "Cognito",
+                "GuardDuty",
+                "Macie",
+                "Direct Connect",
+                "VPN",
+                "VPC 端點|VPC endpoint",
+                "SQL injection|SQL 注入|SQL 隱碼"
+              ]
+            },
+            {
+              "code": "S13",
+              "official": "1.3",
+              "name": "決定合適的資料安全控制",
+              "questionTarget": 20,
+              "scopeTerms": [
+                "KMS",
+                "Certificate Manager",
+                "TLS",
+                "金鑰政策|key policy",
+                "輪換|輪替",
+                "備份",
+                "複寫|複製",
+                "保留",
+                "生命週期",
+                "分類"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S2",
+          "name": "設計具韌性的架構",
+          "nameEn": "Design Resilient Architectures",
+          "weight": 26,
+          "tasks": [
+            {
+              "code": "S21",
+              "official": "2.1",
+              "name": "設計可擴展且鬆散耦合的架構",
+              "questionTarget": 28,
+              "scopeTerms": [
+                "API Gateway",
+                "SQS",
+                "SNS",
+                "EventBridge",
+                "Step Functions",
+                "Lambda",
+                "Fargate",
+                "ECS",
+                "EKS",
+                "Transfer Family",
+                "Application Load Balancer",
+                "CloudFront",
+                "快取",
+                "無狀態",
+                "水平擴展|水平擴充",
+                "垂直擴展|垂直擴充",
+                "僅供讀取複本|讀取複本|read replica"
+              ]
+            },
+            {
+              "code": "S22",
+              "official": "2.2",
+              "name": "設計高可用與容錯的架構",
+              "questionTarget": 26,
+              "scopeTerms": [
+                "可用區域|Availability Zone",
+                "Route 53",
+                "RPO",
+                "RTO",
+                "備份與還原|backup and restore",
+                "pilot light|指示燈",
+                "warm standby|暖待命|溫待命",
+                "active-active|雙主動|主動-主動",
+                "不可變|immutable",
+                "RDS Proxy",
+                "服務配額|service quota",
+                "X-Ray",
+                "單點故障",
+                "耐久性|持久性"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S3",
+          "name": "設計高效能的架構",
+          "nameEn": "Design High-Performing Architectures",
+          "weight": 24,
+          "tasks": [
+            {
+              "code": "S31",
+              "official": "3.1",
+              "name": "高效能與可擴展的儲存",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "Amazon S3",
+                "EFS",
+                "EBS",
+                "FSx",
+                "Storage Gateway",
+                "物件",
+                "區塊",
+                "IOPS",
+                "吞吐量|輸送量"
+              ]
+            },
+            {
+              "code": "S32",
+              "official": "3.2",
+              "name": "高效能與彈性的運算",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "AWS Batch",
+                "EMR",
+                "Fargate",
+                "Lambda",
+                "Auto Scaling",
+                "記憶體",
+                "執行個體類型|執行個體系列",
+                "ECS",
+                "EKS",
+                "SQS"
+              ]
+            },
+            {
+              "code": "S33",
+              "official": "3.3",
+              "name": "高效能的資料庫",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "ElastiCache",
+                "Aurora",
+                "DynamoDB",
+                "RDS",
+                "Provisioned IOPS|佈建 IOPS",
+                "讀取複本|read replica",
+                "RDS Proxy",
+                "容量單位",
+                "異質|heterogeneous",
+                "同質|homogeneous"
+              ]
+            },
+            {
+              "code": "S34",
+              "official": "3.4",
+              "name": "高效能與可擴展的網路",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "CloudFront",
+                "Global Accelerator",
+                "Direct Connect",
+                "VPN",
+                "PrivateLink",
+                "Application Load Balancer",
+                "Network Load Balancer",
+                "子網路",
+                "CIDR",
+                "Transit Gateway"
+              ]
+            },
+            {
+              "code": "S35",
+              "official": "3.5",
+              "name": "資料擷取與轉換",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "Athena",
+                "Lake Formation",
+                "Amazon Quick",
+                "DataSync",
+                "Storage Gateway",
+                "Glue",
+                "Kinesis",
+                "EMR",
+                "[Pp]arquet",
+                "資料湖"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S4",
+          "name": "設計成本最佳化的架構",
+          "nameEn": "Design Cost-Optimized Architectures",
+          "weight": 20,
+          "tasks": [
+            {
+              "code": "S41",
+              "official": "4.1",
+              "name": "成本最佳化的儲存",
+              "questionTarget": 11,
+              "scopeTerms": [
+                "Requester Pays|請求者付費|申請者付款",
+                "Cost Explorer",
+                "AWS Budgets",
+                "成本和用量報告|成本與用量報告|Cost and Usage Report",
+                "成本分配標籤|cost allocation tag",
+                "生命週期",
+                "Glacier",
+                "Intelligent-Tiering",
+                "HDD",
+                "SSD",
+                "Storage Gateway"
+              ]
+            },
+            {
+              "code": "S42",
+              "official": "4.2",
+              "name": "成本最佳化的運算",
+              "questionTarget": 11,
+              "scopeTerms": [
+                "Spot",
+                "Reserved Instances|預留執行個體",
+                "Savings Plans",
+                "Outposts",
+                "休眠|hibernat",
+                "Lambda",
+                "Fargate",
+                "Gateway Load Balancer",
+                "Network Load Balancer",
+                "執行個體系列"
+              ]
+            },
+            {
+              "code": "S43",
+              "official": "4.3",
+              "name": "成本最佳化的資料庫",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "DynamoDB",
+                "Aurora",
+                "RDS",
+                "無伺服器|serverless",
+                "快照",
+                "保留",
+                "時間序列",
+                "欄式|直欄式|columnar",
+                "快取",
+                "異質|heterogeneous"
+              ]
+            },
+            {
+              "code": "S44",
+              "official": "4.4",
+              "name": "成本最佳化的網路",
+              "questionTarget": 10,
+              "scopeTerms": [
+                "NAT 閘道|NAT gateway",
+                "NAT 執行個體|NAT instance",
+                "Transit Gateway",
+                "對等互連|對等連線|VPC peering",
+                "VPC 端點|VPC endpoint",
+                "Direct Connect",
+                "VPN",
+                "CloudFront",
+                "節流|throttl",
+                "資料傳輸"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

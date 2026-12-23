@@ -1,0 +1,762 @@
+[
+  {
+    "id": "original-F42-0001",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "保險公司要挑選一種模型，讓業務人員能直接看出每個條件怎麼影響結果，不必再借助其他解釋工具。下列哪一種最符合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "深度神經網路"
+      },
+      {
+        "id": "B",
+        "text": "大型語言模型"
+      },
+      {
+        "id": "C",
+        "text": "決策樹"
+      },
+      {
+        "id": "D",
+        "text": "擴散模型"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "決策樹可以直接看懂判斷過程。",
+      "correctRationale": "決策樹把判斷拆成一連串條件，人可以從頭到尾跟著走一遍，所以本身就容易解釋。",
+      "optionRationales": {
+        "A": "層數與參數非常多，很難直接看出每個條件的影響。",
+        "B": "參數量龐大，輸出又帶有隨機性，不容易直接解釋。",
+        "C": "正確。沿著每個條件的分支往下看，就知道結果怎麼來。",
+        "D": "擴散模型用來生成圖片等內容，內部運算也不容易解釋。"
+      },
+      "commonTrap": "把功能強大的模型當成容易理解的模型。越複雜的模型，通常越難直接解釋。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "容易解釋與不容易解釋的模型",
+    "sources": [
+      {
+        "title": "RAISP02-BP07 Incorporate explainability mechanisms into the core AI system",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "可解釋性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0002",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "網站在聊天視窗開頭寫著「你正在和 AI 對話，它可能會出錯」，並附上用途與限制的說明。這主要是在落實負責任 AI 的哪個面向？",
+    "options": [
+      {
+        "id": "A",
+        "text": "透明度"
+      },
+      {
+        "id": "B",
+        "text": "穩健性"
+      },
+      {
+        "id": "C",
+        "text": "可解釋性"
+      },
+      {
+        "id": "D",
+        "text": "包容性"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "告知正在使用 AI 與它的限制，是透明度。",
+      "correctRationale": "透明度的目的，是讓相關的人在知情的情況下決定怎麼使用系統。告知對象是 AI、說明用途與限制，都是常見的做法。",
+      "optionRationales": {
+        "A": "正確。讓使用者得到足夠資訊，再決定要不要用、怎麼用。",
+        "B": "穩健性看輸入有變化時能不能維持正確，和告知使用者無關。",
+        "C": "可解釋性說明某個結果怎麼得出，這段文字沒有解釋任何一則回答的理由。",
+        "D": "包容性看設計與資料是否涵蓋各種使用者，題目沒有談到這一點。"
+      },
+      "commonTrap": "把透明度和可解釋性混在一起。前者談整個系統的資訊，後者談某個結果的原因。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "透明度與可解釋性",
+    "sources": [
+      {
+        "title": "Responsible AI Lens（AWS Well-Architected）",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/responsible-ai-lens.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAIRC03-BP10 Measure transparency quality",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "透明度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0003",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "信用評分系統使用深度神經網路，短期內無法更換。主管想知道某位客戶被拒時，收入、負債等欄位各有多少影響。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "查看模型卡記錄的整體準確率與風險等級"
+      },
+      {
+        "id": "B",
+        "text": "增加神經網路的層數，讓預測結果更準確"
+      },
+      {
+        "id": "C",
+        "text": "蒐集更多客戶資料，重新計算整體的錯誤率"
+      },
+      {
+        "id": "D",
+        "text": "用 SHAP 等特徵歸因方法，估算各欄位的影響"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "不能換模型時，用特徵歸因解釋單一結果。",
+      "correctRationale": "特徵歸因會估算每個輸入欄位把結果往哪個方向推、推了多少。複雜模型無法直接看懂時，常在事後加上這類方法。",
+      "optionRationales": {
+        "A": "模型卡提供模型的整體資訊，不會說明某位客戶被拒的原因。",
+        "B": "更準確不等於更好解釋，層數增加反而更難看懂。",
+        "C": "整體錯誤率看不出單一決定裡每個欄位的影響。",
+        "D": "正確。特徵歸因可以針對單一結果，估算每個欄位的貢獻。"
+      },
+      "commonTrap": "以為提高準確率就能解決看不懂的問題。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "容易解釋與不容易解釋的模型",
+    "sources": [
+      {
+        "title": "RAISP02-BP07 Incorporate explainability mechanisms into the core AI system",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Feature Attributions that Use Shapley Values",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-shapley-values.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "特徵歸因",
+      "SHAP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0004",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "資料科學團隊要把自行訓練的模型交給風險管理部門。對方要求在同一份文件看到預定用途、風險等級與評估結果，而且修改要留下版本。應使用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SageMaker Model Cards"
+      },
+      {
+        "id": "C",
+        "text": "AWS AI Service Cards"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock Guardrails"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要記錄自家模型，用 Model Cards。",
+      "correctRationale": "Amazon SageMaker Model Cards 把模型的預定用途、風險等級、訓練細節與評估結果放在一處。內容修改後會產生新版本，也能匯出給其他部門。",
+      "optionRationales": {
+        "A": "AWS Artifact 提供 AWS 的合規報告與合約，不會記錄你訓練的模型。",
+        "B": "正確。集中記錄模型的用途、風險等級、訓練與評估資訊，並保留版本。",
+        "C": "這是 AWS 為自家服務與模型公開的說明，不是用來記錄你自己的模型。",
+        "D": "這是執行時檢查輸入與輸出的防護，不是文件工具。"
+      },
+      "commonTrap": "名稱相近的 AI Service Cards 是 AWS 寫的，內容是 AWS 自家的服務與模型。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "practical",
+    "lessonSection": "了解模型的工具與資訊",
+    "sources": [
+      {
+        "title": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Model Cards",
+      "透明度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0005",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊打算使用 Amazon Nova，想先了解 AWS 公布的預定用途、限制與負責任 AI 的設計考量。應查閱哪一項資源？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SageMaker Model Cards"
+      },
+      {
+        "id": "B",
+        "text": "AWS Artifact 的合規報告"
+      },
+      {
+        "id": "C",
+        "text": "AWS AI Service Cards"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock Evaluations 的報告"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "AWS 自家模型的說明，看 AI Service Cards。",
+      "correctRationale": "AWS AI Service Cards 是 AWS 公開的透明度文件，每一份說明一項服務或模型的預定用途、限制、負責任 AI 的設計考量與使用建議。",
+      "optionRationales": {
+        "A": "這項功能讓你記錄自己的模型，AWS 對 Amazon Nova 的說明不在這裡。",
+        "B": "合規報告說明 AWS 的安全控制符合哪些標準，不會介紹模型適合做什麼。",
+        "C": "正確。AWS 用這些文件說明自家 AI 服務與模型的用途、限制與設計考量。",
+        "D": "評估報告是你自己執行測試後得到的結果，不是 AWS 公布的說明。"
+      },
+      "commonTrap": "看到「卡」就選 Model Cards。先判斷是誰的模型、由誰撰寫。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "了解模型的工具與資訊",
+    "sources": [
+      {
+        "title": "Resources that promote AI transparency（AWS AI Service Cards）",
+        "url": "https://aws.amazon.com/ai/responsible-ai/resources/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS AI Service Card：Amazon Nova 2 Lite",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AI Service Cards"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0006",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "產品團隊要從兩個基礎模型中選一個，並向主管說明理由。他們想用自家的提問當測試題，比較正確性、有害程度與刻板印象，並取得分數。應使用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Bedrock Evaluations"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SageMaker Model Cards"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Bedrock Guardrails"
+      },
+      {
+        "id": "D",
+        "text": "AWS AI Service Cards"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要用自己的資料比較模型，用 Amazon Bedrock Evaluations。",
+      "correctRationale": "Amazon Bedrock Evaluations 可以使用自訂的提示資料集，並提供正確性、有害程度、刻板印象等指標，讓選擇有數據可以說明。",
+      "optionRationales": {
+        "A": "正確。可以用自己的提示資料集測試模型，並得到各項指標的分數。",
+        "B": "模型卡用來保存資訊，不會替你測試模型。",
+        "C": "防護在執行時擋下內容，不會產生兩個模型的比較分數。",
+        "D": "這是 AWS 公開的說明文件，沒有用你的提問測試過。"
+      },
+      "commonTrap": "把保存資訊的工具當成測試工具。先有評估結果，才有內容可以寫進模型卡。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "了解模型的工具與資訊",
+    "sources": [
+      {
+        "title": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Use metrics to understand model performance",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Bedrock Evaluations"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0007",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "供應商說某個模型是「開源」，但只提供權重下載，沒有公開訓練程式碼，也沒有說明訓練資料。依開放原始碼促進會（OSI）的定義，哪一種判斷最恰當？",
+    "options": [
+      {
+        "id": "A",
+        "text": "已經符合，因為任何人都可以下載權重來使用"
+      },
+      {
+        "id": "B",
+        "text": "已經符合，因為權重就包含模型學到的知識"
+      },
+      {
+        "id": "C",
+        "text": "還不符合，因為開源模型不可以由企業提供"
+      },
+      {
+        "id": "D",
+        "text": "還不符合，因為缺少訓練資料的資訊與程式碼"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "只有權重，還不算 OSI 定義的開源 AI。",
+      "correctRationale": "OSI 的定義要求提供訓練資料的詳細資訊、完整的程式碼與模型參數，讓人能使用、研究、修改與分享。只提供權重的模型，通常稱為開放權重模型。",
+      "optionRationales": {
+        "A": "能下載只是其中一部分，定義還要求資料資訊與程式碼。",
+        "B": "權重是訓練的結果，看不出用了什麼資料、怎麼訓練。",
+        "C": "定義看的是提供哪些內容與自由，沒有限制提供者的身分。",
+        "D": "正確。這些內容能讓別人研究並修改模型。"
+      },
+      "commonTrap": "把「可以下載」和「開源」畫上等號。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "開源模型、資料與授權",
+    "sources": [
+      {
+        "title": "The Open Source AI Definition 1.0",
+        "url": "https://opensource.org/ai/open-source-ai-definition",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "開源",
+      "開放權重"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0008",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "新創公司想把一個從 Amazon SageMaker JumpStart 取得的公開模型，放進要收費的產品。部署前最應該先做什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先微調模型，因為調整過後就不適用原本的授權"
+      },
+      {
+        "id": "B",
+        "text": "閱讀模型的授權條款，確認允許這種商業用途"
+      },
+      {
+        "id": "C",
+        "text": "直接部署，因為 AWS 已經替使用者處理授權問題"
+      },
+      {
+        "id": "D",
+        "text": "確認模型的參數量，因為小型模型不受授權限制"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "商用之前，先看授權條款。",
+      "correctRationale": "Amazon SageMaker JumpStart 提供的模型來自不同供應商，授權各不相同，可能限制商業用途。使用者要先確認條款適合自己的用途，有些模型還要接受使用者授權合約。",
+      "optionRationales": {
+        "A": "微調後的模型通常仍受原授權約束，要看條款怎麼規定。",
+        "B": "正確。每個模型的授權不同，使用者要自己確認並遵守。",
+        "C": "AWS 文件寫明，使用者要自己檢視並遵守適用的授權條款。",
+        "D": "模型小不代表沒有授權限制，仍要查閱該模型的授權條款。"
+      },
+      "commonTrap": "以為能從 AWS 服務取得的模型，都可以自由商用。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "開源模型、資料與授權",
+    "sources": [
+      {
+        "title": "Model sources and license agreements",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "授權",
+      "JumpStart"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0009",
+    "domain": "F4",
+    "task": "F42",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於透明度、安全與效能之間的取捨，下列哪些說法恰當？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "系統公開的資訊越多，輸出的結果就會越公平"
+      },
+      {
+        "id": "B",
+        "text": "公開過濾規則的細節，可能讓人更容易找到繞過的方法"
+      },
+      {
+        "id": "C",
+        "text": "準確率達到標準之後，就可以省略可解釋性的評估"
+      },
+      {
+        "id": "D",
+        "text": "容易解釋的模型，處理複雜問題時準確率可能較低"
+      },
+      {
+        "id": "E",
+        "text": "使用專有模型時，外部沒有任何方法了解它的表現"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "透明度會牽動安全，可解釋性會牽動效能。",
+      "correctRationale": "公開太多細節可能洩漏敏感資訊或弱點；容易解釋的模型在複雜的問題上可能不夠準。實務上要替每一項訂出最低標準，再找平衡。",
+      "optionRationales": {
+        "A": "公開資訊有助於發現問題，但不會自動讓結果變公平。",
+        "B": "正確。透明度要和安全一起考量，避免產生新的弱點。",
+        "C": "兩者是不同的要求，應該各自訂標準並分別量測。",
+        "D": "正確。簡單的結構容易看懂，但可能抓不到複雜的關係。",
+        "E": "仍可以查閱供應商的說明文件，並用自己的資料測試。"
+      },
+      "commonTrap": "以為透明度越高，其他面向也會跟著變好。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "安全、效能與透明度的取捨",
+    "sources": [
+      {
+        "title": "RAIRC03-BP10 Measure transparency quality",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAISP01 BP02 Consider design trade-offs across competing objectives",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp01-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "NIST AI RMF：AI Risks and Trustworthiness",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "取捨"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0010",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "醫院要選模型協助判斷住院風險，規定準確率至少 90%，而且醫師要能直接看出每次判斷的理由。測試結果是決策樹 91%、深度神經網路 93%，其他條件相同。應怎麼選？",
+    "options": [
+      {
+        "id": "A",
+        "text": "決策樹，因為兩項要求都達到，理由也能直接看懂"
+      },
+      {
+        "id": "B",
+        "text": "深度神經網路，因為準確率較高，對病人更有保障"
+      },
+      {
+        "id": "C",
+        "text": "深度神經網路，因為層數較多，能提供更完整的理由"
+      },
+      {
+        "id": "D",
+        "text": "兩個都不選，因為醫療用途的準確率應該達到 95% 以上"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "先看哪個模型達到全部要求，再比較高低。",
+      "correctRationale": "決策樹的 91% 已超過 90% 的門檻，而且能直接看出理由。深度神經網路雖然高出 2 個百分點，卻沒有滿足可解釋的要求。",
+      "optionRationales": {
+        "A": "正確。準確率超過門檻，判斷過程也看得懂。",
+        "B": "準確率較高，但醫師無法直接看出理由，沒有達到第二項要求。",
+        "C": "層數多會讓判斷過程更難理解，不會讓理由更完整。",
+        "D": "題目規定的門檻是 90%，沒有要求 95%。"
+      },
+      "commonTrap": "只比準確率，漏看題目的另一項要求。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "安全、效能與透明度的取捨",
+    "sources": [
+      {
+        "title": "RAISP02-BP07 Incorporate explainability mechanisms into the core AI system",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAISP01 BP02 Consider design trade-offs across competing objectives",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp01-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "取捨",
+      "可解釋性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0011",
+    "domain": "F4",
+    "task": "F42",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "電商用 AI 初步審核退貨申請，許多顧客不懂為什麼沒通過，也不知道該怎麼辦。依以人為本的可解釋設計，應加入哪些做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "顯示模型的全部參數，讓顧客自行判斷"
+      },
+      {
+        "id": "B",
+        "text": "提供回報錯誤與申請人工複審的管道"
+      },
+      {
+        "id": "C",
+        "text": "不要提到有使用 AI，避免顧客產生疑慮"
+      },
+      {
+        "id": "D",
+        "text": "用白話說明沒通過的主要原因"
+      },
+      {
+        "id": "E",
+        "text": "把通知改寫成正式的法律用語"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "說清楚原因，並給人回饋與複審的管道。",
+      "correctRationale": "以人為本的設計從使用者的需求出發。顧客需要看得懂的理由，也需要在結果有誤時能回報，並請人重新檢查。",
+      "optionRationales": {
+        "A": "一般顧客看不懂參數，說明要配合對象調整。",
+        "B": "正確。讓顧客能提出意見，重要的決定也有人可以重新檢查。",
+        "C": "隱瞞 AI 參與決定，違反透明的原則。",
+        "D": "正確。顧客知道原因，才能補件或更正資料。",
+        "E": "用語更難懂，顧客更不容易明白原因。"
+      },
+      "commonTrap": "以為資訊給得越多越好。說明要讓對方看得懂、用得上。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "以人為本的可解釋設計",
+    "sources": [
+      {
+        "title": "RAIBR02-BP07 Identify potential harmful events impacting explainability",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raibr02-bp07.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAIUC04-BP02 Identify human oversight opportunities",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raiuc04-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAISP02-BP07 Incorporate explainability mechanisms into the core AI system",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "以人為本",
+      "回饋機制"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F42-0012",
+    "domain": "F4",
+    "task": "F42",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊在 AI 的建議旁加上理由與信心分數，想知道這些說明是否真的幫助使用者做決定。哪一種評估方式最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "比較加上說明前後，模型在測試資料上的準確率有沒有提高"
+      },
+      {
+        "id": "B",
+        "text": "計算說明文字的平均長度，內容越詳細代表越容易理解"
+      },
+      {
+        "id": "C",
+        "text": "請目標使用者實際試用，看他們能否判斷何時該相信結果"
+      },
+      {
+        "id": "D",
+        "text": "請開發人員逐項檢查，確認說明已列出模型的技術細節"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "說明有沒有用，要由目標使用者來驗證。",
+      "correctRationale": "可解釋性的目標是幫助人理解並做出適當的判斷。請目標使用者實際試用，觀察他們何時相信、何時質疑，才能知道說明有沒有效果。",
+      "optionRationales": {
+        "A": "加上說明不會改變模型本身，這個數字看不出使用者有沒有受益。",
+        "B": "說明太長反而可能讓人看不懂。",
+        "C": "正確。直接量測說明有沒有幫助人做出更好的判斷。",
+        "D": "開發人員不是目標使用者，技術細節完整也不代表使用者看得懂。"
+      },
+      "commonTrap": "用模型的指標衡量說明的品質。說明是給人看的，要量測的是人的理解。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "以人為本的可解釋設計",
+    "sources": [
+      {
+        "title": "RAIRC03-BP08 Measure explainability of system behavior",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp08.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "以人為本",
+      "評估"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

@@ -1,0 +1,1028 @@
+[
+  {
+    "id": "original-F23-0001",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "哪一個 AWS 服務讓開發團隊用同一個 API 使用多家公司的基礎模型，而且不必管理主機？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Bedrock"
+      },
+      {
+        "id": "B",
+        "text": "Amazon EC2"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Rekognition"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "Amazon Bedrock 提供多家基礎模型的受管 API。",
+      "correctRationale": "Amazon Bedrock 是全受管的無伺服器服務，團隊透過 API 使用 Amazon 與其他公司的基礎模型，不必準備運算主機。",
+      "optionRationales": {
+        "A": "正確。用同一個服務就能選用多家模型。",
+        "B": "它提供虛擬主機，要自己安裝與維護模型。",
+        "C": "它專門分析圖片與影片，不是多家基礎模型的入口。",
+        "D": "它是儲存服務，不負責執行模型。"
+      },
+      "commonTrap": "看到 AI 就選任何 AI 服務。關鍵是「多家基礎模型」與「不管主機」。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "每個服務的定位",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Bedrock?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Bedrock"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0002",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "Kiro 主要用來協助哪一種工作？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把客服錄音轉成文字"
+      },
+      {
+        "id": "B",
+        "text": "規劃、撰寫與測試軟體"
+      },
+      {
+        "id": "C",
+        "text": "製作業務銷售儀表板"
+      },
+      {
+        "id": "D",
+        "text": "儲存訓練資料與備份"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Kiro 是給開發人員使用的代理式開發環境。",
+      "correctRationale": "Kiro 協助開發人員規劃、撰寫、測試與交付軟體，使用者不需要自己選主機或管理模型。",
+      "optionRationales": {
+        "A": "語音轉文字是 Amazon Transcribe 的用途。",
+        "B": "正確。它的使用情境是軟體開發。",
+        "C": "商業分析與儀表板較適合 Amazon Quick。",
+        "D": "儲存資料可使用 Amazon S3。"
+      },
+      "commonTrap": "Kiro 與 Amazon Quick（現名 AWS Quick）都是 AI 助理，先看使用者是開發人員還是商業人員。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "每個服務的定位",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Kiro Documentation",
+        "url": "https://kiro.dev/docs/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Kiro"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0003",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於 Strands Agents，哪一個說法正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "由 AWS 訓練的大型語言模型"
+      },
+      {
+        "id": "B",
+        "text": "儲存向量用的受管資料庫"
+      },
+      {
+        "id": "C",
+        "text": "用來撰寫 AI 代理的開源套件"
+      },
+      {
+        "id": "D",
+        "text": "給商業人員使用的報表工具"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "Strands Agents 是開源的代理開發套件。",
+      "correctRationale": "開發人員用 Strands Agents 以程式定義代理的模型、工具與行為。它是開發工具，不是模型。",
+      "optionRationales": {
+        "A": "它可以搭配模型使用，但本身不是模型。",
+        "B": "它不是資料庫，向量需要存在其他服務中。",
+        "C": "正確。它協助開發人員建立代理。",
+        "D": "它的使用者是開發人員，不是用來製作報表。"
+      },
+      "commonTrap": "名稱有 Agents，不代表它是現成的代理或模型。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "每個服務的定位",
+    "sources": [
+      {
+        "title": "Get started - Strands Agents",
+        "url": "https://strandsagents.com/docs/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Strands Agents"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0004",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊已用開源框架寫好 AI 代理。現在要在正式環境執行，並取得受管的記憶、工具連接與監控功能，不想自己管理基礎設施。最適合使用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Polly"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SageMaker JumpStart"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Personalize"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock AgentCore"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "執行與維運代理，用 Amazon Bedrock AgentCore。",
+      "correctRationale": "AgentCore 提供代理的執行環境、記憶、工具連接與監控等模組，可搭配不同的開源框架與模型。",
+      "optionRationales": {
+        "A": "它把文字轉成語音，不是代理的執行平台。",
+        "B": "它提供可部署的模型，不提供代理所需的整套維運功能。",
+        "C": "它產生個人化推薦，不是用來執行代理。",
+        "D": "正確。它專門處理代理的部署與維運。"
+      },
+      "commonTrap": "Strands Agents 等框架負責寫代理，AgentCore 負責執行與維運。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "Strands Agents 與 AgentCore 怎麼分",
+    "sources": [
+      {
+        "title": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AgentCore"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0005",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "機器學習團隊想從模型中心挑選開放權重模型，部署到自己選擇的執行個體端點，之後也可能微調。哪一項最符合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SageMaker JumpStart"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Quick"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Comprehend"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock AgentCore"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "挑選模型並部署到自己的端點，用 SageMaker JumpStart。",
+      "correctRationale": "SageMaker JumpStart 是 SageMaker AI 的模型中心，提供開放權重與專有模型，可以部署到端點，也能客製化。",
+      "optionRationales": {
+        "A": "正確。它兼顧現成模型與部署的掌控。",
+        "B": "它現名 AWS Quick，是給工作者使用的 AI 工作空間，不是模型部署工具。",
+        "C": "它專門做文字分析，雖能訓練自訂的文字分析模型，但沒有可挑選開放權重模型的模型中心。",
+        "D": "它的重點是執行與維運代理，不是模型中心。"
+      },
+      "commonTrap": "關鍵是自己選擇執行個體與端點，而不是單純呼叫受管 API。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "每個服務的定位",
+    "sources": [
+      {
+        "title": "Amazon SageMaker JumpStart Foundation Models",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SageMaker JumpStart"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0006",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "業務主管不會寫程式，希望用對話詢問銷售資料、製作儀表板，並自動整理每週報告。公司不想自行開發應用程式。應選擇哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Strands Agents"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Quick"
+      },
+      {
+        "id": "C",
+        "text": "Amazon SageMaker AI"
+      },
+      {
+        "id": "D",
+        "text": "Kiro"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "商業人員分析資料與自動化工作，用 Amazon Quick。",
+      "correctRationale": "Amazon Quick 是現成的 AI 工作空間，提供對話、資料視覺化與流程自動化，不需要機器學習專業。",
+      "optionRationales": {
+        "A": "它需要開發人員寫程式建立代理。",
+        "B": "正確。符合不寫程式、分析資料與製作儀表板的需求。",
+        "C": "它主要用來建立、訓練與部署模型，超出這項需求。",
+        "D": "它協助軟體開發，不是給主管分析銷售資料。"
+      },
+      "commonTrap": "題目說不想自行開發，就先看現成的助理。Amazon Quick 現名 AWS Quick，考試指南仍用舊名。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "每個服務的定位",
+    "sources": [
+      {
+        "title": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Quick"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0007",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "新推出的問答功能流量難以預測，有時整晚沒人用，有時突然湧入。團隊希望沒有請求時不必支付模型推論費用。Amazon Bedrock 的哪一種方式最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "購買六個月的佈建輸送量"
+      },
+      {
+        "id": "B",
+        "text": "購買一個月的佈建輸送量"
+      },
+      {
+        "id": "C",
+        "text": "隨需使用，依 Token 計費"
+      },
+      {
+        "id": "D",
+        "text": "每晚集中處理的批次推論"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "流量不穩定，用隨需並依 Token 計費。",
+      "correctRationale": "隨需方式依實際處理的 Token 付費，沒有請求就沒有推論費用，適合新功能與忽高忽低的流量。",
+      "optionRationales": {
+        "A": "承諾期間即使沒有請求也要付費。",
+        "B": "承諾時間較短，但閒置時仍然要付費。",
+        "C": "正確。費用跟著實際使用量變動。",
+        "D": "使用者提問需要馬上回答，不適合每晚才處理。"
+      },
+      "commonTrap": "折扣較多不代表總費用較低，要先看使用率。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "計價方式怎麼選",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "隨需計費",
+      "Token 計費"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0008",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "大型客服中心使用 Amazon Bedrock，全天的請求量都很高且穩定。公司需要固定的處理能力與一致的效能，也能接受長期承諾。應優先評估什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "縮短 AI 每次回答的字數"
+      },
+      {
+        "id": "B",
+        "text": "把請求集中到深夜批次處理"
+      },
+      {
+        "id": "C",
+        "text": "改用無伺服器推論承載大型模型"
+      },
+      {
+        "id": "D",
+        "text": "購買佈建輸送量並承諾使用期間"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "流量大而穩定、需要一致效能，評估佈建輸送量。",
+      "correctRationale": "佈建輸送量以固定費用購買指定的處理能力。使用率長期很高時，較能發揮價值，承諾時間較長也有折扣。",
+      "optionRationales": {
+        "A": "可以減少 Token，但不能保留固定的處理能力。",
+        "B": "客服需要即時回答，不能等到深夜。",
+        "C": "題目使用的是 Bedrock，而且無伺服器推論不等於固定處理能力。",
+        "D": "正確。符合穩定高流量、一致效能與可承諾三項條件。"
+      },
+      "commonTrap": "佈建輸送量適合穩定的高流量，流量少時反而浪費。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "計價方式怎麼選",
+    "sources": [
+      {
+        "title": "Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Provisioned Throughput"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0009",
+    "domain": "F2",
+    "task": "F23",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司在 AWS 上建立生成式 AI 應用程式。關於安全與合規，下列哪兩項說法正確？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用合規的服務後，應用程式就自動合規"
+      },
+      {
+        "id": "B",
+        "text": "AWS 負責保護雲端的底層基礎設施"
+      },
+      {
+        "id": "C",
+        "text": "使用者的存取權限由模型供應商設定"
+      },
+      {
+        "id": "D",
+        "text": "客戶不需要管理自己上傳的資料"
+      },
+      {
+        "id": "E",
+        "text": "客戶負責自己的資料與存取設定"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "共同責任模型：AWS 保護底層，客戶管理資料與設定。",
+      "correctRationale": "AWS 負責執行服務的基礎設施。客戶仍要決定誰能存取、怎麼使用資料，並正確設定服務。",
+      "optionRationales": {
+        "A": "服務在合規範圍內，仍需要客戶正確設定與使用。",
+        "B": "正確。實體設施與底層基礎設施由 AWS 負責。",
+        "C": "存取權限應由客戶自己管理。",
+        "D": "管理資料是客戶的責任。",
+        "E": "正確。資料、權限與設定都屬於客戶的責任。"
+      },
+      "commonTrap": "受管服務減少維運工作，但不會把資料責任也一起轉走。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "AWS 基礎設施的好處",
+    "sources": [
+      {
+        "title": "Data protection - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "共同責任"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0010",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "新創公司沒有 GPU，也沒有訓練模型的專家，但用受管的生成式 AI 服務，兩週就做出可測試的產品。這最能說明哪一項好處？",
+    "options": [
+      {
+        "id": "A",
+        "text": "降低進入門檻並加快上市"
+      },
+      {
+        "id": "B",
+        "text": "保證模型的回答都正確"
+      },
+      {
+        "id": "C",
+        "text": "取得模型內部的全部參數"
+      },
+      {
+        "id": "D",
+        "text": "免除產品的測試與審查"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "不必準備設備與訓練模型，因此門檻較低、上市較快。",
+      "correctRationale": "受管服務提供現成模型與基礎設施，公司可以把時間放在產品，不必先投資設備或組成訓練團隊。",
+      "optionRationales": {
+        "A": "正確。設備、專業與時間的需求都降低了。",
+        "B": "現成模型仍可能產生錯誤內容。",
+        "C": "使用 API 不代表能取得模型內部的參數。",
+        "D": "上線前仍需要測試，也要檢查風險。"
+      },
+      "commonTrap": "受管服務省下的是基礎設施工作，不是品質檢查。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "使用 AWS 生成式 AI 服務的好處",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "服務優點"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0011",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "德國公司使用 Amazon Bedrock，規定推論必須留在歐盟，但可以使用歐盟內的多個區域。公司希望提高尖峰時的處理量。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用全球跨區域推論"
+      },
+      {
+        "id": "B",
+        "text": "使用歐盟範圍的跨區域推論"
+      },
+      {
+        "id": "C",
+        "text": "改到美國的單一區域執行"
+      },
+      {
+        "id": "D",
+        "text": "依使用者時差輪流送往各洲"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "資料須留在歐盟，選擇歐盟範圍的跨區域推論。",
+      "correctRationale": "地理範圍內的跨區域推論只在指定地區的多個區域處理請求，可以提高處理量，同時符合資料留在歐盟的要求。",
+      "optionRationales": {
+        "A": "全球推論可能把請求送到歐盟以外。",
+        "B": "正確。在指定地區內分散請求，符合兩項條件。",
+        "C": "在美國處理會違反規定。",
+        "D": "送往其他洲不符合資料處理地點的要求。"
+      },
+      "commonTrap": "全球推論較便宜，但資料落地是必要條件，要先滿足。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "區域與跨區域推論",
+    "sources": [
+      {
+        "title": "Route model inference requests across AWS Regions with cross-Region inference - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "區域",
+      "跨區域推論"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0012",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "出版社要替十萬篇舊文章產生摘要，資料已準備好，隔天拿到結果即可。希望降低 Amazon Bedrock 的推論費用。最合適的方式是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用回應最快的 Priority 層級"
+      },
+      {
+        "id": "B",
+        "text": "逐篇送出請求，並等待即時回應"
+      },
+      {
+        "id": "C",
+        "text": "用批次推論處理，完成後再取結果"
+      },
+      {
+        "id": "D",
+        "text": "購買六個月的固定輸送量來處理"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "大量、不急的工作，用批次推論。",
+      "correctRationale": "批次推論一次提交大量提示，以非同步方式處理，結果存到 Amazon S3。支援的模型通常比隨需便宜。",
+      "optionRationales": {
+        "A": "Priority 用較高的價格換取較快的回應，這裡不需要。",
+        "B": "沒有人在等，不需要即時方式。",
+        "C": "正確。符合資料備妥、隔天取得與節省費用的條件。",
+        "D": "一次性的工作不適合長期承諾。"
+      },
+      "commonTrap": "先問有沒有人在等。沒有的話，就能用時間換取較低的費用。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "計價方式怎麼選",
+    "sources": [
+      {
+        "title": "Process multiple prompts with batch inference - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "批次推論"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0013",
+    "domain": "F2",
+    "task": "F23",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊想用公司資料建立自訂模型。和直接使用現成模型相比，下列哪兩項是額外要評估的成本？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "每次呼叫都會產生的輸入 Token"
+      },
+      {
+        "id": "B",
+        "text": "準備與標註訓練資料的人力"
+      },
+      {
+        "id": "C",
+        "text": "使用者撰寫提示所花的時間"
+      },
+      {
+        "id": "D",
+        "text": "訓練與保存自訂模型的費用"
+      },
+      {
+        "id": "E",
+        "text": "應用程式網頁的設計費用"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "自訂模型會增加資料準備、訓練與保存成本。",
+      "correctRationale": "建立自訂模型需要整理資料、執行訓練，並保存訓練後的模型，這些都是直接使用現成模型時不需要的工作。",
+      "optionRationales": {
+        "A": "使用現成模型時，也會產生輸入 Token。",
+        "B": "正確。自訂模型需要品質良好的訓練資料。",
+        "C": "兩種做法都需要撰寫提示。",
+        "D": "正確。這是訓練與管理自訂模型才有的支出。",
+        "E": "不論使用哪一種模型，都可能需要設計網頁。"
+      },
+      "commonTrap": "題目問的是「額外」成本，兩種做法都有的項目不算。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "成本取捨",
+    "sources": [
+      {
+        "title": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "MLCOST02-BP02 Perform a tradeoff analysis between custom and pre-trained models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "自訂模型",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0014",
+    "domain": "F2",
+    "task": "F23",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司要選擇在哪個 AWS 區域執行生成式 AI 功能。下列哪三項最應該考慮？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "該區域是否提供需要的模型"
+      },
+      {
+        "id": "B",
+        "text": "該區域名稱是否容易記住"
+      },
+      {
+        "id": "C",
+        "text": "該區域和使用者之間的距離"
+      },
+      {
+        "id": "D",
+        "text": "該區域成立的先後順序"
+      },
+      {
+        "id": "E",
+        "text": "資料能否依規定在當地處理"
+      },
+      {
+        "id": "F",
+        "text": "該區域的當地上班時間"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "看模型可用性、與使用者的距離、資料規定。",
+      "correctRationale": "不同區域提供的模型與功能不同；距離會影響延遲；資料規定則會限制可以選擇的地點。",
+      "optionRationales": {
+        "A": "正確。沒有需要的模型，就無法直接在那裡使用。",
+        "B": "名稱不影響功能、速度或合規。",
+        "C": "正確。距離愈近，網路延遲通常愈低。",
+        "D": "成立時間不能代表是否符合需求。",
+        "E": "正確。資料落地規定是必要條件。",
+        "F": "服務全天運作，不受當地上班時間影響。"
+      },
+      "commonTrap": "不要假設每個區域的模型與功能都相同。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "區域與跨區域推論",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Route model inference requests across AWS Regions with cross-Region inference - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "PERF04-BP06 Choose your workload’s location based on network requirements",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf04-bp06.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "區域"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0015",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "某服務只在一個區域使用一個模型。為了在該模型無法使用時仍能服務，團隊打算在另一個區域準備備用模型。這項決定最主要的取捨是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "提高幻覺機會，換取較短的提示"
+      },
+      {
+        "id": "B",
+        "text": "降低可用性，換取較低的維運負擔"
+      },
+      {
+        "id": "C",
+        "text": "減少模型選擇，換取較高的準確度"
+      },
+      {
+        "id": "D",
+        "text": "增加成本與複雜度，換取可用性"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "備援提高可用性，但會增加成本與複雜度。",
+      "correctRationale": "另一個區域的備用模型可以在主要模型無法使用時接手，但要多設定、測試與維護一套方案。",
+      "optionRationales": {
+        "A": "備援處理的是服務中斷，和提示長短無關。",
+        "B": "備援會提高可用性，維運工作也會增加。",
+        "C": "備援增加了可用的模型，不保證更準確。",
+        "D": "正確。用額外的投入降低服務中斷的影響。"
+      },
+      "commonTrap": "備援不是免費的，要看服務中斷的損失是否值得投入。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "成本取捨",
+    "sources": [
+      {
+        "title": "Route model inference requests across AWS Regions with cross-Region inference - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "可用性",
+      "備援"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F23-0016",
+    "domain": "F2",
+    "task": "F23",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "研究團隊要從頭訓練專屬模型，並控制訓練流程、推論引擎與執行個體類型，同時希望由 AWS 管理底層執行個體。最適合的服務是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Quick"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SageMaker AI"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Translate"
+      },
+      {
+        "id": "D",
+        "text": "Kiro"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要訓練並深入控制模型，用 Amazon SageMaker AI。",
+      "correctRationale": "Amazon SageMaker AI 提供訓練、客製與部署模型的功能，可控制推論設定與執行個體，同時由 AWS 管理底層設施。",
+      "optionRationales": {
+        "A": "它現名 AWS Quick，是現成的工作助理，不提供模型訓練流程的控制。",
+        "B": "正確。它兼顧模型掌控與受管的基礎設施。",
+        "C": "它提供現成的翻譯功能，不能從頭訓練專屬模型。",
+        "D": "它協助撰寫軟體，不是模型訓練與部署平台。"
+      },
+      "commonTrap": "需求提到從頭訓練與控制推論引擎時，現成的助理或 API 就不夠用。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "每個服務的定位",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock or Amazon SageMaker AI?",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon SageMaker AI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

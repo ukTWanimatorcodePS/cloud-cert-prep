@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "original-F34-0001",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊有一批人工撰寫的摘要，想用 ROUGE 評估模型產生的摘要。ROUGE 主要衡量什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型摘要中的敘述，是否符合真實世界的事實"
+      },
+      {
+        "id": "B",
+        "text": "模型摘要與參考摘要之間，字詞重疊的程度"
+      },
+      {
+        "id": "C",
+        "text": "使用者讀完模型摘要之後，感到滿意的程度"
+      },
+      {
+        "id": "D",
+        "text": "模型產生一篇摘要時，平均需要花費的時間"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "ROUGE 比對模型結果與參考文字的字詞重疊，常用來評估摘要。",
+      "correctRationale": "ROUGE 會看參考摘要中的字詞或片段，有多少出現在模型的摘要裡，因此偏重召回率，適合檢查重點有沒有被保留。",
+      "optionRationales": {
+        "A": "ROUGE 沒有查證事實的能力，和參考摘要用字相近也可能出現錯誤。",
+        "B": "正確。它需要參考摘要，再計算兩者重疊的程度。",
+        "C": "滿意度要透過使用者回饋或問卷取得。",
+        "D": "這是延遲，屬於系統效能指標。"
+      },
+      "commonTrap": "ROUGE 分數高代表「像參考答案」，不代表「內容一定正確」。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "生成文字的評估指標",
+    "sources": [
+      {
+        "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
+        "url": "https://aclanthology.org/W04-1013/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon SageMaker AI Developer Guide: Metrics for fine-tuning large language models",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ROUGE"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0002",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "哪一項指標最初就是為了評估機器翻譯而設計，用來比較模型譯文與人工參考譯文的字詞片段？",
+    "options": [
+      {
+        "id": "A",
+        "text": "BLEU"
+      },
+      {
+        "id": "B",
+        "text": "ROUGE"
+      },
+      {
+        "id": "C",
+        "text": "忠實度"
+      },
+      {
+        "id": "D",
+        "text": "任務完成率"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "BLEU 是為機器翻譯設計的自動評估指標。",
+      "correctRationale": "BLEU 計算模型譯文中的字詞片段，有多少也出現在參考譯文裡，偏重精確率。",
+      "optionRationales": {
+        "A": "正確。名稱中的 Bilingual 就是「雙語」，和翻譯有關。",
+        "B": "ROUGE 同樣比對字詞重疊，但主要用於評估摘要。",
+        "C": "忠實度檢查回答是否有依據所給的內容，不是比較譯文用字。",
+        "D": "任務完成率是商業指標，看使用者的事情有沒有辦成。"
+      },
+      "commonTrap": "記法：BLEU 的 B 是雙語，想到翻譯；ROUGE 的 G 是摘要大意（Gisting），想到摘要。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "comparison",
+    "lessonSection": "生成文字的評估指標",
+    "sources": [
+      {
+        "title": "Bleu: a Method for Automatic Evaluation of Machine Translation",
+        "url": "https://aclanthology.org/P02-1040/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
+        "url": "https://aclanthology.org/W04-1013/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "BLEU"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0003",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "參考答案是「退款大約需要七天」，模型回答「收到退費約要一週」。編輯認為意思相同，但用字詞重疊計算的分數很低。團隊想改用較能反映語意相近的自動指標。應該選哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "BLEU"
+      },
+      {
+        "id": "B",
+        "text": "ROUGE-1"
+      },
+      {
+        "id": "C",
+        "text": "每次互動成本"
+      },
+      {
+        "id": "D",
+        "text": "BERTScore"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "BERTScore 用嵌入比較語意，比較能處理換句話說的情況。",
+      "correctRationale": "它把文字轉成語境嵌入再計算相似度，不要求用字相同，所以意思相近的句子也能得到較高的分數。",
+      "optionRationales": {
+        "A": "BLEU 比對字詞片段，遇到換句話說同樣會偏低。",
+        "B": "ROUGE-1 計算單一字詞的重疊，正是目前遇到的問題。",
+        "C": "這是成本指標，無法判斷兩句話的意思是否相近。",
+        "D": "正確。它比較的是語意相似度，不是字面是否相同。"
+      },
+      "commonTrap": "BERTScore 仍然需要參考答案。它改變的是比較方式，不是省去參考答案。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "生成文字的評估指標",
+    "sources": [
+      {
+        "title": "BERTScore: Evaluating Text Generation with BERT",
+        "url": "https://arxiv.org/abs/1904.09675",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "BERTScore"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0004",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "用公開的基準資料集評估幾個基礎模型，最主要的好處是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以證明模型適合公司內部的特定任務"
+      },
+      {
+        "id": "B",
+        "text": "可以省去上線之後持續監控模型的工作"
+      },
+      {
+        "id": "C",
+        "text": "可以在相同的題目下，比較不同的模型"
+      },
+      {
+        "id": "D",
+        "text": "可以讓模型學會資料集裡面的專業知識"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "基準資料集提供相同的測試條件，方便公平地比較模型。",
+      "correctRationale": "每個模型都回答同一組題目，並用同一套方式計分，差異才有比較的意義，適合用來縮小候選範圍。",
+      "optionRationales": {
+        "A": "公開題目和公司的任務可能不同，仍要用自己的資料測試。",
+        "B": "上線後的輸入會改變，持續監控仍然需要。",
+        "C": "正確。題目與計分方式一致，才能互相比較。",
+        "D": "評估只是測試模型，不會改變模型的參數。"
+      },
+      "commonTrap": "公開基準適合初選，不能取代用自己的資料做最後確認。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "評估方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Generative AI Lens: Select and customize the appropriate model for your use case",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "基準資料集"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0005",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服團隊每次修改提示，都要評估五千則開放式回答是否有幫助、是否遵守指示。回答沒有固定的標準寫法，人力也不足以逐則檢查。最合適的主要評估方式是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "請客服主管逐則閱讀並且評分"
+      },
+      {
+        "id": "B",
+        "text": "使用 LLM 評審，再抽樣由人員核對"
+      },
+      {
+        "id": "C",
+        "text": "計算 BLEU，並以最高分的版本上線"
+      },
+      {
+        "id": "D",
+        "text": "比較每個版本的回應延遲與可用性"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "大量開放式回答又缺人力時，適合用 LLM 評審搭配抽樣核對。",
+      "correctRationale": "LLM 評審能依「有幫助」「遵守指示」等標準評分並說明理由，速度比人工快。抽樣核對則能確認評審的判斷可靠。",
+      "optionRationales": {
+        "A": "判斷可能較細緻，但數量太多，而且每次修改都要重做。",
+        "B": "正確。兼顧評估數量與判斷品質。",
+        "C": "BLEU 要有參考文字，再比對字詞重疊的程度，不適合判斷開放式回答是否有幫助。",
+        "D": "這些是系統效能，看不出回答的品質。"
+      },
+      "commonTrap": "LLM 評審不是免檢查。要給清楚的評分標準，並定期和人員的評分比對。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "評估方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Evaluate model performance using another LLM as a judge",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Generative AI Lens: Optimize inference parameters to improve response quality",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp02.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "LLM-as-a-judge"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0006",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家醫院要從兩個模型中選一個，替醫師草擬病人衛教說明。待評估的樣本只有八十份，重點是醫學細節是否恰當、語氣是否體貼，而且判斷錯誤的後果嚴重。最適合當作主要依據的是哪一種評估？",
+    "options": [
+      {
+        "id": "A",
+        "text": "由醫護專家依共同標準進行人工評估"
+      },
+      {
+        "id": "B",
+        "text": "計算兩個模型與參考文字的 ROUGE"
+      },
+      {
+        "id": "C",
+        "text": "查看兩個模型在公開排行榜的名次"
+      },
+      {
+        "id": "D",
+        "text": "比較兩個模型的 token 單價與延遲"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "樣本少、風險高又需要專業判斷，適合由領域專家進行人工評估。",
+      "correctRationale": "醫學細節與語氣需要專業人員判斷。八十份的數量也在人工可以負擔的範圍，訂出共同標準能減少評分差異。",
+      "optionRationales": {
+        "A": "正確。專家能看出自動指標難以發現的問題。",
+        "B": "字詞重疊無法判斷醫學內容是否恰當，也看不出語氣。",
+        "C": "排行榜的題目不一定包含這家醫院的衛教情境。",
+        "D": "成本與速度值得考慮，但沒有回答品質與安全的問題。"
+      },
+      "commonTrap": "選方法時看三件事：數量多少、風險高低，以及需不需要專業判斷。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "評估方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "人工評估"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0007",
+    "domain": "F3",
+    "task": "F34",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊用 LLM 評審替回答打分數，卻發現分數常和專家的看法不同。下列哪些做法最能提高評審結果的可信度？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把評分標準寫清楚，並說明各分數的意義"
+      },
+      {
+        "id": "B",
+        "text": "改用回應速度最快的模型來擔任評審"
+      },
+      {
+        "id": "C",
+        "text": "刪除和專家意見不同的題目，提高一致率"
+      },
+      {
+        "id": "D",
+        "text": "抽樣比對專家評分，再依差異調整評分標準"
+      },
+      {
+        "id": "E",
+        "text": "取消評分理由，讓評審直接輸出一個數字"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "用清楚的標準引導評審，再以專家評分校正。",
+      "correctRationale": "標準含糊時，評審會用自己的方式判斷。先說明每個分數代表什麼，再拿專家的評分比對差異，才能逐步改善。",
+      "optionRationales": {
+        "A": "正確。評審要有明確的依據，結果才會穩定。",
+        "B": "速度和判斷品質沒有直接關係。",
+        "C": "只是把問題藏起來，看似一致，實際上評審沒有改善。",
+        "D": "正確。專家的評分可以找出評審在哪些情況判斷錯誤。",
+        "E": "理由能幫助團隊找出誤判的原因，取消後更難改善。"
+      },
+      "commonTrap": "評審也是模型，同樣會出錯。先驗證評審，再相信它的分數。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "評估方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Evaluate model performance using another LLM as a judge",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Generative AI Lens: Optimize inference parameters to improve response quality",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp02.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Calibrate LLM judges with human experts - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "LLM-as-a-judge"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0008",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司的 RAG 助理常答錯。團隊檢查後發現，使用者問「產假天數」，系統找到的卻是「停車規定」。要量化並追蹤這個問題，應該優先看哪一項指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "引用精確度"
+      },
+      {
+        "id": "B",
+        "text": "回答的語氣"
+      },
+      {
+        "id": "C",
+        "text": "每次互動成本"
+      },
+      {
+        "id": "D",
+        "text": "內容相關性"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "問題出在檢索，應該先看找到的內容是否和問題相關。",
+      "correctRationale": "內容相關性衡量檢索結果與問題的關係。檢索階段就找錯文件，後面的模型再好也缺少正確的依據。",
+      "optionRationales": {
+        "A": "檢查引用標示得對不對，但這裡一開始就找錯文件。",
+        "B": "語氣屬於生成的表現，和找錯文件無關。",
+        "C": "可以看出花費多少，看不出檢索是否正確。",
+        "D": "正確。它直接反映檢索到的內容和問題有沒有關係。"
+      },
+      "commonTrap": "RAG 答錯時，先看檢索再看生成，不要急著換模型。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "評估用基礎模型建的應用",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Evaluate the performance of RAG sources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: Use metrics to understand RAG system performance",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG 評估",
+      "內容相關性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0009",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "RAG 系統找到了正確的保固條款，條款寫明保固一年。模型回答時卻加上「另外贈送兩次免費檢修」，但找到的內容沒有這項說明。哪一項指標最能抓出這個問題？",
+    "options": [
+      {
+        "id": "A",
+        "text": "內容涵蓋率"
+      },
+      {
+        "id": "B",
+        "text": "忠實度"
+      },
+      {
+        "id": "C",
+        "text": "回應延遲"
+      },
+      {
+        "id": "D",
+        "text": "內容相關性"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "回答加入了來源沒有的內容，要用忠實度檢查。",
+      "correctRationale": "忠實度衡量回答是否根據檢索到的內容。檢索結果正確，模型卻自行添加資訊，這正是忠實度要抓的幻覺。",
+      "optionRationales": {
+        "A": "檢查需要的資訊是否都找到了，這裡的條款已經找到。",
+        "B": "正確。「免費檢修」在來源中沒有依據。",
+        "C": "只反映回應速度，無法發現編造的內容。",
+        "D": "檢查找到的內容與問題有沒有關係，這裡的檢索沒有問題。"
+      },
+      "commonTrap": "先分段：找錯資料屬於檢索問題，超出資料範圍的回答屬於生成問題。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "評估用基礎模型建的應用",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Use metrics to understand RAG system performance",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG 評估",
+      "忠實度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0010",
+    "domain": "F3",
+    "task": "F34",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊要評估一個會查詢庫存、建立訂單並通知客戶的 AI 代理。下列哪些評估項目最能看出它是否正確完成工作？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "選用的工具與傳入的參數是否正確"
+      },
+      {
+        "id": "B",
+        "text": "回答的字數是否比上一個版本更多"
+      },
+      {
+        "id": "C",
+        "text": "每次的執行步驟是否都和範本一字不差"
+      },
+      {
+        "id": "D",
+        "text": "使用的模型在公開排行榜的名次"
+      },
+      {
+        "id": "E",
+        "text": "使用者的目標在整段對話後是否達成"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "summary": "評估代理要看過程中的工具使用，也要看最後的目標有沒有達成。",
+      "correctRationale": "代理會採取行動，參數傳錯就可能建立錯誤的訂單；每一步看似合理，也可能沒有完成使用者的目標。所以過程與結果都要評估。",
+      "optionRationales": {
+        "A": "正確。工具選錯或參數錯誤，會直接造成錯誤的動作。",
+        "B": "字數多不代表工作完成得更好。",
+        "C": "同一個目標可能有不同的合理做法，要求完全相同會誤判。",
+        "D": "排行榜無法反映代理操作公司系統的表現。",
+        "E": "正確。目標達成與否是最直接的結果指標。"
+      },
+      "commonTrap": "評估代理時，不要只讀最後的文字回覆。它說「已完成」，不代表訂單真的正確。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "評估用基礎模型建的應用",
+    "sources": [
+      {
+        "title": "Amazon Bedrock AgentCore Developer Guide: Built-in evaluator prompt templates",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore Developer Guide: Evaluate agent performance",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "代理評估"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0011",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "航空公司導入改票助理，商業目標是讓旅客自行完成改票，減少轉接真人。系統的延遲與可用性都達標，但主管想知道目標是否達成。哪一項最適合當作主要指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "成功完成改票的比例，也就是任務完成率"
+      },
+      {
+        "id": "B",
+        "text": "每次回應所產生的平均輸出 token 數量"
+      },
+      {
+        "id": "C",
+        "text": "助理的回答和參考答案之間的 BLEU 分數"
+      },
+      {
+        "id": "D",
+        "text": "系統每個月維持正常運作的時間百分比"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "目標是把事情辦完，最直接的指標就是任務完成率。",
+      "correctRationale": "任務完成率反映有多少旅客真的靠助理改好票，也能搭配轉接真人的比例一起看，和商業目標直接對應。",
+      "optionRationales": {
+        "A": "正確。它直接衡量旅客的目的有沒有達成。",
+        "B": "可以用來控制成本，但看不出改票是否成功。",
+        "C": "比對用字是否相近，和有沒有完成改票是兩回事。",
+        "D": "題目已說明可用性達標，但那不代表旅客辦成了事情。"
+      },
+      "commonTrap": "技術指標正常，不代表商業目標達成。先看題目要解決的是哪個問題。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "是否達成商業目標",
+    "sources": [
+      {
+        "title": "Agentic AI Lens: Establish well-defined agent roles, responsibilities, and success criteria",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops01-bp01.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AIF-C01 Exam Guide: Content Domain 3",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "任務完成率",
+      "商業指標"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0012",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "新版購物助理在離線測試的品質分數較高，團隊想在全面上線前，確認它是否真的能提高使用者滿意度與完成率，並控制影響範圍。最合適的下一步是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "再用同一組離線測試題，多計算一次分數"
+      },
+      {
+        "id": "B",
+        "text": "直接替換舊版，等到收到客訴後再作處理"
+      },
+      {
+        "id": "C",
+        "text": "讓部分使用者使用新版，和舊版比較成效"
+      },
+      {
+        "id": "D",
+        "text": "改用公開排行榜分數，決定是否全面上線"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "用 A/B 測試比較新舊版本在真實使用者身上的成效。",
+      "correctRationale": "離線分數不一定反映使用者的行為。先讓一部分使用者試用，再比較滿意度與完成率，也能限制新版出問題時的影響。",
+      "optionRationales": {
+        "A": "重複離線測試，仍然看不到真實使用者的反應。",
+        "B": "一旦新版有問題，會影響全部使用者。",
+        "C": "正確。在真實情境比較商業指標，同時控制風險。",
+        "D": "排行榜和這個購物情境的使用者行為無關。"
+      },
+      "commonTrap": "離線評估用來篩選版本，線上測試用來確認實際成效，兩者不能互相取代。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "是否達成商業目標",
+    "sources": [
+      {
+        "title": "Agentic AI Lens: Establish well-defined agent roles, responsibilities, and success criteria",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops01-bp01.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Generative AI Lens: Collect and monitor user feedback",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops01-bp02.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "A/B 測試",
+      "商業指標"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0013",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司想知道 AI 客服的「每次互動成本」。下列哪一種算法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型每一千個輸入 token 的公告單價"
+      },
+      {
+        "id": "B",
+        "text": "整體費用除以參與開發的工程師人數"
+      },
+      {
+        "id": "C",
+        "text": "單月帳單中，花費金額最高的一次互動"
+      },
+      {
+        "id": "D",
+        "text": "模型、檢索與工具等費用，除以互動次數"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "每次互動成本是把相關費用加總後，平均分攤到每次互動。",
+      "correctRationale": "一次互動可能多次呼叫模型，也會用到檢索與其他工具。把這些費用一起計算，才看得出實際花費。",
+      "optionRationales": {
+        "A": "token 單價只是其中一個因素，沒有算進用量與其他費用。",
+        "B": "這是把費用分攤給工程師，和互動次數無關。",
+        "C": "單一最高值不能代表平均的互動成本。",
+        "D": "正確。分子要包含完成互動所需的各項費用。"
+      },
+      "commonTrap": "單價較低的模型如果常要重問，每次解決問題的總成本可能更高。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "是否達成商業目標",
+    "sources": [
+      {
+        "title": "Agentic AI Lens: AGENTCOST05-BP01",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentcost05-bp01.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AIF-C01 Exam Guide: Content Domain 3",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "每次互動成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0014",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊要用自己的提示資料集，比較 Amazon Bedrock 上兩個模型的摘要品質，希望自動產生分數與報告，而且不想自行架設評估程式。應該使用哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Bedrock Guardrails"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Bedrock Evaluations"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Bedrock Knowledge Bases"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock Prompt Management"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Amazon Bedrock Evaluations 能用自訂資料集評估模型並產生報告。",
+      "correctRationale": "它支援自動評估、人工評估與 LLM 評審，也接受自訂的提示資料集，團隊不必自己架設評估系統。",
+      "optionRationales": {
+        "A": "用來過濾不當內容與提示攻擊，不是用來比較摘要品質。",
+        "B": "正確。內建評估工作與報告，維運負擔低。",
+        "C": "用來建立 RAG，不負責比較模型的摘要品質。",
+        "D": "可以保存並測試提示，但沒有完整的模型評估工作與評分報告。"
+      },
+      "commonTrap": "考試指南寫 Amazon Bedrock Model Evaluation，指的是 Amazon Bedrock Evaluations 中的模型評估功能。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "評估方法怎麼選",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: Text summarization for model evaluation",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks-text-summary.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Bedrock Evaluations"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0015",
+    "domain": "F3",
+    "task": "F34",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "人資部門導入文件助理，目標是提高專員的生產力，同時不降低文件品質。下列哪些指標最能判斷目標是否達成？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "每份文件從開始到完成的平均時間"
+      },
+      {
+        "id": "B",
+        "text": "助理所用模型的參數數量"
+      },
+      {
+        "id": "C",
+        "text": "提示範本中使用的變數數量"
+      },
+      {
+        "id": "D",
+        "text": "助理每天產生的總字數"
+      },
+      {
+        "id": "E",
+        "text": "專員審核後需要退回重做的比例"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "summary": "處理時間反映生產力，退回比例確認品質沒有下降。",
+      "correctRationale": "目標有兩個部分：更快，而且品質不變。只看時間可能忽略品質變差，所以要搭配退回重做的比例。",
+      "optionRationales": {
+        "A": "正確。時間縮短代表同樣的人力能完成更多工作。",
+        "B": "模型大小是技術規格，不能說明工作是否變快。",
+        "C": "變數數量是提示的設計方式，和成效無關。",
+        "D": "產生的字多，不代表完成更多有用的文件。",
+        "E": "正確。退回比例上升，可能表示文件品質下降，要和處理時間一起看。"
+      },
+      "commonTrap": "只追求單一指標容易顧此失彼。速度指標最好搭配一個品質指標。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "是否達成商業目標",
+    "sources": [
+      {
+        "title": "AIF-C01 Exam Guide: Content Domain 3",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Agentic AI Lens: Establish well-defined agent roles, responsibilities, and success criteria",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops01-bp01.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "生產力",
+      "商業指標"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F34-0016",
+    "domain": "F3",
+    "task": "F34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一個工作流程依序執行「擷取發票資料、換算幣別、撰寫摘要」，最後的摘要金額錯誤。要找出問題，最好先怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把撰寫摘要的模型換成更大的模型"
+      },
+      {
+        "id": "B",
+        "text": "提高最後一步的回應長度上限再試一次"
+      },
+      {
+        "id": "C",
+        "text": "用追蹤紀錄檢查每一步的輸入與輸出"
+      },
+      {
+        "id": "D",
+        "text": "請使用者評價最後的摘要是否容易閱讀"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "多步驟流程出錯時，先逐步檢查是哪一步開始出錯。",
+      "correctRationale": "最後的錯誤可能來自前面的擷取或換算。追蹤紀錄能看到每一步的輸入與輸出，找到最早出錯的地方。",
+      "optionRationales": {
+        "A": "還不知道錯在哪一步，換模型可能花了錢卻沒解決問題。",
+        "B": "長度上限影響輸出的長短，不會修正金額。",
+        "C": "正確。逐步檢查可以縮小範圍，避免改錯地方。",
+        "D": "是否好讀和金額為何錯誤，是不同的問題。"
+      },
+      "commonTrap": "最後一步看起來有錯，不代表錯誤就發生在最後一步。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "practical",
+    "lessonSection": "評估用基礎模型建的應用",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Track each step in your flow by viewing its trace",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-trace.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "工作流程評估"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

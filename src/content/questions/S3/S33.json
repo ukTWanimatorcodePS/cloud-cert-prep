@@ -1,0 +1,628 @@
+[
+  {
+    "id": "original-S33-0001",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一款手機遊戲要保存玩家設定。程式每次都用玩家 ID 讀寫一筆資料，不需要跨表格關聯。尖峰時每秒有數十萬次請求，回應要在個位數毫秒內，團隊不想管理資料庫主機。最適合哪一種服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Redshift 資料倉儲"
+      },
+      {
+        "id": "B",
+        "text": "Amazon RDS for MySQL"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Neptune 圖形資料庫"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DynamoDB 資料表"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "用鍵存取單筆資料、流量很大又不想管主機，選 Amazon DynamoDB。",
+      "correctRationale": "用玩家 ID 讀寫一筆資料是典型的鍵值存取。DynamoDB 會自動擴展以承受大量請求，也沒有主機需要管理。",
+      "optionRationales": {
+        "A": "Redshift 用來對大量資料做彙總分析，不適合每秒數十萬次的單筆讀寫。",
+        "B": "RDS 適合需要 SQL 與表格關聯的系統。題目只用鍵存取單筆資料，還要選擇與擴展執行個體。",
+        "C": "Neptune 適合查詢複雜的關係，例如社群網路，題目沒有這種需求。",
+        "D": "正確。DynamoDB 是無伺服器的鍵值資料庫，能以個位數毫秒回應大量單筆讀寫。"
+      },
+      "commonTrap": "看到要保存資料就選關聯式資料庫。先看查詢方式：不需要關聯時，鍵值資料庫更容易擴展。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "先選類型：資料長什麼樣、怎麼查",
+    "sources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon DynamoDB",
+      "資料庫類型"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0002",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家電商使用 Amazon RDS for PostgreSQL。分析人員整天執行各種臨時的 SQL 報表，每次條件都不同，使結帳交易變慢。報表資料晚幾分鐘可以接受，既有的 SQL 與報表工具要沿用。應如何改善？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立讀取複本，讓報表工具改連複本"
+      },
+      {
+        "id": "B",
+        "text": "啟用單一備用的 Multi-AZ 部署，讓報表連到備用端"
+      },
+      {
+        "id": "C",
+        "text": "加入 Amazon ElastiCache，快取每次報表的查詢結果"
+      },
+      {
+        "id": "D",
+        "text": "加入 Amazon RDS Proxy，讓報表工具共用連線"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "可接受稍舊資料的報表查詢，應移到讀取複本。",
+      "correctRationale": "問題是報表和交易搶同一台資料庫的資源。讀取複本是可查詢的副本，把報表移過去，主要資料庫就能專心處理結帳。",
+      "optionRationales": {
+        "A": "正確。複本能執行原本的 SQL，並把報表負載移離主要資料庫；非同步造成的些微落後也在可接受範圍。",
+        "B": "單一備用的 Multi-AZ 部署，備用端平時不接受讀取，它的用途是故障時接手。",
+        "C": "每次條件都不同，快取很少命中，而且報表工具要修改才能使用快取。",
+        "D": "RDS Proxy 減少連線負擔，但報表查詢仍在主要資料庫上執行，結帳還是會變慢。"
+      },
+      "commonTrap": "看到讀取慢就選快取。快取要靠重複的查詢，條件每次不同時效果很差。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "讀取複本：分散讀取壓力",
+    "sources": [
+      {
+        "title": "Working with DB instance read replicas",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon RDS",
+      "讀取複本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0003",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "報名系統由 AWS Lambda 函式寫入 Amazon RDS for MySQL。開放報名時並行數從 20 升到 900，函式出現「too many connections」錯誤。監控顯示 SQL 本身很快，資料庫的資源多半耗在建立連線。改動程式越少越好，應採取哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立多個讀取複本，由函式輪流連線"
+      },
+      {
+        "id": "B",
+        "text": "提高函式的記憶體，縮短每次執行的時間"
+      },
+      {
+        "id": "C",
+        "text": "在函式與資料庫之間加入 Amazon RDS Proxy"
+      },
+      {
+        "id": "D",
+        "text": "把資料庫儲存改成佈建 IOPS，提高磁碟速度"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "大量短暫連線壓垮資料庫時，用 Amazon RDS Proxy 共用連線。",
+      "correctRationale": "每個 Lambda 執行環境都可能各開一條連線。RDS Proxy 會重複使用連線池裡的連線，並在尖峰時排隊或限制，避免資料庫資源耗在建立連線。",
+      "optionRationales": {
+        "A": "報名是寫入，讀取複本不接受寫入，主要資料庫的連線數不會因此減少。",
+        "B": "SQL 本身已經很快，調高記憶體無法讓函式共用連線，尖峰時仍會同時開出大量連線。",
+        "C": "正確。RDS Proxy 維持連線池，讓大量函式共用少數資料庫連線，多數應用程式不必改程式碼。",
+        "D": "瓶頸是建立連線，不是磁碟讀寫，提高 IOPS 不會解決連線數過多。"
+      },
+      "commonTrap": "一看到資料庫錯誤就加大資源。先看錯誤訊息，連線過多要從共用連線著手。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "Amazon RDS Proxy：解決連線太多",
+    "sources": [
+      {
+        "title": "Planning where to use RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon RDS Proxy",
+      "AWS Lambda"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0004",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套 Amazon RDS for PostgreSQL 交易系統以大量隨機寫入為主，需要穩定的 120,000 IOPS，平均延遲要低於 1 毫秒。目前使用 gp3 儲存，IOPS 已用滿；CPU 與記憶體都有餘裕，執行個體以 Nitro 為基礎，I/O 上限也足夠。應如何調整？",
+    "options": [
+      {
+        "id": "A",
+        "text": "增加三個讀取複本，分散資料庫的磁碟負載"
+      },
+      {
+        "id": "B",
+        "text": "改用佈建 IOPS SSD（io2），佈建所需的 IOPS"
+      },
+      {
+        "id": "C",
+        "text": "維持 gp3 儲存，改用記憶體更大的執行個體類別"
+      },
+      {
+        "id": "D",
+        "text": "啟用儲存自動擴展，讓容量隨資料量增加"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "寫入為主、IOPS 很高又要低延遲，選佈建 IOPS SSD。",
+      "correctRationale": "題目已排除 CPU、記憶體與執行個體 I/O 上限，瓶頸就是儲存。io2 為 I/O 密集的資料庫設計，120,000 IOPS 在它的範圍內，也能提供低於 1 毫秒的平均延遲。",
+      "optionRationales": {
+        "A": "負載以寫入為主，寫入仍集中在主要資料庫，讀取複本無法分擔。",
+        "B": "正確。io2 最高可到 256,000 IOPS，搭配 Nitro 執行個體時平均延遲低於 1 毫秒。",
+        "C": "記憶體已有餘裕，更大的類別不會提高 gp3 磁碟區的 IOPS 上限。",
+        "D": "儲存自動擴展處理的是空間不足，不是為了達到指定的 IOPS 與延遲。"
+      },
+      "commonTrap": "把讀取複本當成萬用的加速方法。它只能分擔讀取，寫入密集時要改善主要資料庫的儲存或規格。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Amazon RDS：代管的關聯式資料庫",
+    "sources": [
+      {
+        "title": "Amazon RDS DB instance storage",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon RDS",
+      "佈建 IOPS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0005",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一張 DynamoDB 資料表使用佈建模式。每秒有 500 次最終一致性讀取，每次讀一個 6 KB 的項目；每秒另有 100 次標準寫入，每次寫一個 2.5 KB 的項目。不計次要索引，至少要佈建多少容量單位？",
+    "options": [
+      {
+        "id": "A",
+        "text": "500 RCU 與 300 WCU"
+      },
+      {
+        "id": "B",
+        "text": "1,000 RCU 與 300 WCU"
+      },
+      {
+        "id": "C",
+        "text": "500 RCU 與 100 WCU"
+      },
+      {
+        "id": "D",
+        "text": "375 RCU 與 250 WCU"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "讀取需要 500 RCU，寫入需要 300 WCU。",
+      "correctRationale": "1 RCU 可做每秒 2 次最終一致性讀取，每次最多 4 KB。6 KB 佔兩個 4 KB 區塊，所以每次剛好用 1 RCU。1 WCU 是每秒寫入 1 KB 一次，2.5 KB 要算 3 KB。",
+      "optionRationales": {
+        "A": "正確。6 KB 進位後需要 2 個單位，最終一致性減半為 1，乘以 500 是 500 RCU；2.5 KB 進位為 3，乘以 100 是 300 WCU。",
+        "B": "1,000 RCU 是強一致性讀取的需求。最終一致性讀取只要一半。",
+        "C": "寫入以 1 KB 為單位，2.5 KB 的項目每次要 3 個單位，不是 1 個。",
+        "D": "這是直接用 6 KB 與 2.5 KB 計算，沒有把項目大小往上進位。"
+      },
+      "commonTrap": "漏看一致性類型，或忘記項目大小要先進位再乘以次數。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "Amazon DynamoDB：容量單位與分割區鍵",
+    "sources": [
+      {
+        "title": "DynamoDB provisioned capacity mode",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "DynamoDB read and write operations",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon DynamoDB",
+      "容量單位"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0006",
+    "domain": "S3",
+    "task": "S33",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "線上書店有 500 萬本書，九成流量集中在幾千本熱門書，查詢內容幾乎相同。書籍簡介偶爾修改，顯示 5 分鐘前的版本可以接受。團隊已選用 Amazon ElastiCache，希望記憶體只放有人讀的書，並限制資料過時的時間。應搭配哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "每次修改書籍時，用寫入時更新策略寫進快取"
+      },
+      {
+        "id": "B",
+        "text": "採用延遲載入，快取沒有資料時才查資料庫並存入"
+      },
+      {
+        "id": "C",
+        "text": "每晚把 500 萬本書的簡介預先載入快取"
+      },
+      {
+        "id": "D",
+        "text": "替快取資料設定 5 分鐘的存留時間（TTL）"
+      },
+      {
+        "id": "E",
+        "text": "讓應用程式每次都比對資料庫的最新版本"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "只快取有人讀的資料用延遲載入，限制過時時間用 TTL。",
+      "correctRationale": "延遲載入在快取未命中時才把資料放進去，因此只保存實際被讀取的書。它的缺點是資料可能過時，加上 5 分鐘的 TTL 就能符合要求。",
+      "optionRationales": {
+        "A": "寫入時更新能讓內容保持新，但會把沒人讀的書也放進快取。",
+        "B": "正確。只有被讀取過的書會進入快取，記憶體集中給熱門書使用。",
+        "C": "多數書很少被讀，預先載入會浪費記憶體，白天修改的內容也不會更新。",
+        "D": "正確。資料到期後會重新從資料庫讀取，把過時的程度限制在可接受範圍。",
+        "E": "每次都查資料庫就失去快取的作用，資料庫負擔也不會減少。"
+      },
+      "commonTrap": "為了資料新鮮而選寫入時更新，忽略「只放有人讀的書」這個條件。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "快取：把常讀的資料放在記憶體",
+    "sources": [
+      {
+        "title": "Caching strategies",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon ElastiCache",
+      "快取策略"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0007",
+    "domain": "S3",
+    "task": "S33",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司要把地端的 Oracle 資料庫搬到 Amazon Aurora PostgreSQL。資料庫含有大量預存程序，搬移期間系統要持續寫入，只能接受最後切換時短暫停機。應採用哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 DMS Schema Conversion 轉換結構與預存程序"
+      },
+      {
+        "id": "B",
+        "text": "用 AWS DMS 的同質資料遷移直接搬移"
+      },
+      {
+        "id": "C",
+        "text": "為 Oracle 建立 Amazon Aurora 的跨區域讀取複本"
+      },
+      {
+        "id": "D",
+        "text": "把 Oracle 的備份檔直接還原成 Aurora 叢集"
+      },
+      {
+        "id": "E",
+        "text": "用 AWS DMS 搬移資料，並持續複寫後續變更"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "summary": "異質遷移先轉換結構，再由 AWS DMS 搬移並持續同步資料。",
+      "correctRationale": "Oracle 與 PostgreSQL 的語法和資料型態不同，必須先轉換結構與程式碼。DMS 可以把持續發生的變更同步到目標，讓來源系統在搬移期間照常運作。",
+      "optionRationales": {
+        "A": "正確。來源與目標引擎不同，需要先把結構與程式碼轉成 PostgreSQL 相容的格式。",
+        "B": "同質遷移用於相同引擎之間，Oracle 到 PostgreSQL 屬於異質遷移。",
+        "C": "Aurora 複本是叢集內的唯讀執行個體，不能以地端 Oracle 為來源建立。",
+        "D": "Oracle 的備份格式和 Aurora PostgreSQL 不相容，也無法帶入備份後的新寫入。",
+        "E": "正確。DMS 先搬既有資料，再同步搬移期間的變更，切換時只需短暫停機。"
+      },
+      "commonTrap": "以為 AWS DMS 搬資料時會一併轉好預存程序。結構與程式碼的轉換是另一個步驟。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "遷移：同質與異質",
+    "sources": [
+      {
+        "title": "What is AWS Database Migration Service?",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Converting database schemas using DMS Schema Conversion",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS DMS",
+      "異質遷移"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0008",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套內容管理系統使用東京區域的 Amazon Aurora MySQL。編輯都在東京寫入，但歐洲與美洲讀者每次開頁都要跨洲查詢，延遲很高。系統大量使用 SQL 關聯查詢，希望各地就近讀取，資料落後通常在一秒左右可以接受。最適合的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在東京的叢集增加 Aurora 複本，並使用讀取端點"
+      },
+      {
+        "id": "B",
+        "text": "改用 DynamoDB 全域資料表，讓各區域都能讀寫"
+      },
+      {
+        "id": "C",
+        "text": "建立 Aurora Global Database，次要叢集放歐美"
+      },
+      {
+        "id": "D",
+        "text": "在東京改用 Aurora Serverless，讓容量隨全球流量升降"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "單一區域寫入、多個大洲就近讀取的關聯式資料，選 Aurora Global Database。",
+      "correctRationale": "延遲來自距離，所以資料要放到讀者附近的區域。Aurora Global Database 由主要區域寫入，再快速複寫到唯讀的次要區域，符合現有的寫入方式與 SQL 查詢。",
+      "optionRationales": {
+        "A": "複本仍在東京，能分擔讀取負載，但歐美讀者還是要跨洲往返。",
+        "B": "各地都能就近讀寫，但資料模型不同，大量 SQL 關聯查詢都要重新設計。",
+        "C": "正確。次要區域提供就近讀取，複寫延遲通常低於一秒，並可沿用 MySQL 與 SQL 查詢。",
+        "D": "容量不足不是問題所在，增加東京的運算能力無法縮短跨洲的網路延遲。"
+      },
+      "commonTrap": "把距離造成的延遲當成容量問題，只在原區域加複本或加大規格。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "Amazon Aurora：為雲端設計的關聯式資料庫",
+    "sources": [
+      {
+        "title": "Using Amazon Aurora Global Database",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Aurora Global Database",
+      "跨區域"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0009",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個投票系統把選票寫進 DynamoDB，以「當天日期」為分割區鍵、選票編號為排序鍵。每秒 8,000 次、每次 1 KB 的寫入持續遭到限流，但資料表佈建的寫入容量遠高於用量。要解決限流，應怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把讀取改成最終一致性，釋出容量給寫入使用"
+      },
+      {
+        "id": "B",
+        "text": "在資料表前加入 DAX 叢集，吸收大量的寫入"
+      },
+      {
+        "id": "C",
+        "text": "把整張資料表的佈建寫入容量再提高一倍"
+      },
+      {
+        "id": "D",
+        "text": "在日期後加上計算出的後綴，分散成許多鍵值"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "寫入集中在同一個分割區鍵值，要增加鍵值的種類來分散流量。",
+      "correctRationale": "每個分割區每秒約支援 1,000 個寫入單位。所有選票都用同一個日期，8,000 次寫入就擠在一起。加上後綴後，寫入會分散到不同鍵值，總吞吐量才能提高。",
+      "optionRationales": {
+        "A": "讀取與寫入的容量分開計算，改變讀取方式不會增加寫入能力。",
+        "B": "DAX 加速重複的讀取。寫入仍會送到同一個分割區，也不適合寫入為主的負載。",
+        "C": "資料表容量已經足夠，限制來自單一分割區鍵值承受的流量。",
+        "D": "正確。同一天的寫入會分散到多個分割區，避免集中在同一個鍵值。"
+      },
+      "commonTrap": "看到限流就加大整張表的容量。先確認流量是否集中在少數鍵值。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Amazon DynamoDB：容量單位與分割區鍵",
+    "sources": [
+      {
+        "title": "Using write sharding to distribute workloads evenly",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Best practices for designing and using partition keys",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon DynamoDB",
+      "熱分割區"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S33-0010",
+    "domain": "S3",
+    "task": "S33",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個售票網站使用相容 MySQL 的資料庫。平日幾乎沒有流量，偶爾有演唱會開賣，讀取與寫入會在幾分鐘內暴增數十倍，時間無法事先得知。團隊要沿用 SQL，不想手動調整規格，擴展時也不能中斷連線。應選哪一種資料庫？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon RDS for MySQL，開賣時換成較大的執行個體類別"
+      },
+      {
+        "id": "B",
+        "text": "Aurora Serverless，設定最小與最大的運算容量"
+      },
+      {
+        "id": "C",
+        "text": "佈建型 Aurora 叢集，用 Aurora Auto Scaling 增減複本"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DynamoDB 隨需模式，讓資料表自動擴展"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "難以預測、讀寫都會暴增的關聯式負載，適合 Aurora Serverless。",
+      "correctRationale": "Aurora Serverless 為變動很大的工作負載設計。只要設定容量範圍，寫入端與讀取端都會依需求調整，並維持既有連線與 MySQL 相容性。",
+      "optionRationales": {
+        "A": "更換執行個體類別要人工處理，過程會有短暫中斷，也來不及應付幾分鐘內的暴增。",
+        "B": "正確。寫入端與讀取端的容量會在設定範圍內依負載快速升降，而且不中斷連線。",
+        "C": "Aurora Auto Scaling 只調整讀取用的複本，寫入端的容量不會隨暴增的寫入擴大。",
+        "D": "隨需模式能應付暴增，但它不是相容 MySQL 的資料庫，既有的 SQL 無法沿用。"
+      },
+      "commonTrap": "以為 Aurora Auto Scaling 會擴展整個叢集。它增減的是讀取複本，不包含寫入端。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Amazon Aurora：為雲端設計的關聯式資料庫",
+    "sources": [
+      {
+        "title": "How Aurora serverless works",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Aurora Auto Scaling with Aurora Replicas",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Aurora Serverless"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

@@ -1,0 +1,1069 @@
+[
+  {
+    "id": "original-F41-0001",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "顧客詢問退費期限，不論怎麼問，客服機器人都流暢地說出同一條公司從未訂過的規定。這主要是負責任 AI 的哪個面向出了問題？",
+    "options": [
+      {
+        "id": "A",
+        "text": "穩健性（robustness）"
+      },
+      {
+        "id": "B",
+        "text": "公平性（fairness）"
+      },
+      {
+        "id": "C",
+        "text": "真實性（veracity）"
+      },
+      {
+        "id": "D",
+        "text": "包容性（inclusivity）"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "說出不存在的規定，是真實性的問題。",
+      "correctRationale": "真實性指輸出要符合事實。機器人說的規定並不存在，這種看似合理卻不正確的內容就是幻覺。",
+      "optionRationales": {
+        "A": "穩健性看輸入改變時能不能維持正確。題目中換了問法，答案都相同，問題出在內容不是事實。",
+        "B": "公平性看不同群體受到的影響，題目沒有提到群體之間的差異。",
+        "C": "正確。真實性看的是輸出是否符合事實。",
+        "D": "包容性看設計與資料是否涵蓋各種使用者，和編造規定無關。"
+      },
+      "commonTrap": "回答流暢、前後一致，不代表內容正確。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "負責任 AI 的面向",
+    "sources": [
+      {
+        "title": "Responsible AI Lens（AWS Well-Architected）",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/responsible-ai-lens.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAIRC03-BP03 Measure veracity of outputs",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp03.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "真實性",
+      "幻覺"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0002",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "測試團隊發現，用標準書面語提問時，模型的答對率是 93%；同樣的問題加上錯字或改成口語後，答對率降到 61%。團隊最需要改善哪一項特性？",
+    "options": [
+      {
+        "id": "A",
+        "text": "穩健性（robustness）"
+      },
+      {
+        "id": "B",
+        "text": "真實性（veracity）"
+      },
+      {
+        "id": "C",
+        "text": "透明度（transparency）"
+      },
+      {
+        "id": "D",
+        "text": "安全性（safety）"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "換個說法就答錯，是穩健性不足。",
+      "correctRationale": "穩健性指輸入出乎意料或有變化時，仍能維持正確。題目唯一改變的是問法，答對率就大幅下降，所以要改善的是穩健性。",
+      "optionRationales": {
+        "A": "正確。輸入有變化時仍能答對，就是穩健性。",
+        "B": "用標準問法的答對率很高，表示模型多半知道正確內容；落差來自輸入的變化。",
+        "C": "透明度是讓相關的人得到足夠資訊，決定要不要用、怎麼用這個系統。",
+        "D": "安全性是防止有害輸出與濫用，題目談的是答對率。"
+      },
+      "commonTrap": "看到答錯就選真實性。要先分清楚是正常發問就錯，還是輸入一變才錯。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "負責任 AI 的面向",
+    "sources": [
+      {
+        "title": "RAIRC03-BP04 Measure robustness of outputs to input variation",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp04.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Responsible AI Lens（AWS Well-Architected）",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/responsible-ai-lens.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "穩健性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0003",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "旅行社的訂票機器人常被問到政治話題。公司希望它不談這類話題，而且使用者的說法很多，難以逐一列出字詞。應使用 Amazon Bedrock Guardrails 的哪一種防護？",
+    "options": [
+      {
+        "id": "A",
+        "text": "字詞過濾器（word filters）"
+      },
+      {
+        "id": "B",
+        "text": "拒絕的主題（denied topics）"
+      },
+      {
+        "id": "C",
+        "text": "情境接地檢查（contextual grounding checks）"
+      },
+      {
+        "id": "D",
+        "text": "敏感資訊過濾器（sensitive information filters）"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要避開自己定義的話題，用拒絕的主題。",
+      "correctRationale": "拒絕的主題讓你定義這個應用程式不該談的主題，使用者的提問或模型的回答碰到時就擋下，不必列出每一個字詞。",
+      "optionRationales": {
+        "A": "字詞過濾器比對你列出的字詞或片語。題目說難以逐一列出，用主題判斷比較合適。",
+        "B": "正確。用文字描述不想談的主題，問法不同也能辨識。",
+        "C": "這項檢查比對回答與參考資料，用來找幻覺，不是用來避開話題。",
+        "D": "這項防護處理個人資料，政治話題不是個人資料。"
+      },
+      "commonTrap": "把主題和字詞搞混。有固定名稱要擋，用字詞過濾器；要擋的是一整類話題，用拒絕的主題。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "用 Amazon Bedrock Guardrails 設防護",
+    "sources": [
+      {
+        "title": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Guardrails"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0004",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "保險公司用生成式 AI 摘要理賠文件，系統每次都拿得到原始文件。公司要在回覆前自動擋下「含有原始文件沒提到的內容」的摘要，並用分數門檻調整嚴格程度。應採用哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "定期用 Amazon Bedrock Evaluations 評估摘要的忠實度"
+      },
+      {
+        "id": "B",
+        "text": "啟用 Amazon Bedrock Guardrails 的內容過濾器，並調高強度"
+      },
+      {
+        "id": "C",
+        "text": "啟用 Amazon Bedrock Guardrails 的自動推理檢查"
+      },
+      {
+        "id": "D",
+        "text": "啟用 Amazon Bedrock Guardrails 的情境接地檢查"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "有參考文件、要用分數門檻擋下沒有依據的內容，選情境接地檢查。",
+      "correctRationale": "情境接地檢查會拿參考資料、使用者的問題與模型的回答做比對，給出接地與相關兩個分數。分數低於設定的門檻，就視為幻覺並擋下。",
+      "optionRationales": {
+        "A": "評估工作用來事先或定期比較品質，不會在回覆前逐筆擋下摘要。",
+        "B": "內容過濾器擋的是仇恨、暴力等有害內容，不會檢查摘要是否有依據。",
+        "C": "自動推理檢查比對的是事先建立的邏輯規則，而且只回報結果，不會自己擋下回答。",
+        "D": "正確。它比對回答與參考資料，低於門檻就擋下。"
+      },
+      "commonTrap": "內容過濾器強度調得再高，也不會查證內容有沒有根據。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "用 Amazon Bedrock Guardrails 設防護",
+    "sources": [
+      {
+        "title": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What are Automated Reasoning checks in Amazon Bedrock Guardrails?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Guardrails",
+      "幻覺",
+      "接地"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0005",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司的請假規定條件明確，例如「年資滿一年可休七天」。人資希望每次都能驗證機器人的回答是否符合規定，並得到可查核的理由，說明對或錯在哪裡。哪一項功能最符合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Bedrock Guardrails 的情境接地檢查"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Bedrock Guardrails 的自動推理檢查"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Bedrock Evaluations 的人工評估"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock Guardrails 的內容過濾器"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "規則明確又要說明理由，選自動推理檢查。",
+      "correctRationale": "自動推理檢查先從規定文件整理出邏輯規則，再用數學方式驗證回答，指出符合或違反哪些規則。條件明確的規定很適合這種做法。",
+      "optionRationales": {
+        "A": "它提供接地與相關的分數，不會依規則逐條說明對錯的理由。",
+        "B": "正確。它把規定轉成邏輯規則，再驗證回答並說明依據哪一條規則。",
+        "C": "人工評估請人評分，適合比較模型，不適合每次回答都即時驗證。",
+        "D": "內容過濾器辨識有害內容，不會判斷回答是否符合請假規定。"
+      },
+      "commonTrap": "兩種檢查都能找出幻覺。依據是參考文件、想要分數，用情境接地；依據是明確規則、想要理由，用自動推理。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "用 Amazon Bedrock Guardrails 設防護",
+    "sources": [
+      {
+        "title": "What are Automated Reasoning checks in Amazon Bedrock Guardrails?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Guardrails",
+      "自動推理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0006",
+    "domain": "F4",
+    "task": "F41",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "青少年學習平台要推出聊天助理，有兩項需求：擋下暴力、仇恨這類有害內容，以及不要出現三個競爭品牌的名稱。應啟用 Amazon Bedrock Guardrails 的哪些防護？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "情境接地檢查"
+      },
+      {
+        "id": "B",
+        "text": "內容過濾器"
+      },
+      {
+        "id": "C",
+        "text": "敏感資訊過濾器"
+      },
+      {
+        "id": "D",
+        "text": "自動推理檢查"
+      },
+      {
+        "id": "E",
+        "text": "字詞過濾器"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "有害內容用內容過濾器，特定名稱用字詞過濾器。",
+      "correctRationale": "內容過濾器內建仇恨、侮辱、性、暴力、不當行為等類別，對應第一項需求。字詞過濾器可列出自訂的字詞，對應第二項需求。",
+      "optionRationales": {
+        "A": "用來找出沒有參考資料依據的回答，和這兩項需求無關。",
+        "B": "正確。內建暴力、仇恨等有害類別，可以分別調整強度。",
+        "C": "用來擋下或遮蔽個人資料，品牌名稱不屬於這一類。",
+        "D": "用邏輯規則驗證回答是否正確，不是用來擋有害內容或特定名稱。",
+        "E": "正確。可以指定要擋的字詞，例如三個品牌名稱。"
+      },
+      "commonTrap": "以為一種防護就能處理兩種需求。同一個護欄可以同時設定多種防護。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "用 Amazon Bedrock Guardrails 設防護",
+    "sources": [
+      {
+        "title": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Guardrails",
+      "安全性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0007",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司要把客服信件分成五類，規定準確率至少 92%。測試結果是大型模型 95%、小型模型 94%。公司還希望降低環境影響，應怎麼選？",
+    "options": [
+      {
+        "id": "A",
+        "text": "採用小型模型，它已達到要求，耗用的運算也較少"
+      },
+      {
+        "id": "B",
+        "text": "採用大型模型，準確率較高，可減少人工修正"
+      },
+      {
+        "id": "C",
+        "text": "兩個模型都執行，再採用信心較高的結果"
+      },
+      {
+        "id": "D",
+        "text": "從頭訓練一個專用模型，讓大小剛好符合需求"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "達到要求的模型之中，選較小的。",
+      "correctRationale": "選剛好夠用的模型，可以減少運算與能源。小型模型的 94% 已高於規定的 92%，多出的 1% 不是必要條件。",
+      "optionRationales": {
+        "A": "正確。達到要求又較省運算，符合兩個條件。",
+        "B": "小型模型已達到規定。大型模型每次推論通常要用更多運算，不符合降低環境影響的目標。",
+        "C": "每封信都要運算兩次，耗用的資源反而增加。",
+        "D": "從頭訓練需要大量運算；現成的小型模型已經夠用。"
+      },
+      "commonTrap": "把準確率最高當成唯一標準，忽略題目給的門檻與環境目標。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "選模型時考慮環境與永續",
+    "sources": [
+      {
+        "title": "GENSUS03-BP01 Leverage smaller models and optimized inference techniques to reduce carbon footprint",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Sustainability - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/sustainability.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "永續",
+      "模型選擇"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0008",
+    "domain": "F4",
+    "task": "F41",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊想降低生成式 AI 應用程式的環境影響，同時維持必要的功能。下列哪些做法有幫助？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "先確認搜尋等較簡單的方法能不能解決問題"
+      },
+      {
+        "id": "B",
+        "text": "每次提示都附上整本公司手冊，減少模型誤解"
+      },
+      {
+        "id": "C",
+        "text": "依尖峰流量長期開著固定數量的運算資源"
+      },
+      {
+        "id": "D",
+        "text": "使用會隨流量調整、閒置時縮減資源的服務"
+      },
+      {
+        "id": "E",
+        "text": "優先從頭訓練自己的基礎模型，再逐步縮小"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "先問需不需要，再讓資源跟著用量走。",
+      "correctRationale": "AWS 建議先確認生成式 AI 是不是合適的解法，並用無伺服器或自動擴展，讓資源隨需求增減，避免閒置浪費。",
+      "optionRationales": {
+        "A": "正確。不需要生成式 AI 的工作，用較省資源的方法就好。",
+        "B": "提示越長，要處理的 token 越多，耗用的運算也越多。",
+        "C": "離峰時資源會閒置，白白耗能。",
+        "D": "正確。需要時才使用資源，可以減少閒置。",
+        "E": "從頭訓練很耗運算與能源，應先評估現成模型能不能用。"
+      },
+      "commonTrap": "以為永續只和機房有關。用不用生成式 AI、提示多長、資源會不會閒置，都會影響耗能。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "選模型時考慮環境與永續",
+    "sources": [
+      {
+        "title": "Sustainability - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/sustainability.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "GENSUS01-BP01 Implement auto scaling and serverless architectures",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Optimize generative AI workloads for environmental sustainability",
+        "url": "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "永續"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0009",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "設計公司用生成式 AI 產生海報，發布後有插畫家主張畫面和自己的作品高度相似，要求賠償。這屬於哪一種風險？",
+    "options": [
+      {
+        "id": "A",
+        "text": "提示注入攻擊"
+      },
+      {
+        "id": "B",
+        "text": "模型輸出的群體偏差"
+      },
+      {
+        "id": "C",
+        "text": "模型產生幻覺"
+      },
+      {
+        "id": "D",
+        "text": "智慧財產侵權求償"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "產出和別人的作品太像，是智慧財產的風險。",
+      "correctRationale": "生成式 AI 的產出可能和他人受著作權保護的作品相似，使用者可能因此被求償。發布前審查、確認授權與賠償條款，可以降低風險。",
+      "optionRationales": {
+        "A": "提示注入是有人用惡意輸入操縱模型，題目沒有這種情形。",
+        "B": "群體偏差是對某些人不利，題目談的是作品相似。",
+        "C": "幻覺是內容不符合事實，和作品權利無關。",
+        "D": "正確。產出內容和他人受保護的作品太像，可能被要求賠償。"
+      },
+      "commonTrap": "以為內容是 AI 產生的，就不會有侵權問題。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "生成式 AI 的法律與信任風險",
+    "sources": [
+      {
+        "title": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Service Terms（50.10）",
+        "url": "https://aws.amazon.com/service-terms/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "智慧財產"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0010",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司使用的生成式 AI 服務列在 AWS 智慧財產賠償的適用清單中。下列哪一種情況，最可能讓這項保障不適用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "法務人員在發布前審查產出的文案，並保存審查紀錄"
+      },
+      {
+        "id": "B",
+        "text": "多個部門用同一個 AWS 帳戶產生行銷文案"
+      },
+      {
+        "id": "C",
+        "text": "員工把競爭對手的廣告文案貼進提示，要求改寫"
+      },
+      {
+        "id": "D",
+        "text": "行銷人員把產出的文案存到 Amazon S3，日後再使用"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "輸入的內容本身侵權，保障就不適用。",
+      "correctRationale": "服務條款排除了幾種情況，包括客戶輸入的內容侵權、關閉可用的過濾器，以及因客戶自行微調才造成的侵權。貼上他人的文案，屬於輸入內容的問題。",
+      "optionRationales": {
+        "A": "審查與保存紀錄有助於降低風險，不是排除保障的原因。",
+        "B": "條款沒有因為多個部門共用帳戶就排除保障。",
+        "C": "正確。輸入的內容本身侵權時，不在保障範圍內。",
+        "D": "儲存自己的產出內容，不是條款列出的排除情況。"
+      },
+      "commonTrap": "以為服務有提供賠償，使用方式就不重要。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "生成式 AI 的法律與信任風險",
+    "sources": [
+      {
+        "title": "AWS Service Terms（50.10）",
+        "url": "https://aws.amazon.com/service-terms/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "智慧財產",
+      "賠償"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0011",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "律師事務所用生成式 AI 摘要判決書。自動評分都很高，合夥人仍擔心摘要有看似合理、其實錯誤的法律見解。上線前要找出這類錯誤，哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "換一批判決書，用同樣的自動評分再算一次"
+      },
+      {
+        "id": "B",
+        "text": "請熟悉該領域的律師抽樣，逐份對照判決書"
+      },
+      {
+        "id": "C",
+        "text": "調高內容過濾器的強度，再重新產生一次摘要"
+      },
+      {
+        "id": "D",
+        "text": "開放使用者按讚或倒讚，累積回報後再修正"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "專業內容的細微錯誤，要靠領域專家抽查。",
+      "correctRationale": "自動評分適合大量檢查，但可能漏掉專業領域的細微錯誤。請領域專家抽樣對照原文，是查核真實性的重要方法。",
+      "optionRationales": {
+        "A": "同一種自動評分看不出的錯誤，換一批資料通常還是看不出來。",
+        "B": "正確。領域專家能發現自動工具漏掉的細微錯誤。",
+        "C": "內容過濾器處理有害內容，不會判斷法律見解對不對。",
+        "D": "使用者回饋有用，但要等上線後才收得到，不符合題目的時間點。"
+      },
+      "commonTrap": "把自動評分高當成內容正確的證明。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "偵測偏差與查核真實性",
+    "sources": [
+      {
+        "title": "RAIRC03-BP03 Measure veracity of outputs",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp03.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "人工稽核",
+      "真實性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0012",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊要訓練給全臺民眾使用的語音助理，蒐集的錄音卻都來自同一間辦公室的年輕員工。這份資料集最缺少什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "包容性與多樣性"
+      },
+      {
+        "id": "B",
+        "text": "加密與存取控管"
+      },
+      {
+        "id": "C",
+        "text": "標註結果的一致性"
+      },
+      {
+        "id": "D",
+        "text": "資料的保存期限"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "資料只來自一群人，缺少包容性與多樣性。",
+      "correctRationale": "資料集應該反映真正的使用者。只有年輕員工的錄音，模型遇到長者、孩童或不同口音時，表現可能變差。",
+      "optionRationales": {
+        "A": "正確。資料沒有涵蓋不同年齡、口音與環境的使用者。",
+        "B": "這是保護資料的措施，題目沒有提到資料外洩或權限問題。",
+        "C": "題目沒有提到標註，問題在於錄音對象太單一。",
+        "D": "保存期限是資料治理的議題，和誰被錄音無關。"
+      },
+      "commonTrap": "只看資料的數量，沒有看資料來自哪些人。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "好資料集的特徵",
+    "sources": [
+      {
+        "title": "RAIDP02-BP01 Validate the representativeness of datasets for the use case",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "RAIDP03-BP02 Minimize unwanted bias in your datasets",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料集",
+      "包容性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0013",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "工廠用 1 萬張照片訓練瑕疵辨識模型，其中只有 30 張是瑕疵品。模型的準確率有 99.7%，卻幾乎抓不到瑕疵。最應該先處理什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "增加良品照片，擴大整體的資料量"
+      },
+      {
+        "id": "B",
+        "text": "直接上線，準確率已經足夠"
+      },
+      {
+        "id": "C",
+        "text": "啟用內容過濾器，擋下誤判的結果"
+      },
+      {
+        "id": "D",
+        "text": "補收瑕疵品的照片，改善類別不平衡"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "少數類別太少時，先改善資料平衡。",
+      "correctRationale": "1 萬張裡只有 30 張瑕疵品，模型全部猜良品也有 99.7% 的準確率。補足瑕疵樣本，模型才有機會學會辨識。",
+      "optionRationales": {
+        "A": "良品已經占絕大多數，再增加會讓比例更懸殊。",
+        "B": "全部判成良品也有 99.7% 的準確率，這個數字沒有反映真正的需求。",
+        "C": "內容過濾器用來擋有害的文字或圖片，不會改善瑕疵辨識。",
+        "D": "正確。瑕疵樣本太少，模型學不到瑕疵的樣子。"
+      },
+      "commonTrap": "被很高的準確率誤導。資料不平衡時，要看少數類別抓到多少。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "好資料集的特徵",
+    "sources": [
+      {
+        "title": "RAIDP03-BP02 Minimize unwanted bias in your datasets",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料集",
+      "平衡"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0014",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一個分類模型用來預測商品銷量是否達標，在訓練資料上的準確率是 62%，在新資料上是 61%，都遠低於同類模型能達到的 90%。團隊應如何解讀並改善？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型過度擬合，可減少特徵，或改用較簡單的模型"
+      },
+      {
+        "id": "B",
+        "text": "模型表現穩定，兩邊的數字接近，代表可以準備上線"
+      },
+      {
+        "id": "C",
+        "text": "模型欠擬合，可增加有用的特徵，或改用較有彈性的模型"
+      },
+      {
+        "id": "D",
+        "text": "模型的變異過高，可保留原本的設計，並收集更多新資料來測試"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "訓練資料就不準，是欠擬合。",
+      "correctRationale": "欠擬合的模型偏差高，在訓練資料與新資料上都不準。改善方向是加入有用的特徵、改用較有彈性的模型，或訓練久一點。",
+      "optionRationales": {
+        "A": "過度擬合時，訓練資料的表現會很好。這裡兩邊都不好，再簡化只會更差。",
+        "B": "數字接近只說明落差小；兩邊都遠低於可達到的水準，表示模型還沒學到規律。",
+        "C": "正確。兩邊都不準是高偏差的現象，要提高模型描述資料的能力。",
+        "D": "變異過高時，兩邊的表現會有明顯落差，和題目不符。"
+      },
+      "commonTrap": "只看兩邊差距很小，就認為模型沒問題。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "偏差與變異的影響",
+    "sources": [
+      {
+        "title": "What is Overfitting?",
+        "url": "https://aws.amazon.com/what-is/overfitting/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "欠擬合",
+      "偏差"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0015",
+    "domain": "F4",
+    "task": "F41",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪些描述符合高變異（high variance）的模型？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "訓練資料與新資料的表現都很差"
+      },
+      {
+        "id": "B",
+        "text": "模型太簡單，抓不到資料之間的關係"
+      },
+      {
+        "id": "C",
+        "text": "訓練資料的表現很好，新資料的表現明顯變差"
+      },
+      {
+        "id": "D",
+        "text": "訓練的時間太短，還沒學到主要的規律"
+      },
+      {
+        "id": "E",
+        "text": "模型太複雜，連訓練資料的雜訊也一起學起來"
+      }
+    ],
+    "correctOptionIds": [
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "高變異就是過度擬合：舊資料很準，新資料不準。",
+      "correctRationale": "高變異的模型太貼近訓練資料，連雜訊也學進去，所以在沒看過的資料上表現明顯變差。",
+      "optionRationales": {
+        "A": "兩邊都差是高偏差，也就是欠擬合。",
+        "B": "模型太簡單會造成欠擬合，屬於高偏差。",
+        "C": "正確。這是過度擬合的典型現象。",
+        "D": "訓練不足會造成欠擬合，屬於高偏差。",
+        "E": "正確。把雜訊當成規律，遇到新資料就容易出錯。"
+      },
+      "commonTrap": "把高偏差與高變異的現象對調。兩邊都差，通常是高偏差；訓練資料很好、新資料明顯變差，通常是高變異。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "偏差與變異的影響",
+    "sources": [
+      {
+        "title": "What is Overfitting?",
+        "url": "https://aws.amazon.com/what-is/overfitting/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "過度擬合",
+      "變異"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0016",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "核貸模型的整體準確率是 94%，但年長客戶常抱怨申請被無故拒絕。團隊想確認模型是否對他們不利，第一步應做什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "依年齡分組，比較各組的核准率與錯誤率"
+      },
+      {
+        "id": "B",
+        "text": "刪除年齡欄位，重新訓練後直接上線"
+      },
+      {
+        "id": "C",
+        "text": "提高整體的核准門檻，讓各年齡層的標準更嚴格"
+      },
+      {
+        "id": "D",
+        "text": "和舊系統比較整體準確率，確認新模型有進步"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要看某個群體是否受害，先做子群體分析。",
+      "correctRationale": "子群體分析把同一組指標按群體拆開比較。整體 94% 可能掩蓋年長客戶較高的錯誤率，分組之後才看得出來。",
+      "optionRationales": {
+        "A": "正確。分組比較才看得出某個群體是否受到不利影響。",
+        "B": "其他欄位可能間接透露年齡，而且還沒確認問題就先改模型。",
+        "C": "這會影響每個人，也沒有回答年長客戶是否受到不利影響。",
+        "D": "整體數字會掩蓋群體之間的落差。"
+      },
+      "commonTrap": "以為整體準確率高就代表公平。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "偵測偏差與查核真實性",
+    "sources": [
+      {
+        "title": "RAIRC03-BP02 Measure fairness as unwanted bias across stakeholder groups",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "子群體分析",
+      "公平性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F41-0017",
+    "domain": "F4",
+    "task": "F41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊請三個人標註留言是否「具攻擊性」。同一則留言常有不同答案，其中一人特別容易把方言留言標成具攻擊性。訓練前最應該做什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "移除資料中的方言留言，讓三個人的標註結果更容易一致"
+      },
+      {
+        "id": "B",
+        "text": "量測標註的一致性，修訂標註準則後重新檢查標籤"
+      },
+      {
+        "id": "C",
+        "text": "先完成訓練，再用整體準確率判斷標籤的品質"
+      },
+      {
+        "id": "D",
+        "text": "採用三人之中的多數答案，多數決可以去除個人的偏見"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "標註意見分歧時，先檢查一致性並修訂準則。",
+      "correctRationale": "標籤是模型學習的標準答案。標註者意見不一致或帶有偏見，模型就會學到同樣的偏差，所以訓練前要量測一致性、釐清準則並修正標籤。",
+      "optionRationales": {
+        "A": "移除後，模型就沒有學過方言，日後對這些使用者更不利。",
+        "B": "正確。先找出分歧與偏見的來源，再修正標籤。",
+        "C": "標籤本身有偏見時，用同一批標籤算出的準確率看不出問題。",
+        "D": "多數決能減少隨機錯誤，但準則不清楚或偏見較普遍時，仍會留下偏差。"
+      },
+      "commonTrap": "以為標註完成就代表答案正確，直接拿去訓練。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "偵測偏差與查核真實性",
+    "sources": [
+      {
+        "title": "RAIDP02-BP03 Validate the quality of human and generated labels",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "標註品質"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

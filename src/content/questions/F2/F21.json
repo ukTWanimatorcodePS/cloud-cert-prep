@@ -1,0 +1,1267 @@
+[
+  {
+    "id": "original-F21-0001",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "在大型語言模型中，「Token」指的是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型處理文字的基本單位，可能是半個單字"
+      },
+      {
+        "id": "B",
+        "text": "文件切成小段後，存進資料庫的一段內容"
+      },
+      {
+        "id": "C",
+        "text": "代表內容意思的一串數字，可比較相似度"
+      },
+      {
+        "id": "D",
+        "text": "呼叫模型之前，用來確認使用者身分的密碼"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "Token 是模型處理文字的基本單位。",
+      "correctRationale": "模型會先把文字切成 Token 再處理。一個 Token 可能是一個字、單字的一部分或標點符號。",
+      "optionRationales": {
+        "A": "正確。它不一定等於一個完整的單字。",
+        "B": "這是分塊的結果，一塊通常包含許多 Token。",
+        "C": "這是嵌入向量，用來比較意思是否相近。",
+        "D": "資安領域也有同名的憑證，但和語言模型處理文字的單位不同。"
+      },
+      "commonTrap": "把 Token 當成「一個單字」，或和身分驗證的權杖混淆。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "從文字到向量",
+    "sources": [
+      {
+        "title": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Token"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0002",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服助理依 Token 計費。每次提問都附上 80 頁的完整手冊，但答案通常只在其中一兩段。哪一種做法最能降低費用，又保留需要的資訊？",
+    "options": [
+      {
+        "id": "A",
+        "text": "要求模型把答案寫得更完整詳細"
+      },
+      {
+        "id": "B",
+        "text": "只附上和問題相關的手冊段落"
+      },
+      {
+        "id": "C",
+        "text": "把手冊重複附上兩次以加深印象"
+      },
+      {
+        "id": "D",
+        "text": "換成上下文視窗更大的模型"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "減少不必要的輸入 Token，費用就會下降。",
+      "correctRationale": "輸入與輸出的 Token 都會計費。只附上相關段落，可以大幅減少輸入 Token，模型也較容易找到重點。",
+      "optionRationales": {
+        "A": "回答變長會增加輸出 Token，費用反而提高。",
+        "B": "正確。輸入變少，仍保留回答所需的內容。",
+        "C": "重複內容會讓輸入 Token 加倍，沒有新增資訊。",
+        "D": "視窗變大只是放得下更多內容，沒有減少計費的 Token。"
+      },
+      "commonTrap": "放得下不代表該全部放。上下文視窗的大小和費用是兩件事。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "依 Token 計費",
+    "sources": [
+      {
+        "title": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Four layers of context engineering for production AI agents - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Token 計費"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0003",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "建立文件問答系統時，為什麼要先對長文件做「分塊（chunking）」？",
+    "options": [
+      {
+        "id": "A",
+        "text": "讓文件加密，避免未授權的人讀取"
+      },
+      {
+        "id": "B",
+        "text": "把文件翻譯成模型比較熟悉的語言"
+      },
+      {
+        "id": "C",
+        "text": "切成小段，方便檢索並放進上下文視窗"
+      },
+      {
+        "id": "D",
+        "text": "調整模型參數，讓模型記住文件內容"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "分塊把長文件切成容易檢索、放得進模型的小段。",
+      "correctRationale": "整份文件太長，也包含許多無關內容。切成小段後，就能找出最相關的部分，再放進有限的上下文視窗。",
+      "optionRationales": {
+        "A": "加密是安全措施，分塊不會限制誰能讀取。",
+        "B": "分塊只切開內容，不會改變語言。",
+        "C": "正確。小段內容較容易精準找到，也節省空間。",
+        "D": "調整參數屬於訓練或微調，分塊不會改變模型。"
+      },
+      "commonTrap": "分塊處理的是資料，不是模型。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "從文字到向量",
+    "sources": [
+      {
+        "title": "How content chunking works for knowledge bases - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "分塊"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0004",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "員工搜尋「請假怎麼申請」，系統找到標題為「休假辦理流程」的文件，兩者幾乎沒有相同的字。這最可能是因為系統使用了什麼技術？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先把文件依字母順序排列"
+      },
+      {
+        "id": "B",
+        "text": "用擴散模型產生相似的標題"
+      },
+      {
+        "id": "C",
+        "text": "增加文件的 Token 數量"
+      },
+      {
+        "id": "D",
+        "text": "比較嵌入向量的相似程度"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "嵌入向量代表意思，所以用詞不同也能找到。",
+      "correctRationale": "嵌入把文字轉成代表意思的向量。「請假」與「休假」意思相近，向量距離也近，因此能互相對應。",
+      "optionRationales": {
+        "A": "排列順序只方便瀏覽，看不出意思是否相近。",
+        "B": "擴散模型常用來產生圖片，不負責比較文字的意思。",
+        "C": "Token 變多不會讓系統理解兩句話的關係。",
+        "D": "正確。比較的是意思，不是字面是否相同。"
+      },
+      "commonTrap": "以為搜尋都靠關鍵字。語意搜尋比較的是向量。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "從文字到向量",
+    "sources": [
+      {
+        "title": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is Embedding? - AWS",
+        "url": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "嵌入",
+      "向量"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0005",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "Transformer 架構的「自注意力」機制，主要作用是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "判斷一段內容中，哪些部分彼此最相關"
+      },
+      {
+        "id": "B",
+        "text": "監控使用者的眼睛是否正看著螢幕"
+      },
+      {
+        "id": "C",
+        "text": "在圖片中加入雜訊，再逐步去除雜訊"
+      },
+      {
+        "id": "D",
+        "text": "把模型的回答限制在指定的字數以內"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "自注意力找出內容各部分之間的關係。",
+      "correctRationale": "自注意力讓模型同時看整段內容，衡量每個 Token 和其他 Token 的關係，因此較能掌握前後文的意思。",
+      "optionRationales": {
+        "A": "正確。這是 Transformer 理解前後文的關鍵。",
+        "B": "名稱中的注意力指的是數學機制，不是人的視線。",
+        "C": "這是擴散模型的運作方式。",
+        "D": "限制回答長度靠的是推論時的設定。"
+      },
+      "commonTrap": "看到「注意力」就照字面解釋。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "常見的模型類型",
+    "sources": [
+      {
+        "title": "What are Transformers? - AWS",
+        "url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Transformer"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0006",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "某個模型產生圖片時，會從充滿雜訊的畫面開始，一步一步去除雜訊，直到圖片清楚。這是哪一類模型？",
+    "options": [
+      {
+        "id": "A",
+        "text": "決策樹模型"
+      },
+      {
+        "id": "B",
+        "text": "擴散模型"
+      },
+      {
+        "id": "C",
+        "text": "嵌入模型"
+      },
+      {
+        "id": "D",
+        "text": "迴歸模型"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "從雜訊逐步還原出圖片，是擴散模型。",
+      "correctRationale": "擴散模型在訓練時學會加入與去除雜訊，產生新圖片時就反過來，從雜訊逐步還原。",
+      "optionRationales": {
+        "A": "決策樹依條件逐層判斷，用於分類或預測。",
+        "B": "正確。加入雜訊與去除雜訊是它的特徵。",
+        "C": "嵌入模型把內容轉成向量，不是產生圖片。",
+        "D": "迴歸模型預測的是數值。"
+      },
+      "commonTrap": "看到「一步一步」就想到決策樹。關鍵字是雜訊。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "常見的模型類型",
+    "sources": [
+      {
+        "title": "What is Generative AI? - AWS",
+        "url": "https://aws.amazon.com/what-is/generative-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "擴散模型"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0007",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "修繕公司希望客戶上傳漏水照片，並用文字描述狀況，由同一個模型一起理解後，用文字建議處理方式。應該選哪一種模型？",
+    "options": [
+      {
+        "id": "A",
+        "text": "專門產生圖片的擴散模型"
+      },
+      {
+        "id": "B",
+        "text": "預測維修金額的迴歸模型"
+      },
+      {
+        "id": "C",
+        "text": "能理解圖片與文字的多模態模型"
+      },
+      {
+        "id": "D",
+        "text": "將句子轉成向量的文字嵌入模型"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "同時處理圖片與文字，用多模態模型。",
+      "correctRationale": "多模態模型可以處理不只一種資料類型，能把照片與文字描述放在一起理解，再產生文字建議。",
+      "optionRationales": {
+        "A": "它的輸出是圖片，不能提供文字建議。",
+        "B": "它只給出數值，不能理解照片並提出建議。",
+        "C": "正確。輸入包含圖片與文字，輸出是文字。",
+        "D": "它的輸出是向量，不是給客戶看的建議。"
+      },
+      "commonTrap": "有圖片不代表要選產生圖片的模型，要分清楚輸入與輸出。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "常見的模型類型",
+    "sources": [
+      {
+        "title": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Data differences between generative AI and traditional ML - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/differences.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "多模態"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0008",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "同事把「幫我寫信」改成「請用禮貌語氣，寫一封 100 字內的延遲出貨道歉信，並附上新的到貨日」，結果好很多。這種做法稱為什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型微調"
+      },
+      {
+        "id": "B",
+        "text": "資料標註"
+      },
+      {
+        "id": "C",
+        "text": "預先訓練"
+      },
+      {
+        "id": "D",
+        "text": "提示工程"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "把給模型的指示寫清楚，是提示工程。",
+      "correctRationale": "提示工程透過調整指示、語氣、格式與條件，引導模型產生想要的結果，不需要改變模型。",
+      "optionRationales": {
+        "A": "微調要用資料再訓練模型，這裡只改了輸入的文字。",
+        "B": "標註是替訓練資料加上答案。",
+        "C": "預先訓練是用大量資料建立模型的通用能力。",
+        "D": "正確。改變的是提示，不是模型。"
+      },
+      "commonTrap": "結果變好不代表模型改變了，先看動到的是提示還是參數。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "提示工程、上下文工程與 RAG",
+    "sources": [
+      {
+        "title": "What is Prompt Engineering? - AWS",
+        "url": "https://aws.amazon.com/what-is/prompt-engineering/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "提示工程"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0009",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於檢索增強生成（RAG），哪一個說法正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先找出相關資料加進提示，再讓模型回答"
+      },
+      {
+        "id": "B",
+        "text": "用公司資料重新訓練，讓參數記住內容"
+      },
+      {
+        "id": "C",
+        "text": "把多個模型的答案平均，得到最後結果"
+      },
+      {
+        "id": "D",
+        "text": "把大型模型的能力教給較小的模型"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "RAG 先檢索，再把資料加進提示來回答。",
+      "correctRationale": "RAG 在提問時從外部資料找出相關內容，補充到提示中，讓模型依據這些資料回答。模型的參數沒有改變。",
+      "optionRationales": {
+        "A": "正確。檢索、補充、生成是它的三個步驟。",
+        "B": "用資料訓練並改變參數，屬於模型客製化。",
+        "C": "RAG 的重點是檢索資料，不是合併多個模型的答案。",
+        "D": "這是模型蒸餾的做法。"
+      },
+      "commonTrap": "以為 RAG 會讓模型「學會」文件。它只是在回答時參考文件。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "提示工程、上下文工程與 RAG",
+    "sources": [
+      {
+        "title": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is RAG? - AWS",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0010",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於預訓練與微調的差別，哪一個說法最正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "預訓練用少量專門資料，微調用大量通用資料"
+      },
+      {
+        "id": "B",
+        "text": "預訓練建立通用能力，微調針對特定工作加強"
+      },
+      {
+        "id": "C",
+        "text": "預訓練在部署之後進行，微調在選資料前進行"
+      },
+      {
+        "id": "D",
+        "text": "預訓練只調整提示內容，微調只調整回答長度"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "預訓練打基礎，微調做專精。",
+      "correctRationale": "預訓練用大量資料讓模型學會通用能力。微調從預訓練好的模型開始，用較小、特定工作的資料再訓練。",
+      "optionRationales": {
+        "A": "兩者的資料量說反了。",
+        "B": "正確。先有通用能力，再針對工作加強。",
+        "C": "兩者都在部署之前，而且都需要先選好資料。",
+        "D": "兩者都會調整模型參數，不是只改提示或回答長度。"
+      },
+      "commonTrap": "微調不是從零開始訓練。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "基礎模型的生命週期",
+    "sources": [
+      {
+        "title": "Definitions - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "預訓練",
+      "微調"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0011",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊已選好模型並完成微調。接下來，哪一個順序最符合基礎模型的生命週期？",
+    "options": [
+      {
+        "id": "A",
+        "text": "部署 → 預訓練 → 收集回饋"
+      },
+      {
+        "id": "B",
+        "text": "收集回饋 → 部署 → 評估"
+      },
+      {
+        "id": "C",
+        "text": "評估 → 部署 → 收集回饋並改善"
+      },
+      {
+        "id": "D",
+        "text": "預訓練 → 評估 → 選擇資料"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "微調後先評估，再部署，最後用回饋持續改善。",
+      "correctRationale": "評估確認品質與安全性達到要求後才部署。上線後收集回饋，用來決定是否調整提示、資料或模型。",
+      "optionRationales": {
+        "A": "沒有評估就部署有風險；預訓練也應在微調之前。",
+        "B": "把評估放在部署之後，等於沒先確認品質是否達到上線要求。",
+        "C": "正確。先確認品質，再上線並持續改善。",
+        "D": "預訓練與選擇資料都在微調之前。"
+      },
+      "commonTrap": "微調完就直接上線，漏掉評估。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "基礎模型的生命週期",
+    "sources": [
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Generative AI lifecycle - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lifecycle.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "生命週期"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0012",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "代理執行長時間任務時，團隊會挑選要保留的對話、摘要舊內容、只載入需要的工具說明，讓有限的上下文視窗留給重要資訊。這最符合哪個概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "擴散模型"
+      },
+      {
+        "id": "B",
+        "text": "持續預訓練"
+      },
+      {
+        "id": "C",
+        "text": "資料標註"
+      },
+      {
+        "id": "D",
+        "text": "上下文工程"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "管理模型看到的全部資訊，是上下文工程。",
+      "correctRationale": "上下文工程決定哪些指示、文件、紀錄與工具說明要放進有限的上下文視窗，讓模型專注在相關資訊上。",
+      "optionRationales": {
+        "A": "這是產生圖片常用的模型類型。",
+        "B": "這會用新資料更新模型參數，題目沒有訓練模型。",
+        "C": "這是替訓練資料加上答案。",
+        "D": "正確。它管理整體資訊，不只是改寫一句提示。"
+      },
+      "commonTrap": "提示工程著重把指示寫好，上下文工程管理模型看到的全部資訊。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "提示工程、上下文工程與 RAG",
+    "sources": [
+      {
+        "title": "Four layers of context engineering for production AI agents - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Effective context engineering for AI agents - Anthropic",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "上下文工程"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0013",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司有多個 AI 應用程式，都要連接行事曆、資料庫與檔案系統。團隊不想替每種組合各寫一套專屬串接，希望採用開放標準。最適合採用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "採用 MCP 連接工具與資料"
+      },
+      {
+        "id": "B",
+        "text": "採用自注意力機制處理資料"
+      },
+      {
+        "id": "C",
+        "text": "採用模型蒸餾縮小語言模型"
+      },
+      {
+        "id": "D",
+        "text": "採用嵌入把資料轉成向量"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "用 MCP 以共通標準連接工具與資料。",
+      "correctRationale": "MCP 是開放標準，定義 AI 應用程式如何連接外部工具與資料，可以減少為每種組合各自開發的工作。",
+      "optionRationales": {
+        "A": "正確。用同一種標準方式連接不同系統。",
+        "B": "它是模型內部理解前後文的機制，不負責連接系統。",
+        "C": "它用大型模型教出較小的模型，與串接無關。",
+        "D": "它把內容轉成向量，方便比較相似度。"
+      },
+      "commonTrap": "MCP 是連接方式的標準，不是模型，也不是資料庫。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "代理式 AI 的基本觀念",
+    "sources": [
+      {
+        "title": "What is the Model Context Protocol (MCP)?",
+        "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "MCP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0014",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "投資研究報告需要新聞蒐集、財報整理與撰寫三種專長。公司希望由一個代理拆解工作、分派給各專長代理，再彙整成最後報告。這是哪一種多代理模式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "群集（swarm）模式"
+      },
+      {
+        "id": "B",
+        "text": "主管與工作者模式"
+      },
+      {
+        "id": "C",
+        "text": "點對點（peer-to-peer）模式"
+      },
+      {
+        "id": "D",
+        "text": "單一代理模式"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "有一個代理負責拆解、分派與彙整，是主管與工作者模式。",
+      "correctRationale": "主管代理掌握整體目標，把子任務交給專長不同的工作者代理，最後整合結果。",
+      "optionRationales": {
+        "A": "群集沒有中央主管，各代理各自探索並分享發現。",
+        "B": "正確。拆解、分派、彙整都由主管代理負責。",
+        "C": "點對點由代理直接互相協調，沒有中央分派者。",
+        "D": "題目有多個專長代理，不是單一代理。"
+      },
+      "commonTrap": "看到多個代理就選群集。先看有沒有負責分派的角色。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "多代理的合作與溝通",
+    "sources": [
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "多代理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0015",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "多個代理同時研究同一個問題，從不同角度探索，並把發現寫到共用空間供彼此參考，沒有中央主管。這是哪一種合作模式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "管線：前一步的結果交給下一步"
+      },
+      {
+        "id": "B",
+        "text": "主管與工作者：由主管分派工作"
+      },
+      {
+        "id": "C",
+        "text": "群集：各自探索並共享中間發現"
+      },
+      {
+        "id": "D",
+        "text": "人工審核：每一步都由人員核准"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "沒有主管、共享發現、平行探索，是群集模式。",
+      "correctRationale": "群集模式讓多個代理獨立處理問題中重疊的部分，透過共用空間交換中間結果，適合需要多種角度的探索。",
+      "optionRationales": {
+        "A": "管線有固定先後順序，不是同時探索。",
+        "B": "題目說明沒有中央主管。",
+        "C": "正確。平行探索與共用空間是主要特徵。",
+        "D": "這描述的是人的參與方式，不是代理之間的合作。"
+      },
+      "commonTrap": "管線重視順序，群集重視平行探索。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "多代理的合作與溝通",
+    "sources": [
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "多代理",
+      "溝通模式"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0016",
+    "domain": "F2",
+    "task": "F21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "訂房代理希望在客人下個月再次使用時，仍記得他偏好高樓層與無菸房。最需要加入哪一項能力？",
+    "options": [
+      {
+        "id": "A",
+        "text": "更大的圖片解析度"
+      },
+      {
+        "id": "B",
+        "text": "同一次對話的短期記憶"
+      },
+      {
+        "id": "C",
+        "text": "更多的輸出 Token 上限"
+      },
+      {
+        "id": "D",
+        "text": "跨越多次對話的長期記憶"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "下次對話仍要記得，需要長期記憶。",
+      "correctRationale": "長期記憶會保存跨越多次對話的偏好與重要事實，所以下個月再使用時仍能取得。",
+      "optionRationales": {
+        "A": "圖片解析度和記住偏好無關。",
+        "B": "短期記憶處理同一次對話的前後文，不適合保留到下個月。",
+        "C": "這只允許較長的回答，不會保存偏好。",
+        "D": "正確。偏好需要跨越不同次對話保存。"
+      },
+      "commonTrap": "看到「記得」就選短期記憶。關鍵是要不要跨越不同次對話。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "代理式 AI 的基本觀念",
+    "sources": [
+      {
+        "title": "Add memory to your Amazon Bedrock AgentCore agent",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "記憶"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0017",
+    "domain": "F2",
+    "task": "F21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "代理正在處理顧客訊息。下列哪兩項工作最需要使用外部工具，光靠語言模型本身無法可靠完成？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把顧客提供的長訊息整理成三個重點"
+      },
+      {
+        "id": "B",
+        "text": "查詢倉庫此刻還有多少庫存"
+      },
+      {
+        "id": "C",
+        "text": "把已提供的中文回覆改成較禮貌的語氣"
+      },
+      {
+        "id": "D",
+        "text": "在訂單系統建立退貨申請"
+      },
+      {
+        "id": "E",
+        "text": "把顧客提供的一段英文翻成中文"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "取得即時資料與操作外部系統，需要使用工具。",
+      "correctRationale": "模型不知道倉庫此刻的庫存，也不能自行改變訂單系統。代理要呼叫 API 等工具，才能查資料與採取行動。",
+      "optionRationales": {
+        "A": "需要的內容已在提示中，模型可以直接摘要。",
+        "B": "正確。庫存是即時的外部資料，要查詢系統才知道。",
+        "C": "改寫已提供的文字是語言模型本身的能力。",
+        "D": "正確。建立申請會改變外部系統，需要呼叫它的 API。",
+        "E": "翻譯已提供的文字是語言模型本身的能力。"
+      },
+      "commonTrap": "先問「需要的資料是否已在提示中」以及「是否要改變外部系統」。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "代理式 AI 的基本觀念",
+    "sources": [
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "工具使用"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0018",
+    "domain": "F2",
+    "task": "F21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪兩項是生成式 AI 的典型使用案例？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "依文字描述產生產品宣傳圖片"
+      },
+      {
+        "id": "B",
+        "text": "依固定稅率公式計算營業稅"
+      },
+      {
+        "id": "C",
+        "text": "把長篇研究報告整理成摘要"
+      },
+      {
+        "id": "D",
+        "text": "庫存低於門檻時寄出通知"
+      },
+      {
+        "id": "E",
+        "text": "依會員編號排序客戶名單"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "產生圖片與摘要都是在產生新內容。",
+      "correctRationale": "生成式 AI 擅長產生文字、圖片等內容。圖片生成與文件摘要都是常見的使用案例。",
+      "optionRationales": {
+        "A": "正確。依描述產生圖片是典型用途。",
+        "B": "固定公式用一般程式計算，更準確也更省錢。",
+        "C": "正確。摘要是依原文產生新的精簡文字。",
+        "D": "這是簡單規則，不需要產生內容。",
+        "E": "排序是一般程式或資料庫的功能。"
+      },
+      "commonTrap": "自動化不等於生成式 AI，要看有沒有產生新內容。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "使用案例",
+    "sources": [
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Generative AI? - AWS",
+        "url": "https://aws.amazon.com/what-is/generative-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "使用案例"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0019",
+    "domain": "F2",
+    "task": "F21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司要用典型的向量語意搜尋架構，讓內部文件能依「意思」被搜尋。準備資料時，通常包含下列哪三項步驟？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把文件切成較小的段落"
+      },
+      {
+        "id": "B",
+        "text": "用文件從頭訓練新的語言模型"
+      },
+      {
+        "id": "C",
+        "text": "把每個段落轉成嵌入向量"
+      },
+      {
+        "id": "D",
+        "text": "用擴散模型把段落轉成圖片"
+      },
+      {
+        "id": "E",
+        "text": "把向量存進向量資料庫"
+      },
+      {
+        "id": "F",
+        "text": "把每個段落標成正面或負面"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "先分塊，再轉成嵌入，最後存進向量資料庫。",
+      "correctRationale": "這三步讓每個段落都有代表意思的向量。使用者提問時，問題也會轉成向量，用來找出相近的段落。",
+      "optionRationales": {
+        "A": "正確。分塊讓檢索能找到較精準的內容。",
+        "B": "語意搜尋不需要從頭訓練語言模型。",
+        "C": "正確。嵌入向量代表段落的意思。",
+        "D": "文字搜尋不需要先產生圖片。",
+        "E": "正確。向量資料庫用來儲存並比對向量。",
+        "F": "情緒標籤不能用來找出和問題意思相近的段落。"
+      },
+      "commonTrap": "順序是先切段、再轉向量、再儲存，過程中不需要訓練語言模型。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "從文字到向量",
+    "sources": [
+      {
+        "title": "How content chunking works for knowledge bases - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Generative AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "分塊",
+      "嵌入",
+      "向量資料庫"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F21-0020",
+    "domain": "F2",
+    "task": "F21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊在考慮哪些工作用固定的工作流程，哪些交給代理自行規劃。下列哪兩項較適合固定的工作流程？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "依顧客臨時提出的需求，規劃並調整旅遊行程"
+      },
+      {
+        "id": "B",
+        "text": "調查原因不明的系統異常，依線索決定下一步"
+      },
+      {
+        "id": "C",
+        "text": "每晚依相同順序匯入、檢查並備份報表"
+      },
+      {
+        "id": "D",
+        "text": "依研究過程的新發現，改變後續搜尋方向"
+      },
+      {
+        "id": "E",
+        "text": "發票依固定三個步驟驗證、登錄、歸檔"
+      }
+    ],
+    "correctOptionIds": [
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "步驟固定、每次都一樣的工作，適合固定的工作流程。",
+      "correctRationale": "固定流程的結果好預測、容易檢查，成本也較低。需要依情況改變步驟的工作，才比較需要代理自行規劃。",
+      "optionRationales": {
+        "A": "需求會變動，需要依情況重新規劃。",
+        "B": "下一步取決於查到的線索，較適合代理推理。",
+        "C": "正確。順序與內容固定，不需要臨場判斷。",
+        "D": "方向會隨新發現改變，較適合代理規劃。",
+        "E": "正確。三個步驟已經確定，直接依序執行即可。"
+      },
+      "commonTrap": "代理較彈性，但也較難預測。固定步驟不必用代理。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "comparison",
+    "lessonSection": "代理式 AI 的基本觀念",
+    "sources": [
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is Agentic AI? - AWS",
+        "url": "https://aws.amazon.com/what-is/agentic-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "工作流程編排"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

@@ -1,0 +1,303 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { allQuestions } from '../../src/content';
+import { csvCell, exportBackup, parseBackup, restoreBackup, toCsv } from '../../src/data/backup';
+import { PrepDB, __setDb, db, ensureInitialized } from '../../src/data/db';
+import { createSession, getSettings, revealQuestion, setAnswer, submitSession, updateSettings } from '../../src/data/repo';
+
+let n = 0;
+beforeEach(async () => {
+  __setDb(new PrepDB(`test-${++n}`));
+  await ensureInitialized();
+});
+
+const q = allQuestions[0];
+const wrongOption = q.options.find((o) => !q.correctOptionIds.includes(o.id))!.id;
+
+async function makeSession(mode: 'practice' | 'test' = 'test', ids = [q.id]) {
+  return createSession({ exam: 'aif', mode, domain: 'F1', scopeLabel: 't', taskCodes: [q.task], questionIds: ids });
+}
+
+describe('測驗流程資料', () => {
+  it('交卷具冪等性：連按兩次只記錄一次作答', async () => {
+    const id = await makeSession();
+    await setAnswer(id, q.id, [wrongOption]);
+    await Promise.all([submitSession(id, 30), submitSession(id, 30)]);
+    expect(await db.attempts.count()).toBe(1);
+    const s = await db.quizSessions.get(id);
+    expect(s?.submittedAt).toBeTruthy();
+    expect(s?.rawScore).toBe(0);
+    expect(s?.validCount).toBe(1);
+  });
+
+  it('答錯自動收錄錯題本；交卷後不可再改答案', async () => {
+    const id = await makeSession();
+    await setAnswer(id, q.id, [wrongOption]);
+    await submitSession(id, 10);
+    await setAnswer(id, q.id, q.correctOptionIds);
+    expect((await db.quizSessions.get(id))?.answers[q.id]).toEqual([wrongOption]);
+    const item = await db.reviewItems.get(q.id);
+    expect(item?.masteryStatus).toBe('unresolved');
+    expect(item?.mistakeCount).toBe(1);
+  });
+
+  it('練習模式單題提交可防重複，交卷不重複記錄已提交題目', async () => {
+    const id = await makeSession('practice');
+    await setAnswer(id, q.id, q.correctOptionIds);
+    const results = await Promise.all([revealQuestion(id, q.id, 1000), revealQuestion(id, q.id, 1000)]);
+    expect(results.filter(Boolean)).toHaveLength(1);
+    await submitSession(id, 5);
+    expect(await db.attempts.count()).toBe(1);
+    expect(await db.reviewItems.count()).toBe(0);
+  });
+
+  it('未作答題目不寫入作答紀錄，但計入分母', async () => {
+    const id = await makeSession('test', [allQuestions[0].id, allQuestions[1].id]);
+    await setAnswer(id, allQuestions[0].id, allQuestions[0].correctOptionIds);
+    const s = await submitSession(id, 5);
+    expect(await db.attempts.count()).toBe(1);
+    expect(s?.rawScore).toBe(1);
+    expect(s?.validCount).toBe(2);
+  });
+
+  it('複選連續快速勾選不會互相覆蓋', async () => {
+    const multi = allQuestions.find((x) => x.options.length === 6)!;
+    const id = await makeSession('test', [multi.id]);
+    await Promise.all(['A', 'B', 'C'].map((o) => setAnswer(id, multi.id, (prev) => [...prev, o].sort())));
+    expect((await db.quizSessions.get(id))?.answers[multi.id]).toEqual(['A', 'B', 'C']);
+  });
+
+  it('沒有題目不能建立測驗', async () => {
+    await expect(makeSession('test', [])).rejects.toThrow();
+  });
+});
+
+describe('備份匯出／匯入', () => {
+  it('匯出後可完整還原', async () => {
+    const id = await makeSession();
+    await setAnswer(id, q.id, [wrongOption]);
+    await submitSession(id, 10);
+    const backup = await exportBackup();
+    const text = JSON.stringify(backup);
+
+    __setDb(new PrepDB(`restore-${n}`));
+    await ensureInitialized();
+    const parsed = parseBackup(text);
+    if (!parsed.ok) console.log(parsed.error);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) await restoreBackup(parsed.backup);
+    expect(await db.attempts.count()).toBe(1);
+    expect(await db.reviewItems.count()).toBe(1);
+    expect((await db.quizSessions.get(id))?.submittedAt).toBeTruthy();
+  });
+
+  it('拒絕非 JSON、錯誤 app、錯誤型別與過大檔案', () => {
+    expect(parseBackup('not json').ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ app: 'other', schemaVersion: 1 })).ok).toBe(false);
+    expect(parseBackup('x'.repeat(11 * 1024 * 1024)).ok).toBe(false);
+    const bad = {
+      app: 'aws-cert-prep',
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      data: { settings: null, lessonProgress: [], quizSessions: [], attempts: [{ questionId: '<script>', correct: 'yes' }], reviewItems: [] },
+    };
+    expect(parseBackup(JSON.stringify(bad)).ok).toBe(false);
+  });
+
+  it('拒絕同網域其他備考網站的備份', () => {
+    const r = parseBackup(JSON.stringify({ app: 'ipas-ise-prep', schemaVersion: 1, exportedAt: new Date().toISOString(), data: {} }));
+    expect(r).toEqual({ ok: false, error: '這不是本站匯出的備份檔' });
+  });
+
+  it('拒絕未來版本的 schema', () => {
+    const b = { app: 'aws-cert-prep', schemaVersion: 99, exportedAt: new Date().toISOString(), data: { settings: null, lessonProgress: [], quizSessions: [], attempts: [], reviewItems: [] } };
+    expect(parseBackup(JSON.stringify(b)).ok).toBe(false);
+  });
+
+  it('丟棄未知欄位並防止原型污染', () => {
+    const text = `{"app":"aws-cert-prep","schemaVersion":1,"exportedAt":"${new Date().toISOString()}","__proto__":{"polluted":true},"data":{"settings":null,"lessonProgress":[],"quizSessions":[],"attempts":[],"reviewItems":[],"tutorLogs":[],"studyTime":[],"lastOptionOrders":[],"evil":1}}`;
+    const r = parseBackup(text);
+    expect(r.ok).toBe(true);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    if (r.ok) expect((r.backup.data as Record<string, unknown>).evil).toBeUndefined();
+  });
+
+  it('匯入驗證失敗時不會改動既有資料', async () => {
+    const id = await makeSession();
+    await setAnswer(id, q.id, [wrongOption]);
+    await submitSession(id, 10);
+    const r = parseBackup('{"app":"aws-cert-prep"}');
+    expect(r.ok).toBe(false);
+    expect(await db.attempts.count()).toBe(1);
+  });
+});
+
+describe('CSV 匯出', () => {
+  it('跳脫逗號與引號，並防止試算表公式注入', () => {
+    expect(csvCell('a,b')).toBe('"a,b"');
+    expect(csvCell('say "hi"')).toBe('"say ""hi"""');
+    expect(csvCell('=SUM(A1)')).toBe("'=SUM(A1)");
+    expect(toCsv([{ a: 1, b: null }], ['a', 'b'])).toBe('﻿a,b\r\n1,');
+  });
+});
+
+describe('設定寫入', () => {
+  it('同時送出多筆設定變更不會互相覆寫（深色＋高對比＋字級）', async () => {
+    await Promise.all([updateSettings({ theme: 'dark' }), updateSettings({ highContrast: true }), updateSettings({ fontScale: 1.3 })]);
+    const s = await getSettings();
+    expect(s.theme).toBe('dark');
+    expect(s.highContrast).toBe(true);
+    expect(s.fontScale).toBe(1.3);
+  });
+});
+
+describe('驗證測驗（只出未看過的題目）', () => {
+  it('排除已作答的題目；全部作答過時不建立測驗', async () => {
+    const { startQuiz } = await import('../../src/data/quizFactory');
+    const comp = q.task;
+    const pool = allQuestions.filter((x) => x.task === comp && x.reviewStatus === 'ai-checked');
+    // 先作答其中一題
+    const s1 = await makeSession('test', [pool[0].id]);
+    await setAnswer(s1, pool[0].id, pool[0].correctOptionIds);
+    await submitSession(s1, 10);
+    const r = await startQuiz({ exam: 'aif', mode: 'test', count: 50, taskCodes: [comp], unseenOnly: true });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const s = await db.quizSessions.get(r.sessionId);
+    expect(s!.questionIds).not.toContain(pool[0].id);
+    expect(s!.questionIds.length).toBe(pool.length - 1);
+
+    // 全部作答後：沒有可驗證的新題目
+    const s2 = await makeSession('test', pool.map((x) => x.id));
+    for (const x of pool) await setAnswer(s2, x.id, x.correctOptionIds);
+    await submitSession(s2, 10);
+    const none = await startQuiz({ exam: 'aif', mode: 'test', count: 5, taskCodes: [comp], unseenOnly: true });
+    expect(none.ok).toBe(false);
+  });
+
+  it('交白卷後看過解析的題目也排除；未交卷的測驗題目不算看過', async () => {
+    const { startQuiz, exposedQuestionIds } = await import('../../src/data/quizFactory');
+    const comp = q.task;
+    const pool = allQuestions.filter((x) => x.task === comp && x.reviewStatus === 'ai-checked');
+    // 交白卷：不寫入作答紀錄，但結果頁會顯示解析
+    const blank = await makeSession('test', [pool[0].id, pool[1].id]);
+    await submitSession(blank, 5);
+    expect(await db.attempts.count()).toBe(0);
+    // 練習模式已顯示解析
+    const prac = await makeSession('practice', [pool[2].id]);
+    await setAnswer(prac, pool[2].id, pool[2].correctOptionIds);
+    await revealQuestion(prac, pool[2].id, 1000);
+    // 未交卷的測驗：已選答案但尚未看到答案
+    const open = await makeSession('test', [pool[3].id]);
+    await setAnswer(open, pool[3].id, pool[3].correctOptionIds);
+
+    const seen = await exposedQuestionIds('aif');
+    expect([...seen].sort()).toEqual([pool[0].id, pool[1].id, pool[2].id].sort());
+
+    const r = await startQuiz({ exam: 'aif', mode: 'test', count: 50, taskCodes: [comp], unseenOnly: true });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const ids = (await db.quizSessions.get(r.sessionId))!.questionIds;
+    for (const x of pool.slice(0, 3)) expect(ids).not.toContain(x.id);
+    expect(ids).toContain(pool[3].id);
+  });
+
+  it('AI 導師已提交的補強題也算看過', async () => {
+    const { exposedQuestionIds } = await import('../../src/data/quizFactory');
+    const other = allQuestions.find((x) => x.exam === 'aif' && x.id !== q.id)!;
+    await db.tutorLogs.add({
+      questionId: q.id,
+      task: q.task,
+      exam: 'aif',
+      modes: [],
+      reinforcementQuestionId: other.id,
+      reinforcementCorrect: true,
+      at: new Date().toISOString(),
+    });
+    expect((await exposedQuestionIds('aif')).has(other.id)).toBe(true);
+  });
+});
+
+describe('停用題目（Codex 稽核 M1）', () => {
+  it('錯題轉為 retired 後，歷史仍可查，但錯題重測不再出這題', async () => {
+    const { startReviewQuiz } = await import('../../src/data/quizFactory');
+    const { getQuestion, getReleasedQuestion } = await import('../../src/content');
+    const [a, b] = allQuestions.filter((x) => x.exam === 'aif').slice(0, 2);
+    const id = await makeSession('test', [a.id, b.id]);
+    for (const x of [a, b]) await setAnswer(id, x.id, [x.options.find((o) => !x.correctOptionIds.includes(o.id))!.id]);
+    await submitSession(id, 10);
+    expect(await db.reviewItems.count()).toBe(2);
+
+    const original = a.reviewStatus;
+    (a as { reviewStatus: string }).reviewStatus = 'retired';
+    try {
+      expect(getQuestion(a.id)).toBeDefined(); // 歷史紀錄仍可顯示
+      expect(getReleasedQuestion(a.id)).toBeUndefined();
+      const r = await startReviewQuiz('aif');
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
+      const ids = (await db.quizSessions.get(r.sessionId))!.questionIds;
+      expect(ids).toEqual([b.id]);
+      // 指定題目 ID 重測（錯題本勾選）也一樣排除
+      const r2 = await startReviewQuiz('aif', [a.id]);
+      expect(r2.ok).toBe(false);
+    } finally {
+      (a as { reviewStatus: string }).reviewStatus = original;
+    }
+  });
+
+  it('錯題重測只出目前證照的題目', async () => {
+    const { startReviewQuiz } = await import('../../src/data/quizFactory');
+    const mid = allQuestions.find((x) => x.exam === 'saa')!;
+    const r = await startReviewQuiz('aif', [mid.id]);
+    expect(r.ok).toBe(false);
+  });
+});
+
+describe('限時模考計時（Codex 稽核 F1）', () => {
+  it('依牆鐘時間計算，與分頁是否可見無關；交卷時作答時間不超過時間上限', async () => {
+    const { wallElapsedSec, recordedDuration } = await import('../../src/lib/timer');
+    const start = Date.parse('2026-11-19T10:00:00Z');
+    expect(wallElapsedSec(start, start + 90_500)).toBe(90);
+    expect(wallElapsedSec(Number.NaN)).toBe(0);
+    expect(recordedDuration(7200, 3600)).toBe(3600);
+    expect(recordedDuration(100, null)).toBe(100);
+
+    const id = await createSession({ exam: 'aif', mode: 'mock', domain: 'F1', scopeLabel: 't', taskCodes: [], questionIds: [q.id], timeLimitSec: 60 });
+    const s = await submitSession(id, 7200);
+    expect(s?.durationSec).toBe(60);
+  });
+
+  it('交卷後頁面卸載的計時寫回不會覆寫作答時間；未交卷時寫回也不超過上限（Codex v1.0.0 複查）', async () => {
+    const { patchSession } = await import('../../src/data/repo');
+    const id = await createSession({ exam: 'aif', mode: 'mock', domain: 'F1', scopeLabel: 't', taskCodes: [], questionIds: [q.id], timeLimitSec: 2 });
+    await patchSession(id, { durationSec: 9 });
+    expect((await db.quizSessions.get(id))?.durationSec).toBe(2);
+    await submitSession(id, 13);
+    await patchSession(id, { durationSec: 13, currentIndex: 0 });
+    const s = await db.quizSessions.get(id);
+    expect(s?.durationSec).toBe(2);
+    expect(s?.submittedAt).toBeTruthy();
+  });
+});
+
+describe('兩張證照分開記錄', () => {
+  it('作答、錯題只算在題目所屬的證照', async () => {
+    const saa = allQuestions.find((x) => x.exam === 'saa')!;
+    const id = await createSession({ exam: 'saa', mode: 'test', domain: saa.domain, scopeLabel: 't', taskCodes: [saa.task], questionIds: [saa.id] });
+    await setAnswer(id, saa.id, [saa.options.find((o) => !saa.correctOptionIds.includes(o.id))!.id]);
+    await submitSession(id, 5);
+    for (const table of [db.attempts, db.reviewItems, db.quizSessions]) {
+      expect(await table.where('exam').equals('saa').count()).toBe(1);
+      expect(await table.where('exam').equals('aif').count()).toBe(0);
+    }
+  });
+});
+
+describe('版本號', () => {
+  it('介面顯示的版本與 package.json 一致', async () => {
+    const { APP_VERSION } = await import('../../src/config/project');
+    const pkg = JSON.parse((await import('node:fs')).readFileSync('package.json', 'utf8')) as { version: string };
+    expect(APP_VERSION).toBe(pkg.version);
+    expect(APP_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+});

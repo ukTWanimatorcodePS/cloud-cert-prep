@@ -1,0 +1,646 @@
+[
+  {
+    "id": "original-S35-0001",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "業務主管想在瀏覽器上看互動式銷售儀表板，能自行篩選地區與月份，不需要寫 SQL。資料已整理在 Amazon Redshift。要提供這種圖表介面，應使用哪一項服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Glue"
+      },
+      {
+        "id": "B",
+        "text": "Amazon EMR"
+      },
+      {
+        "id": "C",
+        "text": "AWS DataSync"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Quick"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "給業務人員使用的互動式儀表板，選 Amazon Quick。",
+      "correctRationale": "Amazon Quick 由 Amazon QuickSight 發展而來，提供資料視覺化與商業智慧功能。AWS 於 2026 年 11 月把它改名為 AWS Quick，考試指南仍用舊名。使用者可以在瀏覽器篩選圖表，不必寫 SQL。",
+      "optionRationales": {
+        "A": "AWS Glue 用來整理與轉換資料，不提供給主管使用的儀表板。",
+        "B": "Amazon EMR 是執行 Spark 等框架的大數據叢集，不是圖表工具。",
+        "C": "AWS DataSync 用來搬移與同步檔案，不做分析與圖表。",
+        "D": "正確。它提供商業智慧與互動式儀表板，可以連接 Redshift 等資料來源。"
+      },
+      "commonTrap": "看到「分析」就選大數據服務。先分清楚是要處理資料，還是要呈現結果。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "查詢與視覺化",
+    "sources": [
+      {
+        "title": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Quick",
+      "視覺化"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0002",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "共享機車公司的車輛每秒送出位置資料。計費、詐騙偵測、地圖三個自行開發的程式，都要在一秒左右讀到每一筆。同一輛車的資料要依序處理，程式出錯修正後，還要能重新處理過去 3 天的資料。應以哪一種服務接收資料？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Kinesis Data Streams，保留期間設為 3 天以上"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SQS 標準佇列，由三個程式輪流取出訊息"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Data Firehose，把資料送進 Amazon S3 儲存貯體"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SNS 主題，把每筆位置資料推送給三個程式"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "多個程式即時讀同一份資料，又要依序與重播，選 Kinesis Data Streams。",
+      "correctRationale": "Kinesis Data Streams 把紀錄保留在串流中，預設 24 小時，可延長到 365 天。每個消費端各自讀取，出錯後可以從較早的位置重新開始。",
+      "optionRationales": {
+        "A": "正確。多個消費端可以讀取同一份資料，以車輛編號為分割區鍵可維持順序，保留期間內也能重播。",
+        "B": "標準佇列不保證順序，每則訊息處理後會刪除，三個程式也無法各自拿到每一筆。",
+        "C": "Firehose 先緩衝再把資料送到目的地，不是讓三個自製程式依序讀取與重播的串流。",
+        "D": "標準主題可以推送給多個訂閱者，但不提供依序保留 3 天、讓程式自行重讀的串流。"
+      },
+      "commonTrap": "把佇列當成串流使用。佇列適合分派工作，處理完就刪除；串流適合保留資料讓多方讀取。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "串流服務：Kinesis Data Streams、Data Firehose 與 MSK",
+    "sources": [
+      {
+        "title": "What is Amazon Kinesis Data Streams?",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Kinesis Data Streams terminology and concepts",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Change the data retention period",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Kinesis Data Streams",
+      "串流"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0003",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一條佈建模式的 Kinesis 資料串流，尖峰每秒寫入 4,000 筆，每筆約 2 KB，分割區鍵分布平均。只有一個消費端讀取。若不另外保留餘裕，至少需要幾個分片？",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 個分片"
+      },
+      {
+        "id": "B",
+        "text": "4 個分片"
+      },
+      {
+        "id": "C",
+        "text": "8 個分片"
+      },
+      {
+        "id": "D",
+        "text": "16 個分片"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "至少需要 8 個分片，由資料量決定。",
+      "correctRationale": "每個分片的寫入上限是每秒 1 MB 與 1,000 筆。4,000 筆乘以 2 KB 約為 8 MB，需要 8 個分片；依筆數只要 4 個。兩個限制都要符合，所以是 8 個。讀取也是每秒約 8 MB，8 個分片共可讀 16 MB。",
+      "optionRationales": {
+        "A": "每個分片每秒只能寫入 1 MB，2 個分片遠低於每秒約 8 MB 的需求。",
+        "B": "4 個分片滿足每秒 4,000 筆，但只能寫入約 4 MB，資料量仍不足。",
+        "C": "正確。每秒約 8 MB 需要 8 個分片，每秒 4,000 筆需要 4 個，取較大值。",
+        "D": "16 個可以承受流量，但題目問最少需要幾個，這是所需的兩倍。"
+      },
+      "commonTrap": "只算筆數，忘了每筆資料的大小。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "Kinesis 的容量：分片、分割區鍵與容量模式",
+    "sources": [
+      {
+        "title": "Amazon Kinesis Data Streams terminology and concepts",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Kinesis Data Streams",
+      "分片"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0004",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個網站持續產生 JSON 格式的點擊紀錄，流量起伏很大。公司要把它轉成 Parquet 存進 Amazon S3，晚幾分鐘可以接受。團隊不想撰寫消費端程式，也不想管理分片或伺服器。最符合需求的是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以 Amazon MSK 接收，再用 Kafka 消費端寫入 S3"
+      },
+      {
+        "id": "B",
+        "text": "以 Amazon Data Firehose 接收、轉換並送到 S3"
+      },
+      {
+        "id": "C",
+        "text": "以 Kinesis Data Streams 接收，用自製程式寫入 S3"
+      },
+      {
+        "id": "D",
+        "text": "以 Amazon EMR 叢集接收，每分鐘執行 Spark 轉換"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "不寫程式就把串流轉成 Parquet 存進 S3，選 Amazon Data Firehose。",
+      "correctRationale": "需求只有接收、轉換與送達，也能接受幾分鐘的延遲。Firehose 剛好提供緩衝、JSON 轉 Parquet 與送到 S3 的功能，而且是代管服務。",
+      "optionRationales": {
+        "A": "MSK 適合沿用 Apache Kafka 的系統，仍要管理主題與寫入 S3 的元件。",
+        "B": "正確。Firehose 會自動擴展、緩衝，並可把 JSON 轉成 Parquet 後送進 S3，不必寫消費端程式。",
+        "C": "要自行撰寫與執行消費端，還要處理格式轉換，不符合團隊的限制。",
+        "D": "EMR 能處理串流，但要維護叢集與程式，超出這個需求。"
+      },
+      "commonTrap": "看到串流就選 Kinesis Data Streams。只要送到目的地時，不需要自己處理消費端。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "串流服務：Kinesis Data Streams、Data Firehose 與 MSK",
+    "sources": [
+      {
+        "title": "What is Amazon Data Firehose?",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Convert input data format in Amazon Data Firehose",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Data Firehose",
+      "Parquet"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0005",
+    "domain": "S3",
+    "task": "S35",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "分析師用 Amazon Athena 查詢 S3 上五年的銷售 CSV。資料有 80 個欄位，都放在同一個前綴下。多數查詢只用 4 個欄位，並且只看某一個月，卻每次都掃描全部檔案。要大幅減少讀取量並加快查詢，應採取哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把 CSV 檔切成更多更小的檔案，增加平行程度"
+      },
+      {
+        "id": "B",
+        "text": "把檔案轉換成 Apache Parquet 欄式格式"
+      },
+      {
+        "id": "C",
+        "text": "對儲存貯體啟用 S3 Transfer Acceleration"
+      },
+      {
+        "id": "D",
+        "text": "依客戶編號分割，讓每位客戶有獨立的路徑"
+      },
+      {
+        "id": "E",
+        "text": "依年份與月份分割資料，查詢時帶入條件"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "轉成 Parquet 減少讀取的欄位，依年月分割減少讀取的檔案。",
+      "correctRationale": "查詢只需要少數欄位與單一月份。欄式格式解決「讀了不需要的欄」，分割解決「讀了不需要的月份」，兩者可以一起使用。",
+      "optionRationales": {
+        "A": "總讀取量沒有減少，大量小檔案反而增加列出與開啟檔案的負擔。",
+        "B": "正確。欄式格式讓 Athena 只讀查詢用到的 4 個欄位，並有較好的壓縮效果。",
+        "C": "它加速遠距離用戶端與 S3 之間的傳輸，不會減少 Athena 掃描的資料。",
+        "D": "查詢依月份篩選，依客戶編號分割無法略過其他月份，還會產生過多的小分割。",
+        "E": "正確。Athena 只讀符合月份的分割，不必掃描五年的資料。"
+      },
+      "commonTrap": "以為分割得越細越好。分割條件要符合常見查詢，太細會產生許多小檔案。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "格式轉換：為什麼要把 CSV 轉成 Parquet",
+    "sources": [
+      {
+        "title": "Use columnar storage formats",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Optimize data",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Parquet",
+      "Amazon Athena",
+      "分割"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0006",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "數十個部門每晚把 CSV 檔放進 Amazon S3，總量約 3 TB，欄位偶爾會增加。公司要自動辨識欄位、清理並合併資料，再輸出成 Parquet。團隊沒有既有的 Spark 叢集，也不想管理伺服器。最適合的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "為每個檔案觸發 AWS Lambda，在函式中合併全部資料"
+      },
+      {
+        "id": "B",
+        "text": "建立長期執行的 Amazon EMR 叢集，由團隊維護 Spark 設定"
+      },
+      {
+        "id": "C",
+        "text": "用 AWS DataSync 每晚同步檔案，並在傳輸時改成 Parquet"
+      },
+      {
+        "id": "D",
+        "text": "用 AWS Glue 爬蟲程式更新目錄，再執行 Glue ETL 工作"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "不管伺服器的大量資料辨識、清理與格式轉換，選 AWS Glue。",
+      "correctRationale": "Glue 爬蟲程式可以掃描資料並更新欄位資訊。Glue ETL 工作使用 Spark 平行處理大量資料，團隊不必建立或維護叢集。",
+      "optionRationales": {
+        "A": "Lambda 適合短時間處理單一檔案。3 TB 的跨檔案合併受到記憶體與執行時間限制。",
+        "B": "EMR 能完成轉換，但團隊要負責叢集的規格與維護，不符合需求。",
+        "C": "DataSync 負責搬移檔案，不會合併資料或轉換檔案格式。",
+        "D": "正確。爬蟲程式辨識欄位並更新目錄，無伺服器的 ETL 工作負責清理、合併與輸出 Parquet。"
+      },
+      "commonTrap": "看到大量資料就選 EMR。沒有既有 Spark 叢集需求，又不想管理伺服器時，Glue 更合適。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "格式轉換：為什麼要把 CSV 轉成 Parquet",
+    "sources": [
+      {
+        "title": "What is AWS Glue?",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Glue components",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/components-overview.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Glue",
+      "ETL"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0007",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家公司要在兩週內把機房 NFS 上的 200 TB 檔案搬到 Amazon S3，已有可供使用的 10 Gbps AWS Direct Connect。搬移期間檔案仍會修改，因此首次搬完後每晚要同步變更。公司需要自動驗證資料完整，不想自行開發平行傳輸程式。應使用哪一項服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Transfer Family，讓機房以 SFTP 上傳檔案"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Data Firehose，把檔案轉成串流送進 S3"
+      },
+      {
+        "id": "C",
+        "text": "AWS DataSync，安裝代理程式並排程執行任務"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 File Gateway，讓使用者改寫入新的共用"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "限期搬移大量 NFS 檔案並同步變更，選 AWS DataSync。",
+      "correctRationale": "200 TB 以 10 Gbps 全速傳輸約需兩天，頻寬足以在兩週內完成。DataSync 直接支援 NFS 來源，也內建平行傳輸、完整性驗證與增量同步。",
+      "optionRationales": {
+        "A": "它提供代管的 SFTP 等端點，仍要自己安排平行上傳、找出變更檔案與重試。",
+        "B": "Firehose 接收小筆的串流紀錄，不適合搬移既有的 NFS 檔案。",
+        "C": "正確。DataSync 能平行傳輸並驗證資料，後續只傳變更，單一任務也能用滿 10 Gbps 線路。",
+        "D": "它適合讓地端程式持續存取 S3。要搬移既有的 200 TB，仍需自行複製與驗證檔案。"
+      },
+      "commonTrap": "把 Storage Gateway 當成搬移工具。它的重點是持續存取，大量既有資料的搬移由 DataSync 處理。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "傳輸服務：依資料量、頻寬與協定選擇",
+    "sources": [
+      {
+        "title": "What is AWS DataSync?",
+        "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS DataSync FAQs",
+        "url": "https://aws.amazon.com/datasync/faqs/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS DataSync",
+      "資料傳輸"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0008",
+    "domain": "S3",
+    "task": "S35",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "物流公司要建立兩個送進 Amazon S3 的資料入口。50 家夥伴每小時用現有的 SFTP 用戶端上傳檔案，不能更換工具。自家機房則由支援 S3 API 的程式上傳，要經由 AWS Direct Connect 以私有 IP 連線。公司不想自行維護檔案伺服器，應採用哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 AWS Transfer Family 提供夥伴 SFTP 端點"
+      },
+      {
+        "id": "B",
+        "text": "請夥伴改用 AWS DataSync 代理程式上傳檔案"
+      },
+      {
+        "id": "C",
+        "text": "為機房建立 S3 閘道端點，經由專線連線"
+      },
+      {
+        "id": "D",
+        "text": "為機房建立 S3 介面端點，經由專線連線"
+      },
+      {
+        "id": "E",
+        "text": "在 EC2 執行個體自行架設 SFTP 伺服器"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "夥伴的 SFTP 用 Transfer Family，地端私有連線用 S3 介面端點。",
+      "correctRationale": "Transfer Family 提供代管的 SFTP，並把檔案寫入 S3。介面端點使用 PrivateLink，提供地端可以經由 Direct Connect 到達的私有 IP。",
+      "optionRationales": {
+        "A": "正確。夥伴沿用原本的 SFTP 用戶端，檔案會直接存進 S3，公司不必維護伺服器。",
+        "B": "夥伴不能更換工具，每家都安裝代理程式也增加負擔。",
+        "C": "閘道端點只供 VPC 內的資源使用，地端不能經由 Direct Connect 使用它。",
+        "D": "正確。介面端點在 VPC 內有私有 IP，地端可以經由 Direct Connect 存取。",
+        "E": "可以接收檔案，但要自行修補、擴展與維護伺服器。"
+      },
+      "commonTrap": "以為閘道端點與介面端點都能給地端使用。閘道端點依靠 VPC 的路由表，只服務 VPC 內的資源。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "安全的資料入口",
+    "sources": [
+      {
+        "title": "What is AWS Transfer Family?",
+        "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS PrivateLink for Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Transfer Family",
+      "Amazon S3",
+      "介面端點"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0009",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家集團把各部門資料集中到 Amazon S3 資料湖，表格已登錄在 AWS Glue Data Catalog。分析師分別使用 Amazon Athena、Amazon EMR 與 Amazon Redshift Spectrum。公司要擴大使用人數，希望只設定一次，就能讓各工具都依部門限制可看到的欄與列。應使用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "為每個部門複製一份資料，各自放在獨立的儲存貯體"
+      },
+      {
+        "id": "B",
+        "text": "AWS Lake Formation，集中管理資料表的細部權限"
+      },
+      {
+        "id": "C",
+        "text": "AWS Glue 爬蟲程式，依部門重新掃描並分類資料"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 儲存貯體政策，依檔案路徑限制讀取"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要在多種分析工具套用一致的欄列權限，使用 AWS Lake Formation。",
+      "correctRationale": "Lake Formation 在 Data Catalog 上提供集中的細部權限，整合的分析服務會依同一套規則回傳資料，不必為每個工具或部門複製資料。",
+      "optionRationales": {
+        "A": "複本會隨部門與資料量增加，更新也難以同步，不符合只設定一次的需求。",
+        "B": "正確。它可以設定欄、列層級的權限，並在 Athena、EMR、Redshift Spectrum 等服務套用。",
+        "C": "爬蟲程式用來辨識結構與更新目錄，不負責限制使用者能看到哪些欄與列。",
+        "D": "儲存貯體政策以物件為單位，無法限制檔案裡的個別欄與列。"
+      },
+      "commonTrap": "以為儲存貯體政策可以控制欄位。它看到的是整個物件，不了解檔案裡的表格結構。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料湖：Amazon S3、AWS Glue Data Catalog 與 AWS Lake Formation",
+    "sources": [
+      {
+        "title": "What is AWS Lake Formation?",
+        "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Lake Formation",
+      "資料湖"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S35-0010",
+    "domain": "S3",
+    "task": "S35",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一條 Kinesis 資料串流的寫入量只有分片上限的七成，分割區鍵也分布平均。原本一個消費端運作正常；再加入四個都要讀取全部資料的消費端後，五個程式都出現讀取限流與延遲。要讓各消費端互不影響，最合適的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "為各消費端啟用增強型散發，取得專屬吞吐量"
+      },
+      {
+        "id": "B",
+        "text": "把資料保留期間延長到 7 天，讓程式慢慢追上"
+      },
+      {
+        "id": "C",
+        "text": "更換分割區鍵，使紀錄更平均地進到各個分片"
+      },
+      {
+        "id": "D",
+        "text": "提高產生端每次寫入的批次大小，減少請求次數"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "多個消費端搶用讀取額度時，用增強型散發取得專屬吞吐量。",
+      "correctRationale": "一般消費端共用每個分片每秒 2 MB 的讀取額度。五個程式都讀全部資料，總需求約為每分片每秒 3.5 MB，已超過額度。增強型散發讓每個消費端各有 2 MB。",
+      "optionRationales": {
+        "A": "正確。每個消費端在每個分片都有專屬的每秒 2 MB，不再共用讀取額度。",
+        "B": "延長保留可以避免資料過期，但共用的讀取額度不變，延遲會繼續累積。",
+        "C": "題目已說明分布平均，問題出在消費端共用讀取額度，不是熱分片。",
+        "D": "寫入沒有達到上限，改變寫入批次無法增加消費端的讀取額度。"
+      },
+      "commonTrap": "看到限流就以為是寫入或分割區鍵的問題。先分清楚是寫入端還是讀取端受限。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Kinesis 的容量：分片、分割區鍵與容量模式",
+    "sources": [
+      {
+        "title": "Develop enhanced fan-out consumers with dedicated throughput",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon Kinesis Data Streams terminology and concepts",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Kinesis Data Streams",
+      "增強型散發"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

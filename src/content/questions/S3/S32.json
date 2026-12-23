@@ -1,0 +1,632 @@
+[
+  {
+    "id": "original-S32-0001",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套自行架設在 Amazon EC2 上的記憶體資料庫，要把數百 GiB 的資料放在記憶體裡處理。監控顯示記憶體已接近用滿，CPU 使用率長期只有兩成。更換執行個體時，優先考慮哪一個系列？",
+    "options": [
+      {
+        "id": "A",
+        "text": "運算最佳化，例如 C 系列"
+      },
+      {
+        "id": "B",
+        "text": "儲存最佳化，例如 I 系列"
+      },
+      {
+        "id": "C",
+        "text": "記憶體最佳化，例如 R 系列"
+      },
+      {
+        "id": "D",
+        "text": "加速運算，例如 G 系列"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "瓶頸是記憶體，應選記憶體最佳化的執行個體系列。",
+      "correctRationale": "監控資料顯示記憶體快用滿，CPU 卻很空。記憶體最佳化執行個體就是為了在記憶體裡處理大量資料而設計，記憶體資料庫是典型用途。",
+      "optionRationales": {
+        "A": "C 系列適合吃 CPU 的工作。這套系統的 CPU 還很空，缺的是記憶體，換成記憶體比例較低的 C 系列並不划算。",
+        "B": "I 系列的強項是本機磁碟的大量讀寫，而這裡的瓶頸是記憶體。",
+        "C": "正確。R 系列提供較高比例的記憶體，適合在記憶體裡處理大量資料的工作。",
+        "D": "G 系列提供 GPU，適合圖形處理與機器學習，題目沒有這類需求。"
+      },
+      "commonTrap": "看到資料庫就選儲存最佳化。要先看哪一項資源先用滿，再決定系列。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "EC2 執行個體系列：先找出瓶頸",
+    "sources": [
+      {
+        "title": "Amazon EC2 instance types",
+        "url": "https://aws.amazon.com/ec2/instance-types/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EC2",
+      "執行個體類型"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0002",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一群 EC2 執行個體從 Amazon SQS 佇列取出圖片並縮圖，由 Auto Scaling 群組管理。每張圖處理時間大致相同，圖片量變化很大。公司要求圖片在佇列中等待不超過 1 分鐘，希望主機數量隨工作量成比例調整。目標追蹤應使用哪一種指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "佇列中待處理訊息的總數，目標值設為固定數字"
+      },
+      {
+        "id": "B",
+        "text": "每台執行個體分到的待處理訊息數，以自訂指標提供"
+      },
+      {
+        "id": "C",
+        "text": "每台執行個體的平均網路流出量，使用預先定義的指標"
+      },
+      {
+        "id": "D",
+        "text": "每個目標收到的請求數，由 Application Load Balancer 提供"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "從佇列取工作的主機，應以每台分到的待處理訊息數做目標追蹤。",
+      "correctRationale": "目標追蹤的指標要反映每台有多忙，並隨主機數量成比例變化。把待處理訊息數除以執行中的台數就符合，而且能對應到可接受的等待時間。",
+      "optionRationales": {
+        "A": "總數不會隨主機數量成比例變化。同樣 1,000 則訊息，對 2 台和 50 台的意義不同，不適合目標追蹤。",
+        "B": "正確。待處理訊息數除以執行中的台數，能反映每台的負擔；目標值可由可接受的等待時間除以每則處理時間算出。",
+        "C": "網路流出量反映的是傳輸量，無法直接看出佇列裡的圖片還要等多久。",
+        "D": "主機是主動從佇列取工作，流量沒有經過負載平衡器，因此沒有這個指標可用。"
+      },
+      "commonTrap": "直接拿佇列總長度當指標。總長度沒有考慮目前有幾台在處理。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "Auto Scaling：選對指標與擴展方式",
+    "sources": [
+      {
+        "title": "Scaling policy based on Amazon SQS",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Target tracking scaling policies for Amazon EC2 Auto Scaling",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon SQS",
+      "Amazon EC2 Auto Scaling"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0003",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套內部系統執行在 Auto Scaling 群組，過去數月的負載每個上班日都在早上快速升高、傍晚下降，但各日的尖峰高低不同。執行個體開機到可服務要 12 分鐘，目前以 CPU 目標追蹤擴展，每天早上都會慢一陣子。團隊不想自己分析負載或維護時間表，最適合加上哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "預測擴展，依歷史負載在尖峰到來前先增加容量"
+      },
+      {
+        "id": "B",
+        "text": "步進擴展，在 CPU 超出警示越多時一次加入越多主機"
+      },
+      {
+        "id": "C",
+        "text": "排程擴展，由團隊替每個上班日設定開始與結束的容量"
+      },
+      {
+        "id": "D",
+        "text": "目標追蹤，把 CPU 目標值調低，讓群組更早開始擴展"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "負載有規律、啟動又很久，而且不想自己維護時間表，適合預測擴展。",
+      "correctRationale": "目標追蹤和步進都屬於事後反應，遇到 12 分鐘的啟動時間就會來不及。預測擴展依過去負載預估需求並提前增加容量，也不必由團隊自己分析。",
+      "optionRationales": {
+        "A": "正確。預測擴展會分析每日與每週的規律，在預期負載到來前先開機，適合啟動時間長的應用程式。",
+        "B": "步進擴展仍要等 CPU 升高才反應，新主機同樣要 12 分鐘後才能服務。",
+        "C": "排程能提前開機，但容量與時間要由團隊自己分析和維護，不符合要求。",
+        "D": "調低目標會早一點觸發，但仍是負載升高後才反應，平時也會多開主機。"
+      },
+      "commonTrap": "忽略「不想自己分析或維護時間表」這個條件而選排程擴展。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "Auto Scaling：選對指標與擴展方式",
+    "sources": [
+      {
+        "title": "Predictive scaling for Amazon EC2 Auto Scaling",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EC2 Auto Scaling",
+      "預測擴展"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0004",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一間藥廠每週要對 6,000 種化合物各跑一次模擬。模擬程式已包成容器，每次需要 12 小時，彼此不交換資料。團隊希望工作自動排隊，運算資源隨工作數量增減，並且不自行開發排程系統。應採用哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "為每種化合物觸發一次 AWS Lambda 函式，由 Lambda 自動擴展"
+      },
+      {
+        "id": "B",
+        "text": "建立 Amazon EMR 叢集，把模擬程式改寫成 Apache Spark 工作"
+      },
+      {
+        "id": "C",
+        "text": "用固定台數的 EC2 執行個體，由程式從資料表領取下一個化合物"
+      },
+      {
+        "id": "D",
+        "text": "使用 AWS Batch 陣列工作，一次送出全部模擬並由佇列安排執行"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "大量、獨立、長時間的容器工作，適合 AWS Batch 的陣列工作。",
+      "correctRationale": "AWS Batch 提供工作佇列與排程，並依工作數量佈建運算資源。6,000 個彼此獨立的模擬在陣列工作的 10,000 個上限內，可以一次送出。",
+      "optionRationales": {
+        "A": "Lambda 函式單次執行時間有上限，無法執行 12 小時的模擬。",
+        "B": "EMR 適合用大數據框架處理資料。這些模擬彼此獨立，又已包成容器，改寫只會增加工作。",
+        "C": "這等於自己開發排程，固定台數也不會隨工作數量增減。",
+        "D": "正確。陣列工作可以一次產生最多 10,000 個子工作，AWS Batch 會排隊並依需求增減運算資源。"
+      },
+      "commonTrap": "看到「自動擴展、不管伺服器」就選 Lambda，忘了先看每個工作要跑多久。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "批次與大數據：AWS Batch 與 Amazon EMR",
+    "sources": [
+      {
+        "title": "Array jobs - AWS Batch",
+        "url": "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Batch?",
+        "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Batch",
+      "陣列工作"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0005",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個 AWS Lambda 函式負責壓縮影像，設定為 512 MB 記憶體，每次約需 40 秒。分析顯示時間幾乎都花在 CPU 計算，記憶體只用了 200 MB，程式也能善用多個 vCPU。要縮短每次執行的時間，最直接的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "設定佈建並行，讓執行環境預先完成初始化"
+      },
+      {
+        "id": "B",
+        "text": "調高函式的記憶體設定，讓它分到更多 CPU"
+      },
+      {
+        "id": "C",
+        "text": "調低函式的記憶體設定，使它接近實際用量"
+      },
+      {
+        "id": "D",
+        "text": "提高函式的預留並行，讓更多環境同時執行"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Lambda 的 CPU 隨記憶體比例增加，CPU 不足就調高記憶體。",
+      "correctRationale": "Lambda 沒有獨立的 CPU 選項。函式的瓶頸是 CPU，而且能利用多個 vCPU，提高記憶體設定後會分到更多 CPU，計算時間就能縮短。",
+      "optionRationales": {
+        "A": "佈建並行縮短的是冷啟動，而這裡的時間花在每次的計算。",
+        "B": "正確。Lambda 依記憶體比例分配 CPU，調高記憶體就能取得更多運算能力。",
+        "C": "調低記憶體會連帶減少 CPU，計算會更慢。",
+        "D": "預留並行影響能同時處理幾個請求，不會讓單一請求算得更快。"
+      },
+      "commonTrap": "看到記憶體沒用完就想調低。記憶體設定同時決定 CPU，不能只看記憶體用量。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "AWS Lambda：記憶體、並行數與冷啟動",
+    "sources": [
+      {
+        "title": "Configure Lambda function memory",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Lambda",
+      "記憶體"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0006",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "手機 App 的登入 API 由 AWS Lambda 處理。多數請求很快，但每當流量增加、需要新的執行環境時，部分使用者會多等 3 秒初始化。公司要求回應時間穩定維持在兩位數毫秒，願意為此多付費用。應設定哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "預留並行，替這個函式保留帳號中的並行額度"
+      },
+      {
+        "id": "B",
+        "text": "更長的函式逾時，讓初始化有足夠時間完成"
+      },
+      {
+        "id": "C",
+        "text": "Amazon SQS 佇列，讓登入請求排隊後再處理"
+      },
+      {
+        "id": "D",
+        "text": "佈建並行，讓一定數量的執行環境保持就緒"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "要避免冷啟動影響互動式請求，應使用佈建並行。",
+      "correctRationale": "額外的 3 秒來自新環境的初始化。佈建並行把環境預先準備好，可提供兩位數毫秒的回應，並會另外收費，符合題目條件。",
+      "optionRationales": {
+        "A": "預留並行只保留並限制額度，不會事先初始化環境，冷啟動仍會發生。",
+        "B": "逾時決定函式最多能跑多久，加長不會讓初始化變快。",
+        "C": "佇列適合可以稍後處理的工作。使用者正在等待登入結果，排隊會讓回應更慢。",
+        "D": "正確。這些環境已事先初始化，能立即回應請求，適合對延遲敏感的互動式應用。"
+      },
+      "commonTrap": "把預留並行和佈建並行弄混。前者管額度，後者管事先初始化。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "AWS Lambda：記憶體、並行數與冷啟動",
+    "sources": [
+      {
+        "title": "Configuring reserved concurrency for a function",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Lambda",
+      "佈建並行"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0007",
+    "domain": "S3",
+    "task": "S32",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "研究團隊要在數十台 EC2 執行個體上跑流體力學模擬，程式使用 MPI，節點之間每一步都要交換大量資料。測試顯示 CPU 常在等待其他節點的資料。要縮短模擬時間，應採取哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把執行個體放進同一個叢集置放群組"
+      },
+      {
+        "id": "B",
+        "text": "把執行個體平均分散到三個可用區域"
+      },
+      {
+        "id": "C",
+        "text": "選用支援 EFA 的執行個體並掛上 EFA"
+      },
+      {
+        "id": "D",
+        "text": "把執行個體放進分散置放群組"
+      },
+      {
+        "id": "E",
+        "text": "在節點之間加入 Amazon SQS 佇列"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "緊密耦合的 HPC 要縮短節點間延遲，使用叢集置放群組與 EFA。",
+      "correctRationale": "CPU 在等待其他節點，表示瓶頸是節點間的網路。叢集置放群組讓主機彼此靠近，EFA 則加速 MPI 使用的節點間通訊，兩者可以一起使用。",
+      "optionRationales": {
+        "A": "正確。叢集置放群組讓執行個體位於同一可用區域內網路相近的位置，提供低延遲與高吞吐量。",
+        "B": "分散到多個可用區域可以提高可用性，但節點距離變遠，交換資料會更慢。",
+        "C": "正確。EFA 為 HPC 與機器學習提供更低且更穩定的節點間延遲，並支援 MPI。",
+        "D": "分散置放群組把主機放到不同硬體，目的是減少同時故障，不會降低節點間延遲。",
+        "E": "SQS 適合讓元件鬆耦合。每一步都要立即交換資料的模擬，經過佇列只會增加延遲。"
+      },
+      "commonTrap": "把分散置放群組當成提升效能的選項。分散是為了隔離故障，叢集才是為了低延遲。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "多台主機緊密合作：叢集置放群組與 EFA",
+    "sources": [
+      {
+        "title": "Placement strategies for your placement groups",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Elastic Fabric Adapter for AI/ML and HPC workloads on Amazon EC2",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "置放群組",
+      "EFA",
+      "HPC"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0008",
+    "domain": "S3",
+    "task": "S32",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "訂單服務目前依序呼叫出貨、發票與推薦三個系統，任何一個變慢，下單就跟著變慢。三個系統都需要每一筆訂單，但處理速度不同，要能各自擴展；某個系統暫停時，它的訂單要保留到恢復後再處理。應採用哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "三個系統共用同一個 Amazon SQS 標準佇列"
+      },
+      {
+        "id": "B",
+        "text": "為三個系統各建立一個 Amazon SQS 佇列"
+      },
+      {
+        "id": "C",
+        "text": "由訂單服務同時開三條連線呼叫三個系統"
+      },
+      {
+        "id": "D",
+        "text": "提高訂單服務的執行個體大小"
+      },
+      {
+        "id": "E",
+        "text": "訂單服務發布到 Amazon SNS 主題，由各佇列訂閱"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "用 Amazon SNS 扇出到各系統自己的 Amazon SQS 佇列，各系統就能獨立擴展。",
+      "correctRationale": "SNS 負責把同一筆訂單送給多個接收者，SQS 負責替每個接收者保留訊息。訂單服務發布後即可回應，下游的快慢與暫停不再影響下單。",
+      "optionRationales": {
+        "A": "共用一個佇列時，三個系統會搶同一批訊息。某個系統處理完並刪除訊息後，其他系統就拿不到那筆訂單。",
+        "B": "正確。各系統有自己的佇列，可以依自己的速度取出並擴展，暫停時訊息也會留在佇列裡。",
+        "C": "改成平行呼叫仍要等最慢的系統，而且系統暫停時請求會失敗，沒有保留訂單。",
+        "D": "下單變慢是因為等待下游，加大訂單服務無法縮短下游的處理時間。",
+        "E": "正確。訂單服務只要發布一次，SNS 就會把訊息送到每個訂閱的佇列。"
+      },
+      "commonTrap": "以為三個系統共用一個佇列也能各拿到一份。要讓每個系統都收到，需要各自的佇列。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "鬆耦合：讓元件各自擴展",
+    "sources": [
+      {
+        "title": "Fanout Amazon SNS notifications to Amazon SQS queues",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon SNS",
+      "Amazon SQS",
+      "扇出"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0009",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "資料團隊在自己的機房用 Apache Spark 叢集，每晚把數十 TB 的交易紀錄做關聯與分組彙總。資料量持續成長，叢集已經跑不完。團隊要搬到 AWS，保留現有的 Spark 程式與叢集層級的調校能力，並讓節點數隨工作量增減。最適合的服務是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EMR，在代管叢集上執行現有程式"
+      },
+      {
+        "id": "B",
+        "text": "AWS Batch，把資料切開後送出獨立的容器工作"
+      },
+      {
+        "id": "C",
+        "text": "AWS Lambda，由每個檔案觸發一次函式處理"
+      },
+      {
+        "id": "D",
+        "text": "Amazon EC2 Auto Scaling，自行安裝與維護叢集"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要沿用 Spark 處理大量資料，並由服務代管叢集，選 Amazon EMR。",
+      "correctRationale": "EMR 專門用來執行 Spark、Hadoop 等大數據框架，能處理需要跨節點交換資料的關聯與彙總，也能依工作量自動增減節點。",
+      "optionRationales": {
+        "A": "正確。EMR 是執行 Spark 與 Hadoop 的代管叢集平台，可沿用現有程式，並支援依工作量調整叢集大小。",
+        "B": "AWS Batch 適合彼此獨立的工作。跨資料的關聯與分組需要節點交換資料，要自己處理切分與彙整。",
+        "C": "Lambda 適合短時間的獨立處理，不適合對數十 TB 的資料做整體關聯，也無法直接沿用 Spark 叢集程式。",
+        "D": "自行安裝可以執行 Spark，但節點加入、移出與叢集維護都要自己處理，不如代管的叢集平台合適。"
+      },
+      "commonTrap": "看到「每晚執行」就選 AWS Batch。關鍵線索是 Spark 與跨資料的關聯，不是執行時間。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "批次與大數據：AWS Batch 與 Amazon EMR",
+    "sources": [
+      {
+        "title": "What is Amazon EMR?",
+        "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Using managed scaling in Amazon EMR",
+        "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EMR",
+      "Apache Spark"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S32-0010",
+    "domain": "S3",
+    "task": "S32",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個團隊把網站拆成 8 個容器化的微服務，各服務的流量尖峰時間不同，要能分別擴展。團隊沒有使用 Kubernetes，也不想選擇、修補或擴展主機。每個服務最多使用 4 vCPU，不需要 GPU。最符合需求的架構是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EKS 搭配自行管理的 EC2 節點，每個服務一個部署"
+      },
+      {
+        "id": "B",
+        "text": "單一大型 EC2 執行個體執行全部容器，尖峰時改用更大的類型"
+      },
+      {
+        "id": "C",
+        "text": "Amazon ECS 搭配 AWS Fargate，每個服務各自設定自動擴展"
+      },
+      {
+        "id": "D",
+        "text": "Amazon ECS 搭配 EC2 容量，由 Auto Scaling 群組增減主機"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "沒有 Kubernetes 需求又不想管主機，選 Amazon ECS 搭配 AWS Fargate。",
+      "correctRationale": "ECS 服務可以各自依指標增減任務數，符合尖峰時間不同的需求。Fargate 只需指定每個任務的 vCPU 與記憶體，4 vCPU 也在支援範圍內。",
+      "optionRationales": {
+        "A": "團隊沒有使用 Kubernetes，自行管理節點也要負責修補與擴展主機。",
+        "B": "更換類型要停機，而且所有服務會一起放大，無法分別擴展。",
+        "C": "正確。ECS 可替每個服務分別調整任務數，Fargate 則免去選擇與維護主機。",
+        "D": "各服務可以分別擴展，但團隊仍要選擇執行個體類型，並維護與擴展主機。"
+      },
+      "commonTrap": "認為用容器就要用 EKS。沒有 Kubernetes 的工具或經驗時，ECS 比較簡單。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "容器：Amazon ECS、Amazon EKS 與 AWS Fargate",
+    "sources": [
+      {
+        "title": "Choosing an AWS container service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Automatically scale your Amazon ECS service",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon ECS",
+      "AWS Fargate",
+      "容器"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

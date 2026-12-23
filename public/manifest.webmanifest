@@ -1,0 +1,12 @@
+{
+  "name": "AWS 雲端證照備考室",
+  "short_name": "雲端備考",
+  "description": "AIF-C01 與 SAA-C03 的講義、練題與模擬考（獨立學習工具，與 AWS 無關）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#4355dc",
+  "lang": "zh-Hant-TW",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,887 @@
+[
+  {
+    "id": "original-F12-0001",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "物流公司想依距離、天氣與車流紀錄，推估每張訂單還要幾分鐘才會送到。這個問題最適合用哪一種技術？",
+    "options": [
+      {
+        "id": "A",
+        "text": "迴歸，因為答案是連續的數值"
+      },
+      {
+        "id": "B",
+        "text": "分類，因為要判斷會不會準時"
+      },
+      {
+        "id": "C",
+        "text": "分群，因為訂單可以分成幾組"
+      },
+      {
+        "id": "D",
+        "text": "生成式 AI，因為要產生一段文字"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要預測的是「幾分鐘」這種數值，用迴歸。",
+      "correctRationale": "迴歸用來預測連續的數值，例如時間、金額、數量。題目要的是還需要幾分鐘，答案是一個數字。",
+      "optionRationales": {
+        "A": "正確。答案是數值，而且有過去的送達紀錄可以學習。",
+        "B": "題目問的是還要幾分鐘，不是準時或遲到兩種類別。",
+        "C": "分群是找出相似的群組，不會給出送達時間。",
+        "D": "題目要的是數值預測，不需要產生文章。"
+      },
+      "commonTrap": "先看問題要的答案是數字還是類別，不要只看情境主題。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "迴歸、分類、分群",
+    "sources": [
+      {
+        "title": "Types of Algorithms - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "迴歸"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0002",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服中心有三年的來信，每封都由人員標好「退款、維修、帳務、其他」四種類型。主管希望新來信能自動歸到這四種類型之一。最適合的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用分群找出來信之間相似的群組"
+      },
+      {
+        "id": "B",
+        "text": "用多類別分類訓練模型判斷類型"
+      },
+      {
+        "id": "C",
+        "text": "用迴歸預測每封來信的處理時數"
+      },
+      {
+        "id": "D",
+        "text": "用二元分類判斷來信是否緊急"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "類別已經定好、也有標籤，而且超過兩種，用多類別分類。",
+      "correctRationale": "四種類型事先就知道，歷史來信也都標好答案，所以可以用監督式學習訓練分類模型。類別有四種，因此是多類別分類。",
+      "optionRationales": {
+        "A": "分群適合沒有標籤、群組未知的情況；找出的群組也不保證對應這四種類型。",
+        "B": "正確。有標籤、類別已知，而且有四種可能的答案。",
+        "C": "處理時數是數值，不能回答這封信屬於哪一類。",
+        "D": "二元分類只有兩種答案，而且判斷緊急與否不是題目的需求。"
+      },
+      "commonTrap": "看到「分成幾類」就選分群。關鍵是類別是否事先定好、資料有沒有標籤。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "迴歸、分類、分群",
+    "sources": [
+      {
+        "title": "Types of Algorithms - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "分類",
+      "分群"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0003",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "健身房有會員的來訪時段、課程與消費紀錄，但沒有事先定義任何會員類型。行銷團隊想先了解會員自然分成哪幾種，再設計方案。應該用哪一種技術？",
+    "options": [
+      {
+        "id": "A",
+        "text": "分類：把會員歸到事先定好的類型"
+      },
+      {
+        "id": "B",
+        "text": "迴歸：推估每位會員下個月的消費"
+      },
+      {
+        "id": "C",
+        "text": "分群：依相似程度找出會員的群組"
+      },
+      {
+        "id": "D",
+        "text": "預測：用過去人次推估未來的人次"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "沒有標籤，想讓系統找出群組，用分群。",
+      "correctRationale": "分群屬於非監督式學習，不需要事先標好答案，會把特徵相近的資料放在同一群。",
+      "optionRationales": {
+        "A": "分類需要先有定好的類型，題目說沒有定義。",
+        "B": "推估消費金額得到的是數字，不是會員的群組。",
+        "C": "正確。沒有預設類型，由相似程度找出自然形成的群組。",
+        "D": "推估人次是時間序列預測，不能說明會員有哪幾種。"
+      },
+      "commonTrap": "分類和分群都會得到「一組一組」的結果，差別在類別是否事先知道。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "scenario",
+    "lessonSection": "迴歸、分類、分群",
+    "sources": [
+      {
+        "title": "K-Means Algorithm - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/k-means.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Types of Algorithms - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "分群"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0004",
+    "domain": "F1",
+    "task": "F12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司正在檢討哪些工作要導入機器學習。下列哪兩項不適合用機器學習？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "依公告費率與用電度數計算每戶電費"
+      },
+      {
+        "id": "B",
+        "text": "從機台震動紀錄判斷零件是否快要故障"
+      },
+      {
+        "id": "C",
+        "text": "從大量商品照片中找出疑似仿冒的商品"
+      },
+      {
+        "id": "D",
+        "text": "庫存低於設定數量時發出補貨通知"
+      },
+      {
+        "id": "E",
+        "text": "依瀏覽與購買紀錄推薦會員感興趣的商品"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "公式固定或簡單規則就能解決的工作，不需要機器學習。",
+      "correctRationale": "電費有固定公式，需要確定的結果；補貨通知只是一條門檻規則。兩者直接寫程式，結果一致又容易檢查。",
+      "optionRationales": {
+        "A": "正確。費率與公式固定，要的是確定的金額，不是預測。",
+        "B": "震動與故障的關係複雜，很難靠人寫齊規則，適合從資料中學習。",
+        "C": "照片數量大，仿冒特徵又多變，是電腦視覺的常見應用。",
+        "D": "正確。一條「低於門檻就通知」的規則就能完成。",
+        "E": "每位會員的喜好不同，要從行為資料找規律，是推薦系統的常見應用。"
+      },
+      "commonTrap": "有大量資料不代表需要機器學習，要先問簡單的規則或公式能不能做到。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "不適合用 AI 的情況",
+    "sources": [
+      {
+        "title": "MLCOST02-BP01 Identify if machine learning is the right solution",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "When to Use Machine Learning - Amazon Machine Learning",
+        "url": "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "適用性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0005",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家小公司每月約有 40 張紙本報名表，人工輸入共需 1 小時。廠商提議訓練專屬模型自動辨識，但要先花數個月收集與標註資料，之後還要持續維護。公司應該先怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先訓練小型模型，上線後再評估效果"
+      },
+      {
+        "id": "B",
+        "text": "比較總成本與省下的工時，再決定是否採用"
+      },
+      {
+        "id": "C",
+        "text": "先擴大收集資料，等模型準確後再估預算"
+      },
+      {
+        "id": "D",
+        "text": "改用更大的基礎模型，減少標註資料的成本"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "先做成本效益分析，再決定要不要用 AI。",
+      "correctRationale": "省下的工時每月只有 1 小時，成本卻包含收集、標註、訓練與維護。應先比較總成本與效益，效益太小就維持現有做法。",
+      "optionRationales": {
+        "A": "先投入再評估，可能花了錢才發現效益不足。",
+        "B": "正確。用總成本和預期效益比較，才能判斷值不值得做。",
+        "C": "收集與標註本身就是主要成本，應該在投入之前先估算。",
+        "D": "換成更大的模型仍有使用與維護成本，也沒有回答值不值得做。"
+      },
+      "commonTrap": "只想著「技術上做得到」，忽略效益是否大於長期成本。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "不適合用 AI 的情況",
+    "sources": [
+      {
+        "title": "MLCOST02-BP01 Identify if machine learning is the right solution",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "成本效益"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0006",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "線上講座要替聽障觀眾顯示即時字幕，講者說話的同時就要把語音轉成文字。最適合用哪一個 AWS 服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Polly"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Lex"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Comprehend"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Transcribe"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "語音轉文字用 Amazon Transcribe。",
+      "correctRationale": "Amazon Transcribe 是自動語音辨識服務，可以即時串流轉錄，也可以批次處理已存好的錄音檔。",
+      "optionRationales": {
+        "A": "它的方向相反，是把文字轉成語音。",
+        "B": "它用來建立對話機器人，重點是理解意圖並接續對話，不是產生字幕。",
+        "C": "它分析已經是文字的內容，不負責把語音轉成文字。",
+        "D": "正確。它能在講者說話時即時把語音轉成文字。"
+      },
+      "commonTrap": "Transcribe 和 Polly 的方向相反，先確認輸入是語音還是文字。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "AWS 的受管 AI 服務",
+    "sources": [
+      {
+        "title": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Transcribe"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0007",
+    "domain": "F1",
+    "task": "F12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "媒體公司想把英文 Podcast 變成中文語音版，並希望用現成的 AWS AI 服務串成自動流程，不自行訓練模型。流程中需要哪三個服務？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Lex"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Transcribe"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Comprehend"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Polly"
+      },
+      {
+        "id": "E",
+        "text": "Amazon Rekognition"
+      },
+      {
+        "id": "F",
+        "text": "Amazon Translate"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D",
+      "F"
+    ],
+    "explanation": {
+      "summary": "語音轉文字、翻譯、文字轉語音，三步各用一個服務。",
+      "correctRationale": "先用 Amazon Transcribe 把英文語音轉成文字，再用 Amazon Translate 翻成中文，最後用 Amazon Polly 把中文文字唸出來。",
+      "optionRationales": {
+        "A": "節目轉換不需要和使用者對話，用不到對話機器人。",
+        "B": "正確。第一步要把英文語音轉成文字。",
+        "C": "它分析文字中的情緒與關鍵片語，這個流程不需要。",
+        "D": "正確。最後一步要把中文文字轉成語音。",
+        "E": "它分析圖片與影片，Podcast 的內容是聲音。",
+        "F": "正確。中間要把英文文字翻成中文。"
+      },
+      "commonTrap": "Amazon Translate 處理的是文字，所以前後還需要語音轉文字與文字轉語音。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "AWS 的受管 AI 服務",
+    "sources": [
+      {
+        "title": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Translate?",
+        "url": "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What Is Amazon Polly?",
+        "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "服務組合"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0008",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "飯店每天收到上千則住客的文字評論，想自動看出每則是正面或負面，並找出常被提到的關鍵片語，而且不想自己訓練模型。最適合用哪一個服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Lex"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Textract"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Comprehend"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Personalize"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "分析文字的情緒與關鍵片語，用 Amazon Comprehend。",
+      "correctRationale": "Amazon Comprehend 使用自然語言處理，以預先訓練好的模型找出文字中的情緒、關鍵片語、人名地名與語言。",
+      "optionRationales": {
+        "A": "它用來建立對話介面，不是用來整批分析評論。",
+        "B": "它從掃描文件抓出文字與表格；評論已經是文字，不需要這一步。",
+        "C": "正確。情緒與關鍵片語都是它現成的分析功能。",
+        "D": "它依使用者的互動資料產生推薦，不分析評論的情緒。"
+      },
+      "commonTrap": "同樣和語言有關，分析文字用 Comprehend，來回對話用 Lex。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "AWS 的受管 AI 服務",
+    "sources": [
+      {
+        "title": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Comprehend"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0009",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "餐廳想在網站提供對話視窗，讓客人用打字或說話訂位；系統要聽懂客人想訂位，並接著詢問日期與人數。團隊沒有深度學習經驗。哪一個服務最符合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Lex"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Polly"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Transcribe"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Comprehend"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要建立語音與文字的對話機器人，用 Amazon Lex。",
+      "correctRationale": "Amazon Lex 結合語音辨識與自然語言理解，能判斷使用者的意圖，並接著詢問完成工作所需的資料，不需要深度學習專業。",
+      "optionRationales": {
+        "A": "正確。它能判斷訂位意圖，並追問日期與人數。",
+        "B": "它只把文字轉成語音，不會理解客人的需求。",
+        "C": "它只把語音轉成文字，不會管理後續的對話。",
+        "D": "它能分析一段文字，但不負責一來一往的對話流程。"
+      },
+      "commonTrap": "看到「說話」就選語音轉文字。這題的重點是理解意圖並接續對話。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "AWS 的受管 AI 服務",
+    "sources": [
+      {
+        "title": "What is Amazon Lex V2?",
+        "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "How Amazon Lex V2 works",
+        "url": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Lex"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0010",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "保險公司依過去案件替每件理賠申請評分，把可疑的排到前面，再由理賠專員決定是否調查。這裡的 AI 主要帶來哪一種價值？",
+    "options": [
+      {
+        "id": "A",
+        "text": "產生內容，替專員撰寫調查報告"
+      },
+      {
+        "id": "B",
+        "text": "輔助決策，幫專員排出優先順序"
+      },
+      {
+        "id": "C",
+        "text": "確定結果，讓理賠不再需要人工判斷"
+      },
+      {
+        "id": "D",
+        "text": "分群顧客，找出適合推銷的保單類型"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "AI 先評分與排序，最後由人決定，屬於輔助人做決定。",
+      "correctRationale": "詐欺偵測模型提供可疑程度，讓專員把時間花在最需要注意的案件；是否調查仍由專員判斷。",
+      "optionRationales": {
+        "A": "題目中的 AI 只做評分，沒有撰寫任何內容。",
+        "B": "正確。AI 提供參考，人保留最後的決定權。",
+        "C": "評分是預測，可能出錯；題目也說明最後由專員決定。",
+        "D": "題目是找出可疑案件，與推銷保單無關。"
+      },
+      "commonTrap": "把「輔助決策」和「全自動」混在一起。看最後是誰做決定。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "AI 能帶來價值的地方",
+    "sources": [
+      {
+        "title": "MLCOST02-BP01 Identify if machine learning is the right solution",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 1",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "詐欺偵測",
+      "輔助決策"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0011",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "影音平台依每位會員看過和按讚的影片，在首頁列出這位會員可能會喜歡的其他影片。這屬於哪一種 AI 應用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "電腦視覺"
+      },
+      {
+        "id": "B",
+        "text": "語音辨識"
+      },
+      {
+        "id": "C",
+        "text": "詐欺偵測"
+      },
+      {
+        "id": "D",
+        "text": "推薦系統"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "依過去行為推薦可能喜歡的項目，是推薦系統。",
+      "correctRationale": "推薦系統從使用者的互動紀錄找出喜好，再列出可能感興趣的項目。AWS 對應的服務是 Amazon Personalize。",
+      "optionRationales": {
+        "A": "電腦視覺分析畫面內容；題目用的是觀看與按讚紀錄。",
+        "B": "語音辨識把說話內容轉成文字，與題目無關。",
+        "C": "詐欺偵測找的是異常交易，不是個人喜好。",
+        "D": "正確。輸入是互動紀錄，輸出是個人化的影片清單。"
+      },
+      "commonTrap": "不要因為內容是影片就選電腦視覺，要看 AI 用什麼資料、產生什麼結果。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "常見的實際應用",
+    "sources": [
+      {
+        "title": "What is Amazon Personalize?",
+        "url": "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推薦系統"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0012",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "半導體廠要從自家特有的製程感測數據預測晶圓良率。資料格式特殊，團隊有資料科學家，也希望自行選擇演算法。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 Amazon Comprehend 分析感測數據"
+      },
+      {
+        "id": "B",
+        "text": "用 Amazon Rekognition 判讀感測數據"
+      },
+      {
+        "id": "C",
+        "text": "用 Amazon SageMaker AI 訓練自己的模型"
+      },
+      {
+        "id": "D",
+        "text": "用 Amazon Personalize 推薦出最佳製程參數"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "需求特殊、想控制演算法，用 Amazon SageMaker AI 自建模型。",
+      "correctRationale": "Amazon SageMaker AI 提供建立、訓練與部署模型的環境，可以使用自己的資料並選擇演算法，適合現成 AI 服務做不到的需求。",
+      "optionRationales": {
+        "A": "它分析的是文字內容，不適合製程感測數值。",
+        "B": "它分析的是圖片與影片，不是感測數值。",
+        "C": "正確。團隊有專業能力，也需要自訂資料與演算法。",
+        "D": "它依使用者與項目的互動產生推薦，不是用來預測良率。"
+      },
+      "commonTrap": "現成 AI 服務最省事，但只適合它設計好的用途；特殊需求才自己訓練。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "AWS 的受管 AI 服務",
+    "sources": [
+      {
+        "title": "What is Amazon SageMaker AI?",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing an AWS machine learning service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon SageMaker AI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0013",
+    "domain": "F1",
+    "task": "F12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "銀行要用模型輔助審核個人信貸。主管機關要求銀行能說明每一筆拒絕的理由；申請資料都是表格欄位，也有多年的核貸結果。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用大型語言模型閱讀申請資料並直接決定核貸"
+      },
+      {
+        "id": "B",
+        "text": "用多層神經網路追求最高的預測準確率"
+      },
+      {
+        "id": "C",
+        "text": "用分群把申請人分組，再拒絕其中幾組"
+      },
+      {
+        "id": "D",
+        "text": "用決策樹這類容易解釋的傳統模型"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "需要說明理由，又有表格與標籤資料，選可解釋的傳統模型。",
+      "correctRationale": "決策樹的判斷過程看得懂，方便說明拒絕的理由。資料是有標籤的表格，也正是傳統機器學習擅長的類型。",
+      "optionRationales": {
+        "A": "大型語言模型內部難以解釋，直接決定核貸也難以符合說明理由的要求。",
+        "B": "多層神經網路可能更準，但像黑箱，較難說明每一筆的理由。",
+        "C": "分群沒有使用過去的核貸結果，也不能說明個別申請人為何被拒。",
+        "D": "正確。能說明理由，也適合有歷史答案的表格資料。"
+      },
+      "commonTrap": "只追求準確率。受監管的情境要先滿足可解釋性。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "傳統機器學習與基礎模型怎麼選",
+    "sources": [
+      {
+        "title": "MLOPS01-BP02 Discuss and agree on the level of model explainability",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What Is Explainable AI? - AWS",
+        "url": "https://aws.amazon.com/what-is/explainable-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "可解釋性",
+      "法規"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F12-0014",
+    "domain": "F1",
+    "task": "F12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪兩種情況，比起訓練傳統機器學習模型，更適合直接使用基礎模型？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用十年的表格銷售紀錄，推估各店每週銷量"
+      },
+      {
+        "id": "B",
+        "text": "把長篇會議紀錄整理成摘要，手上沒有標註資料"
+      },
+      {
+        "id": "C",
+        "text": "依感測數值判斷設備異常，要在數毫秒內回應"
+      },
+      {
+        "id": "D",
+        "text": "替保費分級，而且依法要逐筆說明理由"
+      },
+      {
+        "id": "E",
+        "text": "讓員工用日常對話提問，並得到文字回覆"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "產生文字、處理多種語言工作，而且沒有標籤資料時，適合基礎模型。",
+      "correctRationale": "摘要與對話都需要理解並產生文字。基礎模型已經預先訓練好，不必先準備標註資料就能開始使用。",
+      "optionRationales": {
+        "A": "這是單一的數值預測，又有表格歷史資料，適合傳統迴歸模型。",
+        "B": "正確。摘要是產生文字的工作，而且沒有標註資料可以訓練。",
+        "C": "任務單一又要求極低延遲，小型的傳統模型較合適。",
+        "D": "需要逐筆說明理由，應優先選容易解釋的傳統模型。",
+        "E": "正確。對話主題多變，需要理解並產生自然的文字。"
+      },
+      "commonTrap": "基礎模型用途廣，但不代表在表格預測或需要解釋的工作上比較好。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "傳統機器學習與基礎模型怎麼選",
+    "sources": [
+      {
+        "title": "Model execution strategies for AI workloads - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Data differences between generative AI and traditional ML - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/differences.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "基礎模型",
+      "傳統機器學習"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

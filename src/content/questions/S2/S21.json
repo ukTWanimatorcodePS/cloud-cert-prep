@@ -1,0 +1,1812 @@
+[
+  {
+    "id": "original-S21-0001",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家電商的網站在促銷時，會直接呼叫後端的出貨程式處理訂單。出貨程式每分鐘處理量有限，尖峰時常逾時，造成訂單遺失。訂單不需要當場出貨，但一筆都不能掉。哪一種做法最符合需求，而且維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把訂單寫入 Amazon SQS 佇列，出貨程式再依自己的速度取出處理"
+      },
+      {
+        "id": "B",
+        "text": "把訂單發布到 Amazon SNS 主題，由主題直接推送到出貨程式的端點"
+      },
+      {
+        "id": "C",
+        "text": "在網站與出貨程式之間加上 Application Load Balancer 分散訂單"
+      },
+      {
+        "id": "D",
+        "text": "把網站主機換成更大的規格，讓它能同時等待更多筆出貨結果"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "用 SQS 佇列把網站和出貨程式隔開，尖峰時先排隊。",
+      "correctRationale": "需求是「可以晚點做、但不能遺失」，正是訊息佇列的用途。SQS 是受管服務，會在保留期間內（預設 4 天，最長 14 天）保存訊息，讓消費者處理完再刪除，不必自己維護訊息主機。",
+      "optionRationales": {
+        "A": "正確。佇列會保存訂單並吸收尖峰，出貨程式不會被瞬間流量壓垮。",
+        "B": "SNS 會立刻推送，出貨程式忙不過來時一樣被塞爆；重試用盡後訊息可能被丟棄。",
+        "C": "負載平衡器負責分流，不會保存訂單；後端處理量不足時仍會逾時。",
+        "D": "網站或許能同時等待更多筆，但出貨程式的處理量沒有提高，訂單也沒有被保存。"
+      },
+      "commonTrap": "看到尖峰就想加大前端機器，但瓶頸在後端，而且問題還包含訂單沒有被保存。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "What is Amazon Simple Queue Service?",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "REL04-BP02 Implement loosely coupled dependencies",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SQS",
+      "解耦"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0002",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "訂單成立後，出貨、發票、數據分析三個系統都要各自收到同一則訊息。任何一個系統停機維修一整天時，它的訊息要先保留，恢復後再處理，其他系統不受影響。哪一種架構最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "訂單程式把訊息放進一個 SQS 標準佇列，三個系統一起從這個佇列取訊息"
+      },
+      {
+        "id": "B",
+        "text": "訂單程式依序呼叫三個系統的 API，遇到失敗時由訂單程式重試"
+      },
+      {
+        "id": "C",
+        "text": "訂單程式發布到一個 SNS 主題，主題再推送到三個系統各自的 SQS 佇列"
+      },
+      {
+        "id": "D",
+        "text": "訂單程式發布到一個 SNS 主題，主題再直接推送到三個系統的 HTTP 端點"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "SNS 接多個 SQS 佇列的扇出架構。",
+      "correctRationale": "SNS 讓發布者送一次、三個系統都收到；每個系統前面的 SQS 佇列則保留訊息，讓它停機後能補做。",
+      "optionRationales": {
+        "A": "同一則訊息通常由其中一個消費者處理並刪除，三個系統無法各拿到一份。",
+        "B": "訂單程式和三個系統綁在一起，其中一個維修就會卡住流程。",
+        "C": "正確。主題負責一對多廣播，各自的佇列負責保存，彼此互不影響。",
+        "D": "可以同時通知，但對 HTTP 端點的重試總時間最長 1 小時，停機一整天可能漏掉訊息。"
+      },
+      "commonTrap": "單用 SNS 缺少長時間保存，單用一個 SQS 佇列又無法一對多，所以兩者常一起使用。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "What is Amazon SNS?",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon SNS message delivery retries",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SNS",
+      "SQS",
+      "扇出"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0003",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "支付平台用佇列處理帳戶異動。同一個帳戶的異動要依發生順序處理，佇列也要能去除重複送入的訊息；不同帳戶之間沒有順序要求，希望能同時處理以加快速度。應該怎麼設計？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 SQS 標準佇列，並把訊息保留期間延長到 14 天"
+      },
+      {
+        "id": "B",
+        "text": "使用 SQS 標準佇列，並開啟長輪詢等待較早的訊息"
+      },
+      {
+        "id": "C",
+        "text": "使用 SQS FIFO 佇列，全部訊息共用同一個訊息群組 ID"
+      },
+      {
+        "id": "D",
+        "text": "使用 SQS FIFO 佇列，並以帳戶編號作為訊息群組 ID"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "FIFO 佇列加上「以帳戶為單位」的訊息群組。",
+      "correctRationale": "FIFO 佇列會維持順序，並去除重複送入的訊息。順序以訊息群組為範圍，所以用帳戶編號分組，就能兼顧順序與平行度。入帳程式仍要用交易編號做到冪等，避免處理完卻來不及刪除訊息時再入帳一次。",
+      "optionRationales": {
+        "A": "保留期間影響的是訊息能放多久，標準佇列仍可能亂序或重複。",
+        "B": "長輪詢用來減少空回應，不會改變標準佇列的順序與重複特性。",
+        "C": "順序正確，但全部擠在同一個群組，不同帳戶無法平行處理。",
+        "D": "正確。同一帳戶在同一群組內依序處理，不同帳戶屬於不同群組，可以平行。"
+      },
+      "commonTrap": "選了 FIFO 卻讓全部訊息共用一個群組，會變成一則一則處理，速度上不去。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "Amazon SQS FIFO queues",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SQS",
+      "FIFO"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0004",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一組 EC2 執行個體從 SQS 標準佇列取工作，每件工作約需 5 分鐘。團隊發現同一件工作經常被兩台機器先後執行，而程式處理完都有正確刪除訊息。佇列的可見性逾時是預設的 30 秒。最直接的改善方式是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把可見性逾時調長，超過一件工作所需的處理時間"
+      },
+      {
+        "id": "B",
+        "text": "把訊息保留期間調長，讓訊息在佇列中放得更久"
+      },
+      {
+        "id": "C",
+        "text": "把傳送延遲調長，讓新的訊息晚一點才會出現在佇列中"
+      },
+      {
+        "id": "D",
+        "text": "把接收等待時間調長，讓機器改用長輪詢取訊息"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "可見性逾時要比處理時間長。",
+      "correctRationale": "工作要 5 分鐘，訊息卻在 30 秒後重新出現，其他機器就會再拿去做。把可見性逾時設得比處理時間長，就能避免這種重複。",
+      "optionRationales": {
+        "A": "正確。訊息在處理期間會持續隱藏，不會中途被另一台機器取走。",
+        "B": "保留期間決定訊息何時過期，不影響處理中的訊息是否重新出現。",
+        "C": "傳送延遲影響新訊息第一次出現的時間，取走之後仍是 30 秒就重新出現。",
+        "D": "長輪詢減少空回應，和訊息被重複處理沒有關係。"
+      },
+      "commonTrap": "調長之後大幅減少重複，但標準佇列仍是至少傳送一次，重要的工作還是要做到冪等。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "Amazon SQS visibility timeout",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SQS",
+      "可見性逾時"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0005",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某個佇列裡有幾則格式錯誤的訊息，消費者每次處理都失敗，訊息又重新出現，反覆占用處理資源。團隊希望其他訊息照常處理，並把有問題的訊息留下來查原因。應該採用哪一項設定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "改用 FIFO 佇列，讓處理失敗的訊息排到最後面"
+      },
+      {
+        "id": "B",
+        "text": "設定無效信件佇列，並指定訊息最多可被接收幾次"
+      },
+      {
+        "id": "C",
+        "text": "縮短訊息保留期間，讓失敗的訊息早一點消失"
+      },
+      {
+        "id": "D",
+        "text": "縮短可見性逾時，讓失敗的訊息更快交給別台機器"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "用無效信件佇列隔離反覆失敗的訊息。",
+      "correctRationale": "無效信件佇列（DLQ）會在訊息被接收超過設定次數後收下它，主佇列恢復順暢，團隊也能分析原因並在修正後重新送回。",
+      "optionRationales": {
+        "A": "FIFO 會維持原本的順序，不會把失敗的訊息移到後面。",
+        "B": "正確。超過接收次數的訊息會移到另一個佇列，不再干擾正常訊息，也能事後檢查。",
+        "C": "訊息過期就查不到原因，來不及處理的正常訊息也可能一起消失。",
+        "D": "格式錯誤換一台機器仍會失敗，只是重試得更頻繁。"
+      },
+      "commonTrap": "以為加快重試就會成功；內容本身有錯的訊息，重試幾次結果都一樣。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "Using dead-letter queues in Amazon SQS",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SQS",
+      "DLQ"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0006",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司使用一套外部 SaaS 客服系統，它已支援把事件直接送到 AWS。公司希望「重大客訴」事件啟動主管通知流程，「一般客訴」事件寫入分析系統，並且不想自己寫程式接收與分流。哪一種做法最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Amazon EventBridge，依事件內容送到不同的目標"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon SQS，由兩個系統從同一個佇列取出訊息"
+      },
+      {
+        "id": "C",
+        "text": "使用 AWS Step Functions，由狀態機定時查詢客服系統"
+      },
+      {
+        "id": "D",
+        "text": "使用 Amazon Kinesis Data Streams，由兩個系統讀取資料流"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "SaaS 事件加上依內容分流，選 EventBridge。",
+      "correctRationale": "EventBridge 內建 SaaS 合作夥伴事件來源，也能依事件內容決定送往哪個目標，發送端與接收端互不認識。",
+      "optionRationales": {
+        "A": "正確。EventBridge 可接收合作夥伴 SaaS 事件，並依內容比對後送到對應目標。",
+        "B": "佇列不會依內容把訊息分給不同系統，接收 SaaS 事件的程式也要自己寫。",
+        "C": "要自己開發查詢與分流邏輯，也沒有利用客服系統已支援的事件傳送。",
+        "D": "每個系統會讀到整份資料，篩選與分流都要自己寫程式。"
+      },
+      "commonTrap": "只看到「事件」就選佇列或資料流；題目的關鍵是「接外部 SaaS」和「依內容分流」。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "Receiving events from a SaaS partner with Amazon EventBridge",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What Is Amazon EventBridge?",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "EventBridge",
+      "SaaS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0007",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "貸款申請包含身分查核、信用評分、人工核准、撥款四個步驟。人工核准可能要等好幾天，撥款不可重複執行，團隊也要能查看每一筆申請走到哪一步。哪一種做法最適合，而且要自己開發的部分最少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 AWS Step Functions 的 Express 工作流程，等待核准後再繼續"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon EventBridge 在步驟之間傳遞事件，由各步驟自行記錄進度"
+      },
+      {
+        "id": "C",
+        "text": "使用 AWS Step Functions 的 Standard 工作流程，等待核准後再繼續"
+      },
+      {
+        "id": "D",
+        "text": "把四個步驟放進同一個 Amazon SQS 佇列，由消費者自行判斷順序"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "長時間、有人工核准、不可重複的流程，選 Step Functions Standard。",
+      "correctRationale": "Standard 工作流程可執行到一年，除非另外設定重試，每個步驟只執行一次，並能暫停等待人工核准，也看得到每筆執行的進度。",
+      "optionRationales": {
+        "A": "Express 最長執行 5 分鐘，等不到幾天後的核准，也不支援等待回呼。",
+        "B": "事件能觸發下一步，但整筆申請的狀態、等待與進度查詢都要自己開發。",
+        "C": "正確。Standard 最長可執行一年，能等待回呼，並記錄每一步的執行狀況。",
+        "D": "佇列不管理步驟順序與流程狀態，進度要由消費者自己記錄。"
+      },
+      "commonTrap": "Express 與 Standard 名稱相近；Express 適合量大、時間短、可以重做的流程。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "四種中介：SQS、SNS、EventBridge、Step Functions",
+    "sources": [
+      {
+        "title": "Choosing workflow type in Step Functions",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Discover service integration patterns in Step Functions",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Step Functions"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0008",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "付款通知放在 SQS 標準佇列，由 Lambda 函式處理。偶爾同一則通知會被處理兩次，造成會員點數重複加入。團隊要保留標準佇列的高吞吐量，應該怎麼修改？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把 Lambda 函式的記憶體調大，讓每則通知更快處理完"
+      },
+      {
+        "id": "B",
+        "text": "把佇列的訊息保留期間縮短，減少舊通知再次出現的機會"
+      },
+      {
+        "id": "C",
+        "text": "把 Lambda 的批次大小改成 1，讓函式每次處理一則通知"
+      },
+      {
+        "id": "D",
+        "text": "記錄每則通知的唯一編號，處理前先檢查是否已處理過"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "讓處理程式做到冪等。",
+      "correctRationale": "重複傳送是標準佇列的正常行為，所以要由消費者負責辨識。用唯一編號判斷是否做過，處理兩次的結果就和一次相同。實作時，「記錄編號」和「加點」要放在同一筆交易或用條件式寫入，避免兩個函式同時檢查而都通過。",
+      "optionRationales": {
+        "A": "處理變快能減少逾時重送，但標準佇列本身是至少傳送一次，仍可能重複。",
+        "B": "縮短保留期間可能讓還沒處理的通知消失，也不能防止重複傳送。",
+        "C": "可以避免整批重做，但同一則通知仍可能被傳送兩次。",
+        "D": "正確。即使收到兩次，第二次也會被認出並略過，點數不會重複加入。"
+      },
+      "commonTrap": "想靠調整佇列或函式參數消除重複；這些設定只能減少次數，不能保證不發生。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "事件驅動架構與冪等",
+    "sources": [
+      {
+        "title": "REL04-BP04 Make mutating operations idempotent",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Using Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "冪等",
+      "SQS",
+      "Lambda"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0009",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司要把資料查詢 API 開放給付費客戶，後端是 Lambda。不同等級的客戶各有不同的每秒請求數與每月用量目標，公司希望在 API 入口設定，不想自行開發計算程式。應該選擇哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立 API Gateway HTTP API，並在每個路由設定相同的限流值"
+      },
+      {
+        "id": "B",
+        "text": "建立 API Gateway REST API，並用使用計畫搭配 API 金鑰"
+      },
+      {
+        "id": "C",
+        "text": "建立 Application Load Balancer，並依客戶的標頭轉送到不同目標"
+      },
+      {
+        "id": "D",
+        "text": "建立 API Gateway WebSocket API，並替每個客戶保持一條連線"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "依客戶限流，選 REST API 的使用計畫。",
+      "correctRationale": "使用計畫以 API 金鑰識別客戶，並設定速率與配額。REST API 支援這項功能，HTTP API 不支援。",
+      "optionRationales": {
+        "A": "HTTP API 不支援依客戶區分的使用計畫，相同限流值也無法反映客戶等級。",
+        "B": "正確。使用計畫可以針對不同金鑰設定請求速率與一段期間的用量。",
+        "C": "可以依標頭分流，但沒有每個客戶的速率與每月用量設定。",
+        "D": "WebSocket 適合雙向即時通訊；只替客戶保持連線，並不會限制請求速率與每月用量。"
+      },
+      "commonTrap": "HTTP API 價格較低，但功能較少。官方也提醒，使用計畫是盡力而為的目標值，不可當成安全或成本的硬性上限。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "API 入口：Amazon API Gateway",
+    "sources": [
+      {
+        "title": "Usage plans and API keys for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Choose between REST APIs and HTTP APIs",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "API Gateway",
+      "限流"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0010",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "團隊要做線上客服聊天室。客服回覆時，伺服器要能主動把訊息送到使用者的瀏覽器，不必由瀏覽器反覆詢問。使用 Amazon API Gateway 時，應該選擇哪一種 API？",
+    "options": [
+      {
+        "id": "A",
+        "text": "REST API，並開啟回應快取"
+      },
+      {
+        "id": "B",
+        "text": "HTTP API，並整合 Lambda 函式"
+      },
+      {
+        "id": "C",
+        "text": "WebSocket API，維持雙向連線"
+      },
+      {
+        "id": "D",
+        "text": "REST API，並使用私有端點"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "伺服器要主動推送，選 WebSocket API。",
+      "correctRationale": "WebSocket API 保持有狀態的雙向連線，適合聊天室與即時通知；REST API 與 HTTP API 是無狀態的請求與回應。",
+      "optionRationales": {
+        "A": "快取減少後端負擔，但仍是用戶端發問、伺服器回答。",
+        "B": "HTTP API 同樣是一問一答，伺服器無法主動傳送。",
+        "C": "正確。連線建立後，伺服器與用戶端都能主動傳送訊息。",
+        "D": "私有端點控制誰能連進來，不會改變一問一答的通訊方式。"
+      },
+      "commonTrap": "看到「即時」就想靠快取加速；快取改善速度，不會讓伺服器能主動傳送。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "API 入口：Amazon API Gateway",
+    "sources": [
+      {
+        "title": "What is Amazon API Gateway?",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "API Gateway",
+      "WebSocket"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0011",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "網站由多台 EC2 執行個體組成，前面有 Application Load Balancer，登入資訊存在各台機器的記憶體。Auto Scaling 在離峰移除機器時，部分使用者會突然被登出。哪一種改法最能從根本解決問題？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在負載平衡器啟用黏性工作階段，把使用者固定在同一台機器"
+      },
+      {
+        "id": "B",
+        "text": "把登入資訊改存到 Amazon ElastiCache，讓每台機器都能讀取"
+      },
+      {
+        "id": "C",
+        "text": "把登入資訊改存到各台機器的 Amazon EBS 磁碟區，避免記憶體遺失"
+      },
+      {
+        "id": "D",
+        "text": "把 Auto Scaling 的最小數量調高，減少離峰時移除機器的次數"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "把工作階段移出伺服器，讓網站變成無狀態。",
+      "correctRationale": "登入資訊放在每台機器都能存取的 ElastiCache，任何機器都能處理任何請求，才能自由增減機器。",
+      "optionRationales": {
+        "A": "狀態仍在單一機器上，那台被移除時使用者照樣被登出。",
+        "B": "正確。狀態移到共用的外部儲存，移除任何一台都不影響登入。",
+        "C": "每台機器各存各的，請求轉到另一台時仍讀不到登入資訊。",
+        "D": "發生次數變少，但機器故障或被移除時問題仍在，成本也增加。"
+      },
+      "commonTrap": "黏性工作階段看起來有效，其實只是延後問題，機器一消失狀態也消失。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "水平擴展、垂直擴展與無狀態",
+    "sources": [
+      {
+        "title": "REL05-BP06 Make systems stateless where possible",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp06.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "無狀態",
+      "ElastiCache"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0012",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "下列哪一項是「水平擴展」相較於「垂直擴展」的主要優點？",
+    "options": [
+      {
+        "id": "A",
+        "text": "單一機器可以取得更多的 CPU 與記憶體"
+      },
+      {
+        "id": "B",
+        "text": "一台機器故障時，其他機器仍可繼續服務"
+      },
+      {
+        "id": "C",
+        "text": "應用程式把工作階段留在本機也不受影響"
+      },
+      {
+        "id": "D",
+        "text": "不需要負載平衡器就能把流量平均分配"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "水平擴展用多台分擔，也提高容錯。",
+      "correctRationale": "水平擴展是增加機器數量，單一機器故障不會讓服務停止；垂直擴展仍然依賴同一台機器。",
+      "optionRationales": {
+        "A": "這是換更大規格，也就是垂直擴展的做法。",
+        "B": "正確。多台機器一起分擔，故障時只失去一部分容量。",
+        "C": "剛好相反，水平擴展前通常要先把工作階段移到外部。",
+        "D": "多台機器仍需要負載平衡器或佇列來分配工作。"
+      },
+      "commonTrap": "把「換更大台」和「加更多台」弄反；垂直是變大，水平是變多。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "comparison",
+    "lessonSection": "水平擴展、垂直擴展與無狀態",
+    "sources": [
+      {
+        "title": "REL05-BP06 Make systems stateless where possible",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp06.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon EC2 Auto Scaling?",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "水平擴展",
+      "垂直擴展"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0013",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "影像處理程式在 EC2 Auto Scaling 群組上執行，從 SQS 佇列取工作。團隊以平均 CPU 使用率決定增減機器，卻發現佇列已大量積壓，CPU 仍然不高，機器沒有增加。哪一個擴展依據比較合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每台執行個體平均分攤到的積壓訊息數"
+      },
+      {
+        "id": "B",
+        "text": "Application Load Balancer 每個目標的請求數"
+      },
+      {
+        "id": "C",
+        "text": "每台執行個體平均的網路流出位元組數"
+      },
+      {
+        "id": "D",
+        "text": "佇列中最舊一則訊息的內容大小"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "佇列消費者依「每台積壓訊息數」擴展。",
+      "correctRationale": "把佇列中的訊息數除以運作中的機器數，就知道每台要消化多少工作，再搭配目標追蹤維持在可接受的數值。",
+      "optionRationales": {
+        "A": "正確。它直接反映待辦工作量與現有機器數的關係。",
+        "B": "工作來自佇列，沒有經過負載平衡器，這項指標沒有參考價值。",
+        "C": "網路流量和還有多少工作待處理沒有直接關係。",
+        "D": "訊息大小不代表積壓了多少工作，也不隨機器數變化。"
+      },
+      "commonTrap": "CPU 不是萬用指標；程式若多半在等待檔案或網路，CPU 不高也可能大量積壓。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "水平擴展、垂直擴展與無狀態",
+    "sources": [
+      {
+        "title": "Scaling policy based on Amazon SQS",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Auto Scaling",
+      "SQS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0014",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "研究團隊有一個已包成容器映像檔的模擬程式，每次要連續執行約 14 小時，中途無法分段。程式每週啟動幾次，團隊不想管理或修補任何主機。哪一種執行方式最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把映像檔部署成 AWS Lambda 函式，再由排程觸發"
+      },
+      {
+        "id": "B",
+        "text": "在 Amazon ECS 上以自行管理的 EC2 執行個體執行任務"
+      },
+      {
+        "id": "C",
+        "text": "在 Amazon ECS 上以 AWS Fargate 執行任務"
+      },
+      {
+        "id": "D",
+        "text": "在 Amazon EC2 執行個體上安裝 Docker 並排程啟動"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "長時間執行的容器又不想管主機，選 Fargate。",
+      "correctRationale": "Fargate 是 ECS 的免管主機執行方式，任務執行期間才使用運算資源，也不受函式的執行時間上限限制。",
+      "optionRationales": {
+        "A": "Lambda 單次執行有時間上限，遠低於 14 小時，這個工作又無法分段。",
+        "B": "可以執行，但團隊要管理與修補主機，不符合需求。",
+        "C": "正確。Fargate 不必管理主機，也適合長時間執行的容器。",
+        "D": "主機的安裝、修補與排程都要自己負責，維運負擔最高。"
+      },
+      "commonTrap": "看到「不想管主機」就選 Lambda，忽略了執行時間上限。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "運算選擇：Lambda、容器、EC2",
+    "sources": [
+      {
+        "title": "Architect for AWS Fargate for Amazon ECS",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Configure Lambda Event Function timeout",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing an AWS container service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Fargate",
+      "ECS",
+      "Lambda"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0015",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司在自家機房用 Kubernetes 執行數十個服務，已有現成的 Kubernetes 設定檔、監控外掛與熟悉它的團隊。現在要搬到 AWS，希望沿用這些設定與工具，又不想自己維護控制平面。應該選擇哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Amazon ECS，替每個服務重新撰寫任務定義"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon EC2，自行安裝並維護 Kubernetes"
+      },
+      {
+        "id": "C",
+        "text": "使用 AWS Lambda，把各個服務改寫成函式"
+      },
+      {
+        "id": "D",
+        "text": "使用 Amazon EKS，沿用現有的 Kubernetes 設定"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "已有 Kubernetes 投資，選 EKS。",
+      "correctRationale": "EKS 是受管的 Kubernetes，可以沿用既有設定、外掛與團隊技能，同時把控制平面交給 AWS。",
+      "optionRationales": {
+        "A": "ECS 不使用 Kubernetes 設定檔，既有設定與外掛要重做。",
+        "B": "可以沿用設定，但控制平面要自己維護。",
+        "C": "需要大幅改寫程式，也用不到既有的 Kubernetes 工具。",
+        "D": "正確。EKS 相容標準 Kubernetes，控制平面由 AWS 管理。"
+      },
+      "commonTrap": "ECS 通常比較簡單，但前提是沒有 Kubernetes 的包袱；題目寫明要沿用設定時就不同。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "運算選擇：Lambda、容器、EC2",
+    "sources": [
+      {
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing an AWS container service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "EKS",
+      "Kubernetes"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0016",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司把單體網站拆成商品、會員、訂單三個容器服務，希望對外維持同一個網域，依網址路徑把請求送到對應服務，並停止把流量送給不健康的容器。哪一種做法最直接？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Network Load Balancer，替三個服務各開一個連接埠"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon Route 53 加權路由，把流量分給三個服務"
+      },
+      {
+        "id": "C",
+        "text": "使用 Application Load Balancer，以路徑規則對應三個目標群組"
+      },
+      {
+        "id": "D",
+        "text": "使用 AWS Global Accelerator，替三個服務各建立一個接聽程式"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "依路徑分流到微服務，選 ALB。",
+      "correctRationale": "Application Load Balancer 可以用同一個入口，把 /orders、/users 等路徑送到不同目標群組，並只送給健康的目標。",
+      "optionRationales": {
+        "A": "NLB 在連線層運作，看不到網址路徑；改用不同連接埠也會改變對外網址。",
+        "B": "加權路由依比例回應 DNS 查詢，無法依網址路徑判斷。",
+        "C": "正確。ALB 看得懂 HTTP 路徑，每個目標群組也各自做健康檢查。",
+        "D": "它依連接埠與協定轉送流量，不會依網址路徑分流。"
+      },
+      "commonTrap": "NLB 與 ALB 都是負載平衡器，但只有能解讀 HTTP 內容的那一種才看得到路徑。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "負載平衡與健康檢查",
+    "sources": [
+      {
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ALB",
+      "路徑分流"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0017",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "多人連線遊戲使用自訂的 UDP 協定，伺服器部署在東京與法蘭克福兩個區域，前面各有一個 Network Load Balancer。玩家的企業網路要求把固定 IP 加入允許清單，日後增加區域時這組 IP 不能改變；玩家也要連到較近且健康的區域。應該採用哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Amazon CloudFront，把兩個區域的負載平衡器設為來源"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon ElastiCache，在兩個區域各自保存遊戲狀態"
+      },
+      {
+        "id": "C",
+        "text": "使用 Amazon Route 53 延遲路由，指向兩個區域的負載平衡器"
+      },
+      {
+        "id": "D",
+        "text": "使用 AWS Global Accelerator，把兩個負載平衡器設為端點"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "固定 IP、UDP、跨區域，選 Global Accelerator。",
+      "correctRationale": "Global Accelerator 提供一組固定的 anycast IP，流量從就近的邊緣節點進入 AWS 網路，再送到健康的區域端點；增加區域不必更換 IP。",
+      "optionRationales": {
+        "A": "CloudFront 用來傳遞與快取網頁內容，不適合自訂的 UDP 遊戲流量。",
+        "B": "它是記憶體快取，不負責把玩家導到哪個區域。",
+        "C": "可以導向延遲較低的區域，但增加區域時玩家會連到新的 IP。",
+        "D": "正確。它提供固定不變的 IP，支援 UDP，並導向健康的端點。"
+      },
+      "commonTrap": "CloudFront 與 Global Accelerator 都用邊緣節點，但前者重點是快取網頁內容，後者是加速連線。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "快取與邊緣加速",
+    "sources": [
+      {
+        "title": "What is AWS Global Accelerator?",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Global Accelerator"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0018",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司的 Amazon RDS for MySQL 資料庫白天處理訂單，分析人員同時執行大量報表查詢，拖慢了下單速度。報表資料落後幾分鐘可以接受，也不想修改訂單程式。哪一種做法最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立讀取複本，並讓報表工具改為連線到複本"
+      },
+      {
+        "id": "B",
+        "text": "啟用單一備用的 Multi-AZ 部署，讓報表工具連線到備用機"
+      },
+      {
+        "id": "C",
+        "text": "開啟自動備份，並讓報表工具直接讀取備份檔案"
+      },
+      {
+        "id": "D",
+        "text": "在資料庫前加上 Amazon SQS，讓報表查詢排隊執行"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "用讀取複本分擔報表查詢。",
+      "correctRationale": "讀取複本以非同步方式複寫，資料可能稍微落後，剛好符合報表的條件，而且訂單程式不需要改動。",
+      "optionRationales": {
+        "A": "正確。報表查詢移到唯讀副本，主要資料庫可以專心處理訂單。",
+        "B": "備用機負責故障時接手，平常不提供讀取。",
+        "C": "備份要先還原成新的資料庫才能查詢，無法直接當報表來源。",
+        "D": "佇列適合緩衝非同步工作，報表工具不能透過它查詢資料庫。"
+      },
+      "commonTrap": "Multi-AZ 是為了可用性，讀取複本是為了分擔讀取，兩者目的不同。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "讀取複本的使用時機",
+    "sources": [
+      {
+        "title": "Working with DB instance read replicas",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Multi-AZ DB instance deployments for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "讀取複本",
+      "Multi-AZ"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0019",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "商品頁面以延遲載入（lazy loading）的方式使用 Amazon ElastiCache。商品價格更新後，部分使用者仍看到舊價格長達數小時。團隊可以接受最多約 1 分鐘的落差，並希望改動最小。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "增加快取節點的記憶體，讓更多商品可以留在快取中"
+      },
+      {
+        "id": "B",
+        "text": "替快取中的商品資料設定 60 秒的存留時間（TTL）"
+      },
+      {
+        "id": "C",
+        "text": "替資料庫增加一個讀取複本，讓快取改從複本讀取資料"
+      },
+      {
+        "id": "D",
+        "text": "把快取改放在每台網頁伺服器的本機記憶體，縮短讀取的距離"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "用 TTL 控制快取資料的新鮮度。",
+      "correctRationale": "延遲載入只在快取沒有資料時才查資料庫，所以沒有設定期限的資料會一直是舊的。加上 TTL 是最小的改動。",
+      "optionRationales": {
+        "A": "舊資料留得更久，問題可能更嚴重。",
+        "B": "正確。資料過期後會重新從資料庫讀取，落差約在 1 分鐘內。",
+        "C": "快取裡的舊資料沒有過期，換來源也不會更新。",
+        "D": "每台各有一份，仍沒有過期機制，不同機器還可能顯示不同價格。"
+      },
+      "commonTrap": "把快取問題當成容量或資料庫問題處理；真正缺的是過期時間。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "快取與邊緣加速",
+    "sources": [
+      {
+        "title": "Caching strategies for Memcached",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ElastiCache",
+      "TTL"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0020",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "二十家合作廠商每天用 SFTP 上傳報表到公司機房的一台伺服器。公司想把檔案改存到 Amazon S3，並淘汰這台伺服器；廠商不願意更換軟體或上傳方式。哪一種做法的維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 Amazon EC2 上架設 SFTP 伺服器，再用排程把檔案複製到 S3"
+      },
+      {
+        "id": "B",
+        "text": "請廠商改用 S3 的 API 上傳，並替每家廠商發放存取金鑰"
+      },
+      {
+        "id": "C",
+        "text": "使用 AWS DataSync，定期從各廠商的電腦把檔案同步到 S3"
+      },
+      {
+        "id": "D",
+        "text": "使用 AWS Transfer Family 建立 SFTP 端點，並以 S3 作為儲存"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "沿用 SFTP 又要存進 S3，選 Transfer Family。",
+      "correctRationale": "AWS Transfer Family 是受管的檔案傳輸服務，支援 SFTP、FTPS、FTP 與 AS2，直接讀寫 S3 或 EFS。",
+      "optionRationales": {
+        "A": "廠商不必改變，但伺服器與排程仍要自己維護。",
+        "B": "廠商必須更換上傳方式，不符合限制。",
+        "C": "需要在廠商環境部署與設定，也改變了廠商主動上傳的方式。",
+        "D": "正確。廠商照常使用 SFTP，檔案直接存入 S3，沒有伺服器要管理。"
+      },
+      "commonTrap": "DataSync 適合搬移或同步大批資料，不是給外部廠商用 SFTP 上傳的入口。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "AWS 服務對照",
+    "sources": [
+      {
+        "title": "What is AWS Transfer Family?",
+        "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Transfer Family",
+      "SFTP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0021",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一套舊的 Java 系統透過 JMS 介面，與自行架設的 ActiveMQ 訊息代理溝通。公司要搬到 AWS，沒有人力改寫訊息相關的程式碼，也不想再自己維護訊息代理。應該選擇哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Amazon SQS，改用佇列的 API 收發訊息"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon SNS，改用主題把訊息推送給系統"
+      },
+      {
+        "id": "C",
+        "text": "使用 Amazon MQ，沿用既有協定連到受管的代理"
+      },
+      {
+        "id": "D",
+        "text": "使用 Amazon EC2，重新安裝一套 ActiveMQ 代理"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "不能改寫訊息程式，選 Amazon MQ。",
+      "correctRationale": "Amazon MQ 是受管的 ActiveMQ 與 RabbitMQ 服務，相容既有的標準介面與協定，適合把現有訊息系統搬上雲。",
+      "optionRationales": {
+        "A": "SQS 適合新系統，舊程式的訊息收發方式需要調整。",
+        "B": "需要改寫程式，推送模式也和原本的佇列用法不同。",
+        "C": "正確。Amazon MQ 支援 ActiveMQ 與標準協定，代理由 AWS 代管。",
+        "D": "程式不必改，但代理仍要自己安裝、修補與備援。"
+      },
+      "commonTrap": "看到佇列就選 SQS；題目強調沿用既有協定、不改寫時，要先想到 Amazon MQ。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "AWS 服務對照",
+    "sources": [
+      {
+        "title": "What is Amazon MQ?",
+        "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Simple Queue Service?",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon MQ",
+      "遷移"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0022",
+    "domain": "S2",
+    "task": "S21",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "使用者把照片上傳到 Amazon S3 後，要自動產生縮圖。下列哪一種做法屬於事件驅動架構？",
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 上的程式每 5 分鐘列出儲存貯體，找出新照片再處理"
+      },
+      {
+        "id": "B",
+        "text": "照片上傳後，S3 發出事件通知，觸發 Lambda 產生縮圖"
+      },
+      {
+        "id": "C",
+        "text": "網站程式在照片上傳完成後，先等縮圖做好，才回應使用者"
+      },
+      {
+        "id": "D",
+        "text": "管理人員每天晚上執行批次程式，處理當天的照片"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "由「檔案上傳」事件直接觸發處理。",
+      "correctRationale": "事件驅動架構在事情發生時發出事件，由事件觸發後續動作。S3 可以把事件通知送到 Lambda、SQS、SNS 或 EventBridge。",
+      "optionRationales": {
+        "A": "這是定時輪詢，沒有新照片時也要反覆檢查。",
+        "B": "正確。上傳這件事本身觸發後續處理，不必反覆檢查。",
+        "C": "這是同步處理，使用者要等待，兩個動作也綁在一起。",
+        "D": "這是排程批次，要等到晚上才處理。"
+      },
+      "commonTrap": "把定時輪詢當成事件驅動；輪詢是主動去問，事件驅動是發生時才被通知。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "事件驅動架構與冪等",
+    "sources": [
+      {
+        "title": "Amazon S3 Event Notifications",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "事件驅動",
+      "S3",
+      "Lambda"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0023",
+    "domain": "S2",
+    "task": "S21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司把系統拆成訂單、庫存、會員三個微服務，但三者仍共用同一個資料庫，訂單服務也會同步呼叫另外兩個服務。最近庫存團隊修改資料表後，另外兩個服務跟著故障。哪些做法能降低服務之間的耦合？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把三個服務部署在同一台較大的 EC2 執行個體，減少網路延遲"
+      },
+      {
+        "id": "B",
+        "text": "讓每個服務擁有自己的資料儲存，其他服務透過 API 或事件取得資料"
+      },
+      {
+        "id": "C",
+        "text": "延長訂單服務等待回應的時間，讓同步呼叫比較不容易逾時"
+      },
+      {
+        "id": "D",
+        "text": "把不必當場完成的動作改用佇列或事件傳遞，由對方稍後處理"
+      },
+      {
+        "id": "E",
+        "text": "替共用的資料庫建立讀取複本，讓三個服務分散讀取"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "各自擁有資料，並以非同步方式溝通。",
+      "correctRationale": "共用資料庫與同步呼叫是兩個主要的耦合來源。把資料藏在服務介面後面，並用佇列或事件取代不必要的同步呼叫，故障與變更就不會擴散。",
+      "optionRationales": {
+        "A": "三個服務變成同時受一台機器影響，耦合更高。",
+        "B": "正確。資料表的變動留在服務內部，外部只依賴穩定的介面。",
+        "C": "訂單服務仍然依賴對方即時回應，只是等得更久。",
+        "D": "正確。對方暫時故障時，訂單服務仍能繼續運作。",
+        "E": "可以分擔讀取，但三個服務仍共用同一套資料表結構。"
+      },
+      "commonTrap": "程式拆開了就以為是微服務；共用資料庫時，改一張表仍會影響全部服務。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "鬆散耦合與多層式架構",
+    "sources": [
+      {
+        "title": "REL04-BP02 Implement loosely coupled dependencies",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "微服務",
+      "解耦"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0024",
+    "domain": "S2",
+    "task": "S21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "新創團隊要推出網站：前端是靜態的 HTML 與 JavaScript，後端提供 API，資料以會員編號查詢，流量忽高忽低。團隊不想管理任何伺服器，也希望運算費用隨用量增減。哪些做法適合組成這個三層架構？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "靜態檔案放在 Amazon S3，並透過 Amazon CloudFront 傳遞"
+      },
+      {
+        "id": "B",
+        "text": "靜態檔案放在 Amazon EBS，並由一組 EC2 執行個體提供"
+      },
+      {
+        "id": "C",
+        "text": "後端以 Amazon API Gateway 搭配 AWS Lambda 處理請求"
+      },
+      {
+        "id": "D",
+        "text": "後端以 Application Load Balancer 搭配固定數量的 EC2 執行個體"
+      },
+      {
+        "id": "E",
+        "text": "資料存放在 Amazon DynamoDB，並使用隨需容量模式"
+      },
+      {
+        "id": "F",
+        "text": "資料存放在 EC2 執行個體上自行安裝的 MySQL"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "S3 加 CloudFront、API Gateway 加 Lambda、DynamoDB。",
+      "correctRationale": "這三組分別對應展示層、應用層、資料層，都沒有伺服器要管理，並能隨流量自動擴展。",
+      "optionRationales": {
+        "A": "正確。不需要網頁伺服器，內容也能在邊緣節點快取。",
+        "B": "需要管理 EC2 主機，不符合條件。",
+        "C": "正確。兩者都是無伺服器，依請求自動擴展與計費。",
+        "D": "要管理主機，離峰時固定數量的機器也照樣計費。",
+        "E": "正確。適合以鍵值查詢，不必規劃容量，依請求數計費。",
+        "F": "資料庫與主機都要自己維護。"
+      },
+      "commonTrap": "只替換其中一層；題目要求不管理任何伺服器，每一層都要符合。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "鬆散耦合與多層式架構",
+    "sources": [
+      {
+        "title": "What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon API Gateway?",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "DynamoDB throughput capacity",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "無伺服器",
+      "多層式架構"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0025",
+    "domain": "S2",
+    "task": "S21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "下列儲存需求與服務的搭配，哪些是合適的？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "數百萬張圖片與影片，由網站透過 HTTP 存取：Amazon S3"
+      },
+      {
+        "id": "B",
+        "text": "多台 Linux 執行個體跨可用區域讀寫同一個資料夾：Amazon EFS"
+      },
+      {
+        "id": "C",
+        "text": "Windows 應用程式使用的 SMB 檔案共用：Amazon EFS"
+      },
+      {
+        "id": "D",
+        "text": "單一 EC2 執行個體的開機磁碟：Amazon EBS"
+      },
+      {
+        "id": "E",
+        "text": "不同可用區域的多台機器共用檔案：單一可用區域的 EBS 磁碟區"
+      },
+      {
+        "id": "F",
+        "text": "唯一一份需長期保存的訂單資料：EC2 執行個體儲存體"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "物件用 S3、Linux 共用檔案用 EFS、單機磁碟用 EBS。",
+      "correctRationale": "判斷依據是存取方式：以 API 存取整個檔案選物件儲存，多台共用資料夾選檔案儲存，接在機器上當磁碟選區塊儲存。",
+      "optionRationales": {
+        "A": "正確。物件儲存適合大量檔案，並以 API 存取。",
+        "B": "正確。EFS 是可由多台機器同時掛載的共用檔案系統。",
+        "C": "EFS 使用 NFS，不支援 Windows 執行個體；應考慮 Amazon FSx for Windows File Server。",
+        "D": "正確。區塊儲存像硬碟一樣接在執行個體上。",
+        "E": "磁碟區要和執行個體在同一個可用區域，不適合跨區域共用。",
+        "F": "執行個體停止或終止後資料就會消失，不適合長期保存。"
+      },
+      "commonTrap": "EFS 和 FSx for Windows File Server 都是檔案儲存，但協定與作業系統不同。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "儲存與資料庫的選擇",
+    "sources": [
+      {
+        "title": "Choosing an AWS storage service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Elastic File System?",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon EBS volumes",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "S3",
+      "EFS",
+      "EBS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0026",
+    "domain": "S2",
+    "task": "S21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "團隊要把跑在單一 EC2 上的 Java 網站，改成在 Amazon ECS 搭配 AWS Fargate 上執行，並能自動增減容器數量。網站目前把上傳的檔案存在本機磁碟，工作階段存在記憶體。搬遷時應該做哪些事？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把應用程式做成容器映像檔，並存放到 Amazon ECR"
+      },
+      {
+        "id": "B",
+        "text": "在每個 Fargate 任務的主機登入作業系統，安裝 Java 環境"
+      },
+      {
+        "id": "C",
+        "text": "把上傳的檔案與工作階段移到 S3、ElastiCache 等外部儲存"
+      },
+      {
+        "id": "D",
+        "text": "把最大任務數固定為 1，避免使用者連到不同的容器"
+      },
+      {
+        "id": "E",
+        "text": "先把應用程式改寫成 AWS Lambda 函式，再交給 Fargate 執行"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "做成映像檔，並把狀態移到外部。",
+      "correctRationale": "搬進容器的第一步是把程式與執行環境包成映像檔；要能自動增減，容器就要無狀態，檔案和工作階段都放到共用儲存。",
+      "optionRationales": {
+        "A": "正確。ECS 依映像檔啟動容器，ECR 是受管的映像檔儲存庫。",
+        "B": "Fargate 的主機由 AWS 管理；Java 環境應包在映像檔裡。",
+        "C": "正確。容器會隨時增減，狀態留在容器內就會遺失。",
+        "D": "這樣就無法自動增減，也形成單點故障。",
+        "E": "Fargate 執行的是容器，不需要改寫成函式。"
+      },
+      "commonTrap": "只做映像檔就上線；狀態還留在容器裡，一擴展就會出現登出或檔案不見。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "運算選擇：Lambda、容器、EC2",
+    "sources": [
+      {
+        "title": "What is Amazon Elastic Container Registry?",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Elastic Container Service?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "REL05-BP06 Make systems stateless where possible",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp06.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "容器化",
+      "ECR",
+      "無狀態"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0027",
+    "domain": "S2",
+    "task": "S21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "活動報名 API 由 Lambda 處理，再寫入 Amazon RDS。開放報名時，Lambda 迅速擴展到上千個並行執行，資料庫回應變得緩慢。報名結果可以在幾分鐘後再通知。哪些做法能保護資料庫？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "先把報名請求放進 Amazon SQS，再由 Lambda 分批寫入資料庫"
+      },
+      {
+        "id": "B",
+        "text": "替寫入資料庫的 Lambda 函式設定保留並行，限制同時執行數"
+      },
+      {
+        "id": "C",
+        "text": "替 Lambda 函式設定更多佈建並行，讓函式啟動得更快"
+      },
+      {
+        "id": "D",
+        "text": "替資料庫建立讀取複本，把報名寫入分散到複本"
+      },
+      {
+        "id": "E",
+        "text": "把 Lambda 函式的逾時時間調長，讓它等待資料庫回應"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "summary": "用佇列緩衝，並限制 Lambda 的並行數。",
+      "correctRationale": "Lambda 擴展得比關聯式資料庫快。結果可以稍後通知，所以能先排隊；再用保留並行控制同時寫入的數量。",
+      "optionRationales": {
+        "A": "正確。佇列吸收尖峰，資料庫依可承受的速度處理。",
+        "B": "正確。保留並行同時也是上限，可避免過多連線湧向資料庫。",
+        "C": "佈建並行減少冷啟動，反而讓更多請求更快到達資料庫。",
+        "D": "讀取複本是唯讀的，無法分擔寫入。",
+        "E": "函式等得更久，連線也占用更久，資料庫負擔沒有減少。"
+      },
+      "commonTrap": "保留並行與佈建並行名稱相近：前者保留額度並設上限，後者預先備妥環境以減少冷啟動。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "運算選擇：Lambda、容器、EC2",
+    "sources": [
+      {
+        "title": "Understanding Lambda Event Function scaling",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Using Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Lambda",
+      "並行",
+      "SQS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S21-0028",
+    "domain": "S2",
+    "task": "S21",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "新聞網站的流量集中在少數熱門文章。圖片由 EC2 上的網站伺服器提供，文章內容每次都重新查詢資料庫，兩者負載都很高。內容晚幾十秒更新沒有關係。哪些做法最能減輕負擔？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 Amazon CloudFront 在邊緣節點快取圖片與網頁"
+      },
+      {
+        "id": "B",
+        "text": "用 AWS Global Accelerator 在邊緣節點快取圖片與網頁"
+      },
+      {
+        "id": "C",
+        "text": "啟用單一備用的 Multi-AZ 部署，由備用機回應文章查詢"
+      },
+      {
+        "id": "D",
+        "text": "用 Amazon ElastiCache 暫存熱門文章的查詢結果"
+      },
+      {
+        "id": "E",
+        "text": "用 Amazon SQS 暫存使用者的瀏覽請求，再逐一回應"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "邊緣用 CloudFront，資料庫前用 ElastiCache。",
+      "correctRationale": "熱門內容重複被讀，又能接受短暫落差，最適合快取。CloudFront 減輕網站伺服器，ElastiCache 減輕資料庫。",
+      "optionRationales": {
+        "A": "正確。多數請求在邊緣節點就得到回應，不必回到網站伺服器。",
+        "B": "Global Accelerator 改善連線路徑，不提供快取。",
+        "C": "備用機平常不提供讀取，不能分擔查詢。",
+        "D": "正確。相同查詢由記憶體回應，大幅減少資料庫讀取。",
+        "E": "瀏覽網頁需要即時回應，排隊只會讓使用者等待。"
+      },
+      "commonTrap": "兩個服務都有邊緣節點就以為功能相同；Global Accelerator 不會快取內容。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "快取與邊緣加速",
+    "sources": [
+      {
+        "title": "What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Caching strategies for Memcached",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "CloudFront",
+      "ElastiCache"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

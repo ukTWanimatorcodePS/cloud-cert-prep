@@ -1,0 +1,812 @@
+[
+  {
+    "id": "original-F52-0001",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司在 AWS 上執行 AI 系統，外部稽核要求提供 AWS 的 SOC 報告。應從哪裡取得？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Config"
+      },
+      {
+        "id": "B",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "C",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "D",
+        "text": "AWS Trusted Advisor"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "AWS 的合規報告從 AWS Artifact 下載。",
+      "correctRationale": "AWS Artifact 提供 SOC、ISO、PCI 等文件，可以交給稽核，用來證明 AWS 那一側的控制措施。",
+      "optionRationales": {
+        "A": "Config 評估你自己資源的設定，不提供 AWS 的稽核報告。",
+        "B": "正確。Artifact 可隨需下載 AWS 的安全與合規文件。",
+        "C": "CloudTrail 記錄帳戶裡的操作，不提供 SOC 報告。",
+        "D": "Trusted Advisor 提供環境的改善建議，不提供合規報告。"
+      },
+      "commonTrap": "把檢查自己環境的服務，當成提供 AWS 報告的服務。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "practical",
+    "lessonSection": "協助治理與合規的 AWS 服務",
+    "sources": [
+      {
+        "title": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Artifact"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0002",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司規定，存放訓練資料的資源都要符合內部設定標準。團隊希望資源一有變動就自動評估，並標示不符合的項目。應使用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Artifact 的合規報告"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Inspector 的掃描"
+      },
+      {
+        "id": "C",
+        "text": "AWS CloudTrail 的事件歷史"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config 的規則"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "持續評估資源設定，用 AWS Config 規則。",
+      "correctRationale": "AWS Config 會在資源建立、變更時評估設定；不符合規則的資源會標為不合規，也能查到過去的設定。",
+      "optionRationales": {
+        "A": "報告說明 AWS 的合規情形，不會評估你的資源。",
+        "B": "Inspector 找軟體弱點與網路暴露，不是檢查公司自訂的設定標準。",
+        "C": "它列出有誰做了什麼，不會判斷設定是否符合標準。",
+        "D": "正確。規則會持續評估資源設定，並標出不合規的資源。"
+      },
+      "commonTrap": "CloudTrail 和 Config 都能幫助稽核，但一個看動作，一個看設定。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "協助治理與合規的 AWS 服務",
+    "sources": [
+      {
+        "title": "What Is AWS Config?",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Config"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0003",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "昨天有人刪除了一個自訂模型。管理員要查出是哪個身分、在什麼時間執行了這個動作。應使用哪一項服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Macie"
+      },
+      {
+        "id": "C",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Inspector"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "查誰在何時做了什麼，用 AWS CloudTrail。",
+      "correctRationale": "CloudTrail 把帳戶裡的動作記成事件，包含執行的身分與時間。事件歷史可以查過去 90 天的管理事件。",
+      "optionRationales": {
+        "A": "正確。它記錄使用者、角色與服務執行的動作。",
+        "B": "Macie 找出 S3 裡的敏感資料，不記錄誰刪除模型。",
+        "C": "Artifact 提供合規文件，沒有帳戶內的操作紀錄。",
+        "D": "Inspector 掃描軟體弱點，不追查操作者。"
+      },
+      "commonTrap": "看到「治理」就選 Config。關鍵字是「誰做的」時，要選 CloudTrail。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "協助治理與合規的 AWS 服務",
+    "sources": [
+      {
+        "title": "What Is AWS CloudTrail?",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS CloudTrail"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0004",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊把推論程式包成容器映像，存放在 Amazon ECR。資安部門要求自動找出映像裡套件的已知弱點，而且有新弱點時要重新檢查。應採用什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Macie"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Bedrock Guardrails"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "掃描軟體弱點，用 Amazon Inspector。",
+      "correctRationale": "Amazon Inspector 是弱點管理服務，會自動找到支援的工作負載並持續掃描，發現問題就產生調查結果。",
+      "optionRationales": {
+        "A": "Macie 分析 S3 裡的敏感資料，不檢查套件弱點。",
+        "B": "CloudTrail 記錄操作，不會分析映像裡的套件。",
+        "C": "正確。它會持續掃描 ECR 映像、EC2 與 Lambda 的軟體弱點。",
+        "D": "Guardrails 檢查模型的輸入與輸出，不掃描軟體。"
+      },
+      "commonTrap": "Macie 和 Inspector 都會掃描，一個找資料，一個找弱點。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "協助治理與合規的 AWS 服務",
+    "sources": [
+      {
+        "title": "What is Amazon Inspector?",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Inspector",
+      "弱點管理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0005",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "新創公司剛開始在 AWS 執行 AI 工作負載，還沒有自訂規則。團隊想依 AWS 的最佳實務，一次看到成本、安全與服務限額等方面的改善建議。哪一項服務最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "C",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Inspector"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要跨面向的最佳實務建議，用 AWS Trusted Advisor。",
+      "correctRationale": "Trusted Advisor 檢查 AWS 環境，涵蓋成本、效能、可用性、安全與服務限額。能使用的檢查項目依支援方案而定。",
+      "optionRationales": {
+        "A": "正確。它檢查環境，並就成本、安全、限額等方面提出建議。",
+        "B": "它記錄動作，不會主動提出成本或限額的建議。",
+        "C": "它提供 AWS 的合規文件，不檢查你的環境。",
+        "D": "它專注在軟體弱點與網路暴露，不涵蓋成本與服務限額。"
+      },
+      "commonTrap": "只看到「安全」就選 Inspector，忽略題目也要成本與限額建議。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "協助治理與合規的 AWS 服務",
+    "sources": [
+      {
+        "title": "AWS Trusted Advisor",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Trusted Advisor"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0006",
+    "domain": "F5",
+    "task": "F52",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "存放訓練資料的儲存貯體上週被改成不符規定的設定。稽核要知道兩件事：是誰改的，以及更改前後的設定內容與合規狀態。應結合哪些服務？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "D",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "E",
+        "text": "AWS Config"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "CloudTrail 回答誰做的，Config 回答設定變成怎樣。",
+      "correctRationale": "兩項服務互補：從 CloudTrail 找到執行變更的身分，再從 AWS Config 比較變更前後的設定與合規狀態。",
+      "optionRationales": {
+        "A": "它提供 AWS 的合規文件，看不到你的儲存貯體變更。",
+        "B": "正確。它記錄哪個身分在何時執行了變更。",
+        "C": "它掃描運算資源的軟體弱點，不追蹤儲存貯體的設定歷史。",
+        "D": "它提供改善建議，不是用來追查某次變更的歷史。",
+        "E": "正確。它保存設定歷史，並依規則評估是否合規。"
+      },
+      "commonTrap": "以為其中一項服務就足以清楚回答兩個問題。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "協助治理與合規的 AWS 服務",
+    "sources": [
+      {
+        "title": "What Is AWS CloudTrail?",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What Is AWS Config?",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "CloudTrail",
+      "AWS Config"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0007",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "歐洲零售商使用 Amazon Bedrock，希望尖峰時能把請求分散到多個區域。法規要求資料在歐盟境內處理。應怎麼選？",
+    "options": [
+      {
+        "id": "A",
+        "text": "採用全球跨區推論，並加密傳輸內容"
+      },
+      {
+        "id": "B",
+        "text": "採用歐盟範圍的地理跨區推論"
+      },
+      {
+        "id": "C",
+        "text": "採用全球跨區推論，並縮短日誌保留期"
+      },
+      {
+        "id": "D",
+        "text": "採用美國範圍的地理跨區推論"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "有駐留要求時，選對應地理範圍的跨區推論。",
+      "correctRationale": "地理跨區推論把請求限制在指定的地理範圍內，可以兼顧處理能力與駐留要求。全球跨區推論則沒有這項限制。",
+      "optionRationales": {
+        "A": "內容雖有加密，請求仍可能送到歐盟以外處理。",
+        "B": "正確。請求會在歐盟範圍內的區域之間分配。",
+        "C": "保留期管的是時間，沒有解決處理地點的問題。",
+        "D": "請求會在美國的區域處理，不符合規定。"
+      },
+      "commonTrap": "把加密或保留期限當成駐留的解法。駐留問的是資料在哪裡處理。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料治理策略",
+    "sources": [
+      {
+        "title": "Route model inference requests across AWS Regions with cross-Region inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Geographic cross-Region inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料駐留",
+      "跨區推論"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0008",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司把 AI 對話紀錄存在 Amazon S3。政策規定一年後移到低成本的封存儲存，滿五年後刪除，而且不想靠人工處理。應怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 AWS Config 規則檢查物件的保存時間"
+      },
+      {
+        "id": "B",
+        "text": "用 Amazon Macie 排程掃描過期的物件"
+      },
+      {
+        "id": "C",
+        "text": "用 S3 Object Lock 鎖定物件一年"
+      },
+      {
+        "id": "D",
+        "text": "用 S3 Lifecycle 設定轉移與到期規則"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "自動封存與刪除，用 S3 Lifecycle。",
+      "correctRationale": "S3 Lifecycle 有轉移與到期兩種動作，可以依物件的存放時間自動執行保留政策。",
+      "optionRationales": {
+        "A": "Config 評估資源設定，不負責搬移與刪除物件。",
+        "B": "Macie 找敏感資料，不執行保留政策。",
+        "C": "鎖定可防止刪改，但不會自動封存，也不符合五年的要求。",
+        "D": "正確。轉移規則負責封存，到期規則負責刪除。"
+      },
+      "commonTrap": "Object Lock 用來防止刪改，Lifecycle 用來安排封存與刪除。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "資料治理策略",
+    "sources": [
+      {
+        "title": "Managing the lifecycle of objects - Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料保留",
+      "S3 Lifecycle"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0009",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司透過 Amazon Bedrock API 使用現成的基礎模型，再以 RAG 加入內部文件，開發自己的客服機器人，沒有調整模型。這屬於 Generative AI Security Scoping Matrix 的哪個範圍？",
+    "options": [
+      {
+        "id": "A",
+        "text": "範圍 1：消費型應用程式"
+      },
+      {
+        "id": "B",
+        "text": "範圍 2：企業應用程式"
+      },
+      {
+        "id": "C",
+        "text": "範圍 3：預訓練模型"
+      },
+      {
+        "id": "D",
+        "text": "範圍 4：微調模型"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "用 API 接現成模型開發應用程式，是範圍 3。",
+      "correctRationale": "判斷重點是模型有沒有被改變。RAG 只在回答時提供參考資料，模型本身不變，所以仍是範圍 3。",
+      "optionRationales": {
+        "A": "範圍 1 是直接使用公開的 AI 服務，不是自己開發應用程式。",
+        "B": "範圍 2 是使用廠商軟體裡內建的 AI 功能。",
+        "C": "正確。自行開發應用程式，並使用沒有改過的現成模型。",
+        "D": "範圍 4 要用自己的資料微調模型，RAG 不會改變模型。"
+      },
+      "commonTrap": "看到用了公司資料，就誤以為是微調。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "Generative AI Security Scoping Matrix",
+    "sources": [
+      {
+        "title": "AI Security Scoping Matrix",
+        "url": "https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Scoping Matrix"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0010",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊想用含有客戶個資的紀錄微調模型。法務提醒，客戶日後可能要求刪除資料。下列哪一種設計最能降低處理刪除要求的難度？",
+    "options": [
+      {
+        "id": "A",
+        "text": "照原計畫微調，再用系統提示要求模型別提到個資"
+      },
+      {
+        "id": "B",
+        "text": "不把個資放進訓練資料，需要時再用 RAG 取用"
+      },
+      {
+        "id": "C",
+        "text": "照原計畫微調，並用 AWS KMS 加密微調後的模型"
+      },
+      {
+        "id": "D",
+        "text": "改成用同一批紀錄從頭訓練自己的模型"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "可能要刪除的個資，不要訓練進模型。",
+      "correctRationale": "資料進入模型後很難單獨移除，通常要刪掉訓練資料再重新訓練。放在外部資料來源，用 RAG 取用，刪除就容易得多。",
+      "optionRationales": {
+        "A": "個資仍可能留在模型裡，提示無法移除它。",
+        "B": "正確。個資留在外部資料來源，可以直接刪除，不必重新訓練。",
+        "C": "加密保護存放中的模型，不能移除其中某個人的資料。",
+        "D": "個資仍進入模型，刪除時同樣要重新訓練，負擔更重。"
+      },
+      "commonTrap": "以為加密或提示可以取代刪除。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Generative AI Security Scoping Matrix",
+    "sources": [
+      {
+        "title": "AI Security Scoping Matrix",
+        "url": "https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Scoping Matrix",
+      "刪除權"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0011",
+    "domain": "F5",
+    "task": "F52",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司的內部 AI 助理已經上線，要訂出審查安排。下列哪些做法符合良好的治理流程？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "訂出固定的審查週期，並指定負責人"
+      },
+      {
+        "id": "B",
+        "text": "上線前審查過，之後等有人投訴再看"
+      },
+      {
+        "id": "C",
+        "text": "交由開發者口頭確認，不留下紀錄"
+      },
+      {
+        "id": "D",
+        "text": "更換模型或用途時，另外啟動審查"
+      },
+      {
+        "id": "E",
+        "text": "每個用途都用相同深度審查，不分風險"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "定期審查，加上重大變動時的審查。",
+      "correctRationale": "審查頻率要有固定週期，也要有觸發條件，例如更換模型或用途。指定負責人並留下紀錄，才能持續落實。",
+      "optionRationales": {
+        "A": "正確。週期與責任明確，審查才會持續執行。",
+        "B": "等到投訴才審查，問題可能已經造成影響。",
+        "C": "沒有紀錄就無法稽核，也缺少獨立的檢查。",
+        "D": "正確。重大變動會帶來新風險，不應等到下次定期審查。",
+        "E": "高風險用途需要更深入的審查，資源應依風險分配。"
+      },
+      "commonTrap": "把上線前的核准當成治理的終點。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "治理流程",
+    "sources": [
+      {
+        "title": "NIST AI RMF Core",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "RAIGT01-BP03 Create a plan for publishing and updating documentation",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp03.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "審查頻率",
+      "治理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0012",
+    "domain": "F5",
+    "task": "F52",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "AWS 已取得 ISO/IEC 42001 認證。使用 AWS 開發 AI 產品的公司，想對客戶宣稱自己也取得了這項認證。下列哪一個說法正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用認證範圍內的服務，公司就自動取得認證"
+      },
+      {
+        "id": "B",
+        "text": "下載 AWS 的證書並公開，就等於公司通過驗證"
+      },
+      {
+        "id": "C",
+        "text": "這項標準適用於雲端供應商，開發產品的公司不適用"
+      },
+      {
+        "id": "D",
+        "text": "AWS 的認證可供參考，公司仍要另外取得自己的認證"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "AWS 的認證不會自動變成客戶的認證。",
+      "correctRationale": "AWS 的認證範圍是 AWS 自己的 AI 管理制度。公司要建立自己的制度，並接受自己的驗證。",
+      "optionRationales": {
+        "A": "認證不會因為使用 AWS 服務就轉移給客戶。",
+        "B": "證書說明的是 AWS 的管理制度，不是公司的。",
+        "C": "提供或使用 AI 產品與服務的組織都能採用。",
+        "D": "正確。AWS 的認證可能讓過程較容易，但不能代替公司的驗證。"
+      },
+      "commonTrap": "把供應商的合規當成自己的合規。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "治理與法規遵循是什麼",
+    "sources": [
+      {
+        "title": "ISO/IEC 42001:2023 - AWS",
+        "url": "https://aws.amazon.com/compliance/iso-42001-faqs/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ISO/IEC 42001",
+      "共同責任"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F52-0013",
+    "domain": "F5",
+    "task": "F52",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司要擴大使用生成式 AI。檢討後發現兩個缺口：客戶不知道自己在和 AI 對話；員工不清楚哪些資料不可輸入。應補上哪些措施？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "訂出透明度標準，規定要告知客戶的內容"
+      },
+      {
+        "id": "B",
+        "text": "改用參數更多的模型，提升回答的品質"
+      },
+      {
+        "id": "C",
+        "text": "依角色安排訓練，並留下完訓紀錄"
+      },
+      {
+        "id": "D",
+        "text": "延長 AWS CloudTrail 紀錄的保存時間"
+      },
+      {
+        "id": "E",
+        "text": "把內部風險評估的原始檔案全部公開"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "告知問題靠透明度標準，知識問題靠訓練。",
+      "correctRationale": "兩個缺口要分別處理：透明度標準規定對誰說明什麼；依角色訓練則讓員工知道自己要遵守的規則。",
+      "optionRationales": {
+        "A": "正確。標準可以要求各產品告知使用 AI、用途與限制。",
+        "B": "回答品質提高，客戶仍不知道對方是 AI，員工也沒有得到指引。",
+        "C": "正確。訓練讓員工知道資料規定，紀錄也能供稽核查核。",
+        "D": "更久的紀錄有助於調查，但沒有補上告知與訓練。",
+        "E": "公開內容要依對象決定，原始檔案可能含有機密，也未必讓客戶看懂。"
+      },
+      "commonTrap": "用技術升級或更多紀錄，去處理制度與知識上的缺口。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "治理流程",
+    "sources": [
+      {
+        "title": "RAIGT01-BP01 Develop a transparency strategy",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp01.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "RAIGT01-BP03 Create a plan for publishing and updating documentation",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp03.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "NIST AI RMF Core",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "透明度標準",
+      "團隊訓練"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

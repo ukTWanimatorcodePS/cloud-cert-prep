@@ -1,0 +1,903 @@
+[
+  {
+    "id": "original-F11-0001",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪一項正確描述人工智慧（AI）、機器學習、深度學習與生成式 AI 的範圍關係？",
+    "options": [
+      {
+        "id": "A",
+        "text": "機器學習的範圍最大，往內依序是 AI、深度學習，最內層是生成式 AI"
+      },
+      {
+        "id": "B",
+        "text": "AI 的範圍最大，往內依序是機器學習、深度學習，生成式 AI 以深度學習為基礎"
+      },
+      {
+        "id": "C",
+        "text": "深度學習和機器學習互不重疊，兩者分別發展出生成式 AI 與預測型 AI 這兩種應用"
+      },
+      {
+        "id": "D",
+        "text": "生成式 AI 的範圍最大，往內依序是機器學習、深度學習，最內層是 AI"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "AI 是總稱，機器學習是其中一個分支，深度學習又是機器學習的一種，生成式 AI 建立在深度學習上。",
+      "correctRationale": "AI 泛指讓機器完成需要人類智慧的工作；機器學習是 AI 的分支，從資料找規律；深度學習是使用多層神經網路的機器學習；現代的生成式 AI 以深度學習為基礎。",
+      "optionRationales": {
+        "A": "機器學習是 AI 的分支，不是包住 AI 的外層。",
+        "B": "正確。由大到小是 AI、機器學習、深度學習，生成式 AI 以深度學習為基礎。",
+        "C": "深度學習就是機器學習的一種，兩者不是分開的領域。",
+        "D": "生成式 AI 是較內層、專門產生新內容的一類，不是總稱。"
+      },
+      "commonTrap": "日常對話常把 AI 和機器學習當同義詞，考試要分清楚誰包住誰。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "AI 家族的關係",
+    "sources": [
+      {
+        "title": "What is Artificial Intelligence (AI)? - AWS",
+        "url": "https://aws.amazon.com/what-is/artificial-intelligence/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Deep Learning vs Machine Learning - AWS",
+        "url": "https://aws.amazon.com/compare/the-difference-between-machine-learning-and-deep-learning/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AI 家族"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0002",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "資料科學家用三年的銷售紀錄執行一套學習方法，最後得到一個成品：輸入明天的天氣與促銷資訊，就能算出預估銷量。這個成品稱為什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "演算法"
+      },
+      {
+        "id": "B",
+        "text": "特徵"
+      },
+      {
+        "id": "C",
+        "text": "模型"
+      },
+      {
+        "id": "D",
+        "text": "標籤"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "用資料訓練後、可以拿來預測的成品是模型。",
+      "correctRationale": "演算法是從資料學習的方法，套用在資料上完成訓練後，得到的就是模型，可以對新資料做推論。",
+      "optionRationales": {
+        "A": "演算法是學習的方法，要用資料訓練後才會得到能預測的成品。",
+        "B": "特徵是輸入模型的資訊，在這裡是天氣與促銷。",
+        "C": "正確。訓練的產出就是模型，輸入新資料就能得到預測。",
+        "D": "標籤是訓練時的正確答案，在這裡是過去的實際銷量。"
+      },
+      "commonTrap": "演算法像食譜，模型像照著食譜做出來的成品，兩者容易混用。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "模型、演算法、訓練與推論",
+    "sources": [
+      {
+        "title": "Supervised vs Unsupervised Learning - AWS",
+        "url": "https://aws.amazon.com/compare/the-difference-between-machine-learning-supervised-and-unsupervised/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Machine Learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/machine-learning/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "模型",
+      "演算法"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0003",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一個瑕疵檢測模型在訓練照片上的準確率是 99%，拿產線剛拍的新照片測試卻只有 68%。這最可能是什麼狀況，應該先朝哪個方向改善？",
+    "options": [
+      {
+        "id": "A",
+        "text": "過度擬合；加入更多樣的訓練照片，並簡化模型"
+      },
+      {
+        "id": "B",
+        "text": "低度擬合；改用更有彈性的模型，並增加有用的特徵"
+      },
+      {
+        "id": "C",
+        "text": "過度擬合；用同一批照片多訓練幾輪，拉高訓練準確率"
+      },
+      {
+        "id": "D",
+        "text": "低度擬合；減少訓練照片的數量，避免模型學到太多細節"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "訓練資料表現好、新資料表現差，是過度擬合。",
+      "correctRationale": "模型把訓練照片的細節背了起來，無法套用到新照片。增加資料的多樣性、降低模型的複雜度，都能幫助模型學到真正的規律。",
+      "optionRationales": {
+        "A": "正確。兩邊表現落差大是過度擬合，多樣的資料與較簡單的模型有助於改善。",
+        "B": "低度擬合是連訓練資料都表現不好，和 99% 的結果不符。",
+        "C": "狀況判斷對了，但用同一批照片繼續訓練，會讓模型背得更牢，落差更大。",
+        "D": "訓練準確率高達 99%，不是低度擬合；減少資料也會讓模型更難學到規律。"
+      },
+      "commonTrap": "看到 99% 就以為模型很好。判斷擬合要同時看訓練資料與沒看過的資料。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "模型的擬合程度",
+    "sources": [
+      {
+        "title": "Model Fit: Underfitting vs. Overfitting - Amazon Machine Learning",
+        "url": "https://docs.aws.amazon.com/machine-learning/latest/dg/model-fit-underfitting-vs-overfitting.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Overfitting? - AWS",
+        "url": "https://aws.amazon.com/what-is/overfitting/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "過度擬合"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0004",
+    "domain": "F1",
+    "task": "F11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "和一問一答的聊天機器人相比，下列哪兩項最能說明代理式 AI（agentic AI）系統的特徵？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "依照目標自行規劃步驟，並根據中途結果調整做法"
+      },
+      {
+        "id": "B",
+        "text": "回答時附上參考資料，因此內容不會出現錯誤"
+      },
+      {
+        "id": "C",
+        "text": "呼叫外部工具或系統，實際完成查詢、訂位等動作"
+      },
+      {
+        "id": "D",
+        "text": "每完成一個步驟就停下來，等使用者指示下一步"
+      },
+      {
+        "id": "E",
+        "text": "改用參數更多的語言模型，因此不需要背景資訊"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "代理式 AI 的重點是朝目標自主規劃，並使用工具採取行動。",
+      "correctRationale": "代理式 AI 能在較少人為介入下朝既定目標行動：拆解步驟、呼叫工具或系統、觀察結果再調整，而不只是產生一段回答。",
+      "optionRationales": {
+        "A": "正確。自主規劃並依情況調整，是代理式 AI 的核心特徵。",
+        "B": "附上來源有助於查證，但不能避免錯誤，也不是代理式 AI 的定義。",
+        "C": "正確。透過工具與外部系統互動，才能真正完成任務。",
+        "D": "這描述的是逐步聽令的流程；代理式 AI 不需要人下達每一步指令。",
+        "E": "模型大小和是否為代理式系統無關，代理仍需要足夠的背景資訊。"
+      },
+      "commonTrap": "把「回答得很好」當成代理式 AI。關鍵是能不能自己規劃並採取行動。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "AI 家族的關係",
+    "sources": [
+      {
+        "title": "What is Agentic AI? - AWS",
+        "url": "https://aws.amazon.com/what-is/agentic-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "代理式 AI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0005",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一間小型旅行社用 Amazon SageMaker AI 部署了一個小型的行程分類模型。白天偶爾有幾十筆請求，晚上常常好幾小時沒有流量。團隊不想挑選執行個體或設定擴展規則，也能接受閒置後的第一次呼叫比較慢。哪一種推論方式最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "即時推論（Real-Time Inference）"
+      },
+      {
+        "id": "B",
+        "text": "批次轉換（Batch Transform）"
+      },
+      {
+        "id": "C",
+        "text": "非同步推論（Asynchronous Inference）"
+      },
+      {
+        "id": "D",
+        "text": "無伺服器推論（Serverless Inference）"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "流量時有時無、不想管理主機、能接受冷啟動，適合無伺服器推論。",
+      "correctRationale": "無伺服器推論由 SageMaker AI 管理底層資源，依流量自動擴縮，沒有請求時縮到零，只為實際用量付費。代價是閒置後可能遇到冷啟動。",
+      "optionRationales": {
+        "A": "即時推論適合持續的流量與穩定的低延遲，需要選擇執行個體，深夜閒置時也不划算。",
+        "B": "批次轉換用來離線處理整份資料集，不適合零星進來、需要回應的請求。",
+        "C": "非同步推論適合單筆很大或處理很久的請求，這裡的模型小、請求也小。",
+        "D": "正確。符合流量不固定、不管主機、可接受冷啟動這三個條件。"
+      },
+      "commonTrap": "看到「白天有人使用」就選即時推論，忽略了流量零星與不想管理主機的條件。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "推論方式",
+    "sources": [
+      {
+        "title": "Deploy models with Amazon SageMaker Serverless Inference",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推論方式"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0006",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "醫院用 Amazon SageMaker AI 上的模型分析 3D 掃描檔。每個檔案約 600 MB，分析一個要 20 分鐘，檔案隨時可能送來。醫師不必在線上等，收到完成通知後再看結果即可。哪一種推論方式最適合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "即時推論（Real-Time Inference）"
+      },
+      {
+        "id": "B",
+        "text": "非同步推論（Asynchronous Inference）"
+      },
+      {
+        "id": "C",
+        "text": "無伺服器推論（Serverless Inference）"
+      },
+      {
+        "id": "D",
+        "text": "批次轉換（Batch Transform）"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "單筆資料很大、處理時間長、可以稍後取結果，適合非同步推論。",
+      "correctRationale": "非同步推論會把請求排進佇列，支援最大 1 GB 的資料與最長 1 小時的處理時間，完成後把結果放到 Amazon S3，並可選擇發送通知。",
+      "optionRationales": {
+        "A": "即時推論的單筆資料上限是 25 MB、處理時間 60 秒，容不下這種檔案。",
+        "B": "正確。大檔案、長時間處理、完成後再通知，正是非同步推論的用途。",
+        "C": "無伺服器推論的單筆資料上限更小，只有 4 MB，處理時間也限制在 60 秒。",
+        "D": "批次轉換適合一次處理已經備齊的整份資料；這裡是檔案陸續送來、各自處理。"
+      },
+      "commonTrap": "非同步和批次都不必馬上拿到結果。差別在請求是陸續進來，還是資料已經備齊。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "推論方式",
+    "sources": [
+      {
+        "title": "Asynchronous inference - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推論方式"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0007",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "電信公司每天凌晨要替 300 萬名客戶各算一次流失風險分數，早上 8 點前寫回資料表供行銷使用，白天沒有其他程式會呼叫這個模型。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "維持一個整天運作的即時端點，逐筆送出 300 萬個請求"
+      },
+      {
+        "id": "B",
+        "text": "建立無伺服器端點，等客戶登入時再各自計算分數"
+      },
+      {
+        "id": "C",
+        "text": "排程執行批次推論，一次處理整份客戶資料"
+      },
+      {
+        "id": "D",
+        "text": "建立非同步端點，把每位客戶存成大型檔案再排隊"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "資料已備齊、沒有人在等結果，用批次推論最合適。",
+      "correctRationale": "批次推論可一次處理大量資料，不需要持續開著的端點，工作完成後就釋放運算資源，適合每晚的離線計分。",
+      "optionRationales": {
+        "A": "白天沒有流量，整天開著端點會浪費費用。",
+        "B": "行銷要在早上 8 點前拿到全部客戶的分數，等客戶登入才計算來不及。",
+        "C": "正確。整份資料已備妥，又是離線工作，正是批次推論的用途。",
+        "D": "非同步推論是為單筆很大或處理很久的請求設計，把小筆資料改存成大檔案沒有好處。"
+      },
+      "commonTrap": "以為模型上線就要有端點。離線處理整份資料不需要端點。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "推論方式",
+    "sources": [
+      {
+        "title": "Batch transform for inference with Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推論方式"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0008",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "要訓練一個判斷「這封信是不是垃圾信」的監督式學習模型，下列哪一份資料可以直接當作有標籤的訓練資料？",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 萬封信件的全文，已依寄送時間由新到舊排序"
+      },
+      {
+        "id": "B",
+        "text": "10 萬封信件的全文，已去除重複並統一編碼格式"
+      },
+      {
+        "id": "C",
+        "text": "10 萬封信件的全文，附上寄件者、主旨、寄送時間與附件大小"
+      },
+      {
+        "id": "D",
+        "text": "10 萬封信件的全文，每封都由人員註記「垃圾」或「正常」"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "標籤就是要預測的正確答案，這裡是「垃圾」或「正常」。",
+      "correctRationale": "監督式學習要對照正確答案來學。模型要判斷是不是垃圾信，所以每封信都需要有「垃圾」或「正常」的註記。",
+      "optionRationales": {
+        "A": "排序只改變順序，沒有告訴模型哪些是垃圾信。",
+        "B": "清理資料能提升品質，但沒有加上正確答案。",
+        "C": "寄件者、主旨、時間都是特徵，不是「是不是垃圾信」的答案。",
+        "D": "正確。每筆資料都附上要預測的答案，就是有標籤資料。"
+      },
+      "commonTrap": "把附加的欄位當成標籤。標籤指的是模型要預測的那個答案。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "資料的類型",
+    "sources": [
+      {
+        "title": "What is Data Labeling? - AWS",
+        "url": "https://aws.amazon.com/what-is/data-labeling/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Supervised vs Unsupervised Learning - AWS",
+        "url": "https://aws.amazon.com/compare/the-difference-between-machine-learning-supervised-and-unsupervised/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料類型",
+      "標籤"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0009",
+    "domain": "F1",
+    "task": "F11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家電商正在盤點手上的資料。下列哪兩項屬於非結構化資料？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "客服中心的通話錄音檔"
+      },
+      {
+        "id": "B",
+        "text": "記錄訂單編號、金額與日期的資料表"
+      },
+      {
+        "id": "C",
+        "text": "存放會員姓名、電話與等級的關聯式資料庫"
+      },
+      {
+        "id": "D",
+        "text": "顧客上傳的商品開箱照片"
+      },
+      {
+        "id": "E",
+        "text": "每列一項商品、每欄一個屬性的庫存試算表"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "錄音與照片沒有固定欄位，屬於非結構化資料。",
+      "correctRationale": "結構化資料有預先定義的欄位，能整齊放進表格；錄音、照片、影片與長篇文件沒有固定欄位，屬於非結構化資料，通常要先處理才能分析。",
+      "optionRationales": {
+        "A": "正確。聲音檔沒有固定欄位，屬於非結構化資料。",
+        "B": "每筆訂單都有固定欄位，屬於結構化資料。",
+        "C": "關聯式資料庫的資料有明確欄位，屬於結構化資料。",
+        "D": "正確。圖片沒有固定欄位，屬於非結構化資料。",
+        "E": "一列一筆、一欄一個屬性，是典型的表格資料，屬於結構化資料。"
+      },
+      "commonTrap": "判斷的重點是有沒有固定欄位，不是資料存放在哪裡。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "資料的類型",
+    "sources": [
+      {
+        "title": "Structured Data vs Unstructured Data - AWS",
+        "url": "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料類型"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0010",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "工程師讓倉儲機器人在模擬環境中反覆嘗試路線，提早送達就加分，碰撞就扣分。沒有人提供標準路線，機器人從得分慢慢找出好的走法。這是哪一種學習方式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "強化學習"
+      },
+      {
+        "id": "B",
+        "text": "監督式學習"
+      },
+      {
+        "id": "C",
+        "text": "非監督式學習"
+      },
+      {
+        "id": "D",
+        "text": "半監督式學習"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "透過試錯與獎勵學習行為，是強化學習。",
+      "correctRationale": "強化學習讓代理在環境中採取行動，依得到的獎勵或懲罰調整策略，目標是讓長期累積的獎勵最高。",
+      "optionRationales": {
+        "A": "正確。加分與扣分就是獎勵訊號，機器人靠試錯學會策略。",
+        "B": "監督式學習需要每筆資料都附上正確答案，這裡沒有標準路線。",
+        "C": "非監督式學習是從無標籤資料找出結構，例如分群，不靠獎勵來決定行動。",
+        "D": "半監督式學習混用少量有標籤與大量無標籤資料，和加分扣分無關。"
+      },
+      "commonTrap": "看到「沒有標準答案」就選非監督式。有獎勵訊號、會採取行動，就是強化學習。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "學習方式",
+    "sources": [
+      {
+        "title": "Types of Algorithms - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Reinforcement Learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/reinforcement-learning/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "學習方式"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0011",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一個語音辨識模型的訓練錄音有九成來自年輕人，上線後對長者的辨識錯誤率明顯較高。下列哪一項說法最恰當？",
+    "options": [
+      {
+        "id": "A",
+        "text": "這是過度擬合：模型連訓練錄音都辨識不好"
+      },
+      {
+        "id": "B",
+        "text": "這是偏差：訓練資料在群體之間不平衡，反映到預測結果"
+      },
+      {
+        "id": "C",
+        "text": "這是推論延遲：長者語速較慢，模型來不及處理整段錄音內容"
+      },
+      {
+        "id": "D",
+        "text": "這符合公平：每位使用者都由同一個模型處理"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "訓練資料偏向某個群體，讓模型對其他群體表現較差，這是偏差。",
+      "correctRationale": "偏差是訓練資料或模型預測在不同群體之間的不平衡。長者的錄音太少，模型沒有學到足夠的長者語音，錯誤率就偏高。",
+      "optionRationales": {
+        "A": "題幹沒有提到訓練錄音的表現；連訓練資料都不好是低度擬合，不是過度擬合。",
+        "B": "正確。資料組成不平衡，造成不同年齡層的表現差距。",
+        "C": "延遲是回應快慢的問題，和辨識錯誤率在群體間的差距無關。",
+        "D": "用同一個模型不代表公平。公平要看不同群體實際受到的影響。"
+      },
+      "commonTrap": "以為大家都用同一套模型就是公平。要看各群體得到的結果有沒有落差。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "偏差與公平",
+    "sources": [
+      {
+        "title": "Pre-training Data Bias - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Responsible AI - AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "偏差",
+      "公平"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0012",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪一項最能說明深度學習和傳統機器學習的差別？",
+    "options": [
+      {
+        "id": "A",
+        "text": "深度學習不需要訓練資料，直接依工程師寫好的規則判斷"
+      },
+      {
+        "id": "B",
+        "text": "深度學習專門處理表格資料，傳統機器學習專門處理圖片"
+      },
+      {
+        "id": "C",
+        "text": "深度學習不屬於機器學習，兩者的訓練方式沒有共通點"
+      },
+      {
+        "id": "D",
+        "text": "深度學習使用多層神經網路，擅長處理圖片與語音等資料"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "深度學習是使用多層神經網路的機器學習，擅長複雜的非結構化資料。",
+      "correctRationale": "深度學習是機器學習的一種，透過多層神經網路逐層處理資料，適合圖片、語音、文字這類非結構化資料，通常也需要大量資料與運算資源。",
+      "optionRationales": {
+        "A": "深度學習一樣要用資料訓練，而且通常需要更多資料。",
+        "B": "說反了。傳統機器學習常用在表格資料，深度學習擅長圖片、語音等非結構化資料。",
+        "C": "深度學習就是機器學習的一種。",
+        "D": "正確。多層神經網路是深度學習的特徵，適合複雜的非結構化資料。"
+      },
+      "commonTrap": "以為深度學習比較先進，就適合每一種問題。表格資料用傳統機器學習常常就足夠。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "神經網路與常見應用領域",
+    "sources": [
+      {
+        "title": "Deep Learning vs Machine Learning - AWS",
+        "url": "https://aws.amazon.com/compare/the-difference-between-machine-learning-and-deep-learning/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is a Neural Network? - AWS",
+        "url": "https://aws.amazon.com/what-is/neural-network/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "深度學習",
+      "神經網路"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0013",
+    "domain": "F1",
+    "task": "F11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "物業公司想預測大樓下週每小時的用電量，以便安排備用電力。訓練預測模型時，最應該先準備哪一份資料？",
+    "options": [
+      {
+        "id": "A",
+        "text": "兩年來拍攝的大樓外觀與機房照片，依樓層分類整理"
+      },
+      {
+        "id": "B",
+        "text": "大樓 800 位住戶的姓名、坪數與車位號碼"
+      },
+      {
+        "id": "C",
+        "text": "大樓過去兩年每小時的用電紀錄，依時間排列"
+      },
+      {
+        "id": "D",
+        "text": "住戶滿意度調查中，與冷氣和照明有關的文字意見"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "預測未來的數值變化，要用依時間記錄的時間序列資料。",
+      "correctRationale": "時間序列資料依時間順序記錄，能看出每日、每週與季節的變化規律，適合用來預測未來的用電量。",
+      "optionRationales": {
+        "A": "照片是非結構化的圖片資料，看不出用電量隨時間的變化。",
+        "B": "住戶名冊是表格資料，沒有用電量，也沒有時間上的變化。",
+        "C": "正確。每小時的歷史用電紀錄就是時間序列資料，直接對應要預測的目標。",
+        "D": "文字意見能了解感受，但無法提供每小時的用電數值。"
+      },
+      "commonTrap": "資料再多，沒有包含要預測的數值與時間順序，也無法用來做這種預測。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "資料的類型",
+    "sources": [
+      {
+        "title": "AIF-C01 考試指南：Content Domain 1",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Built-in algorithms and pretrained models in Amazon SageMaker",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "時間序列"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F11-0014",
+    "domain": "F1",
+    "task": "F11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於模型的訓練與推論，下列哪三項敘述正確？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "訓練是用資料反覆調整模型參數的過程"
+      },
+      {
+        "id": "B",
+        "text": "模型上線後，每次推論都會重新訓練並更新參數"
+      },
+      {
+        "id": "C",
+        "text": "推論是把新資料交給訓練好的模型，取得預測或生成結果"
+      },
+      {
+        "id": "D",
+        "text": "演算法是訓練後的成品，模型則是訓練時使用的方法"
+      },
+      {
+        "id": "E",
+        "text": "推論可以依需求採用即時或批次等不同方式"
+      },
+      {
+        "id": "F",
+        "text": "送去推論的新資料，要先由人標好正確答案"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "訓練會調整參數；推論是拿訓練好的模型處理新資料，可用不同方式執行。",
+      "correctRationale": "訓練階段用資料調整參數，得到模型；推論階段使用模型處理沒看過的資料，並可依流量與等待時間選擇即時、批次等方式。",
+      "optionRationales": {
+        "A": "正確。訓練的目的就是調整參數，讓預測更接近正確答案。",
+        "B": "一般的推論只是使用模型，不會更新參數；要更新模型得另外重新訓練。",
+        "C": "正確。這就是推論的定義。",
+        "D": "兩者說反了：演算法是方法，模型是訓練後的成品。",
+        "E": "正確。推論方式要依流量、資料大小與等待時間決定。",
+        "F": "推論就是要讓模型給出答案，不需要先標好。"
+      },
+      "commonTrap": "以為使用者每問一次，模型就會學到新東西。推論和訓練是兩個分開的階段。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "模型、演算法、訓練與推論",
+    "sources": [
+      {
+        "title": "What is Machine Learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/machine-learning/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "訓練",
+      "推論"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

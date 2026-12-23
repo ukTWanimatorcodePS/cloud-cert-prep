@@ -1,0 +1,654 @@
+[
+  {
+    "id": "original-S34-0001",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個網站把訂單與會員功能拆成兩個服務。使用者都連到同一個網域，/orders 開頭的請求要送到訂單服務，/members 開頭的請求要送到會員服務。應使用哪一種負載平衡器？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Load Balancer"
+      },
+      {
+        "id": "B",
+        "text": "Application Load Balancer"
+      },
+      {
+        "id": "C",
+        "text": "Gateway Load Balancer"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Route 53 延遲路由"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要依網址路徑分流 HTTP 請求，使用 Application Load Balancer。",
+      "correctRationale": "路徑屬於 HTTP 請求的內容，要能讀懂第 7 層的負載平衡器才能判斷。Application Load Balancer 的規則可以比對路徑，再送到對應的服務。",
+      "optionRationales": {
+        "A": "Network Load Balancer 在第 4 層運作，看不到網址路徑，無法依路徑分流。",
+        "B": "正確。它在第 7 層運作，可以依網址路徑把請求送到不同的目標群組。",
+        "C": "Gateway Load Balancer 用來讓流量經過防火牆等虛擬設備，不處理網址路徑。",
+        "D": "DNS 只能依網域名稱回覆位址，看不到請求的路徑。"
+      },
+      "commonTrap": "以為任何負載平衡器都能依網址分流。第 4 層只看得到協定、IP 與連接埠。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "負載平衡：依協定與流量選擇",
+    "sources": [
+      {
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Application Load Balancer"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0002",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一款即時對戰遊戲使用自訂的 UDP 協定，在東京、法蘭克福、維吉尼亞各有一組 Network Load Balancer。各國玩家的延遲忽高忽低，部分網咖還要求把遊戲入口的固定 IP 加入白名單。應採取哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在前面加上 Amazon CloudFront，把遊戲封包快取在各地節點"
+      },
+      {
+        "id": "B",
+        "text": "用 Amazon Route 53 延遲路由，把玩家導向延遲最低的區域"
+      },
+      {
+        "id": "C",
+        "text": "在三個區域改用 Application Load Balancer，並開啟跨區域分流"
+      },
+      {
+        "id": "D",
+        "text": "建立 AWS Global Accelerator，把三組負載平衡器設為端點"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "全球 UDP 應用要穩定路徑與固定 IP，選 AWS Global Accelerator。",
+      "correctRationale": "Global Accelerator 支援 TCP 與 UDP，並以固定的任播 IP 作為入口。流量提早進入 AWS 全球網路，減少網際網路路徑造成的延遲變動。",
+      "optionRationales": {
+        "A": "CloudFront 用於 HTTP 內容，不能代理自訂的 UDP 遊戲協定，即時封包也無法快取。",
+        "B": "它能選出較近的區域，但流量仍走一般網際網路，也沒有提供單一的固定 IP 入口。",
+        "C": "Application Load Balancer 處理 HTTP 與 HTTPS，不支援自訂 UDP 協定，也不能跨區域分流。",
+        "D": "正確。它提供固定 IP，讓 UDP 流量從附近節點進入 AWS 網路，再送到合適的區域。"
+      },
+      "commonTrap": "看到「全球加速」就選 CloudFront。先確認協定是否為 HTTP，以及內容能不能快取。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "邊緣網路：CloudFront 與 Global Accelerator",
+    "sources": [
+      {
+        "title": "What is AWS Global Accelerator?",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Global Accelerator FAQs",
+        "url": "https://aws.amazon.com/global-accelerator/faqs/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Global Accelerator",
+      "UDP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0003",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家製造商每天全天候從機房傳送資料到 AWS，平均需要 6 Gbps，尖峰 8 Gbps。生產系統同時查詢 VPC 內的資料庫，要求延遲穩定。專案在一年後上線，有充足時間申請與施工。最符合效能需求的連線方式是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "申請 10 Gbps AWS Direct Connect"
+      },
+      {
+        "id": "B",
+        "text": "建立 AWS Site-to-Site VPN，接到虛擬私有閘道"
+      },
+      {
+        "id": "C",
+        "text": "在機房與 AWS 之間設定 AWS Client VPN 端點"
+      },
+      {
+        "id": "D",
+        "text": "使用加速 VPN，讓單一通道從最近的節點進入 AWS"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "大量持續傳輸又要求延遲穩定，選 AWS Direct Connect。",
+      "correctRationale": "Direct Connect 專用連線提供 1、10、100、400 Gbps 等速度。10 Gbps 可以容納尖峰需求，專用線路也避開網際網路壅塞造成的延遲變動。",
+      "optionRationales": {
+        "A": "正確。專用線路不經過網際網路，頻寬足以涵蓋 8 Gbps 的尖峰，延遲也較穩定。",
+        "B": "單一標準通道最高約 1.25 Gbps，而且流量經過網際網路，延遲會變動。",
+        "C": "Client VPN 讓個人裝置遠端連入 VPC，不適合機房之間持續的大量傳輸。",
+        "D": "加速 VPN 可改善路徑，但單一通道的頻寬仍不到 8 Gbps，第一段也還是走網際網路。"
+      },
+      "commonTrap": "以為 VPN 加速後就能取代專線。加速改善的是路徑，不會消除通道的頻寬上限。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "連接地端：Site-to-Site VPN 與 Direct Connect",
+    "sources": [
+      {
+        "title": "What is Direct Connect?",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Dedicated Direct Connect connections",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Site-to-Site VPN quotas",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Direct Connect",
+      "混合式網路"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0004",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司目前有 12 個 VPC，兩年內會增加到 50 個，都在同一個區域。大多數 VPC 需要互相連線，也都要透過同一組地端連線存取機房。各 VPC 的 CIDR 沒有重疊。哪一種架構最容易擴展？",
+    "options": [
+      {
+        "id": "A",
+        "text": "為每一對 VPC 建立對等互連，再從各 VPC 分別連到機房"
+      },
+      {
+        "id": "B",
+        "text": "選一個 VPC 當中心，其他 VPC 都只和它建立對等互連"
+      },
+      {
+        "id": "C",
+        "text": "建立 AWS Transit Gateway，連接所有 VPC 與地端連線"
+      },
+      {
+        "id": "D",
+        "text": "為每個 VPC 建立介面端點，經由 AWS PrivateLink 互通"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "VPC 數量多且持續增加，又要共用地端連線，用 AWS Transit Gateway。",
+      "correctRationale": "Transit Gateway 採中心輻射架構，新增 VPC 時只多一個連接，不必和既有的每個 VPC 逐一設定，地端連線也能集中共用。",
+      "optionRationales": {
+        "A": "50 個 VPC 全部互通需要上千條對等互連，每次新增 VPC 都要改很多路由。",
+        "B": "對等互連不可遞移，其他 VPC 之間不能經由中心 VPC 互通，也不能經由它連到機房。",
+        "C": "正確。每個 VPC 只要連接一次，就能透過中心的路由表互通並存取機房。",
+        "D": "PrivateLink 用來開放個別服務，不適合讓數十個 VPC 的網路普遍互通。"
+      },
+      "commonTrap": "以為用一個中心 VPC 做對等互連就能轉送流量。對等互連不支援遞移。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "連接多個 VPC：對等互連與 Transit Gateway",
+    "sources": [
+      {
+        "title": "What is AWS Transit Gateway?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "How VPC peering connections work",
+        "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Transit Gateway",
+      "VPC 對等互連"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0005",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個 VPC 使用 10.20.0.0/24，位址已全部分配給子網路。容器服務自動擴展時，新任務因為拿不到 IP 位址而啟動失敗。團隊不想搬移現有資源。最合適的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接把 VPC 現有的 CIDR 區塊從 /24 改成 /16"
+      },
+      {
+        "id": "B",
+        "text": "為 VPC 加入不重疊的次要 CIDR，並建立新子網路"
+      },
+      {
+        "id": "C",
+        "text": "在現有子網路加入 NAT 閘道，讓任務共用一個 IP"
+      },
+      {
+        "id": "D",
+        "text": "把容器改放在同一個可用區域，減少位址的使用量"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "VPC 位址用完時，可以加入次要 CIDR 區塊並建立新子網路。",
+      "correctRationale": "問題是私有 IP 位址不足。加入不重疊的次要區塊能擴充可用位址，VPC 內部路由會自動涵蓋新區塊，也不必搬移原有資源。",
+      "optionRationales": {
+        "A": "既有 CIDR 區塊的大小不能更改，只能另外加入新的區塊。",
+        "B": "正確。VPC 可以加入額外的 IPv4 區塊，再把新的容器任務放到新子網路，現有資源不受影響。",
+        "C": "NAT 閘道讓任務對外時共用位址，但每個任務在 VPC 內仍需要自己的私有 IP。",
+        "D": "每個任務使用的位址數量不變，集中在一個可用區域也會降低可用性。"
+      },
+      "commonTrap": "以為 VPC 的位址範圍一旦建立就無法擴充。原區塊不能放大，但可以再加新的區塊。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "Amazon VPC：先規劃地址空間",
+    "sources": [
+      {
+        "title": "VPC CIDR blocks",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "CIDR",
+      "子網路"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0006",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一個 HTTP API 放在 Application Load Balancer 後方，使用預設的輪詢方式，沒有啟用黏性工作階段。多數請求 20 毫秒完成，少數報表請求要 30 秒。監控顯示各主機收到的請求數相近，但有幾台累積了許多報表，CPU 滿載，其他主機卻很閒。最直接的改善是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "啟用黏性工作階段，讓使用者固定連到同一台主機"
+      },
+      {
+        "id": "B",
+        "text": "改用 Network Load Balancer，以處理更多的請求"
+      },
+      {
+        "id": "C",
+        "text": "在負載平衡器前加入 CloudFront，縮短網路延遲"
+      },
+      {
+        "id": "D",
+        "text": "改用最少未完成請求演算法，避開忙碌的主機"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "請求處理時間差很多時，用最少未完成請求演算法。",
+      "correctRationale": "輪詢只讓每台收到差不多的次數，不考慮每個請求的輕重。最少未完成請求演算法會看各主機還有多少請求在處理，避免繼續把工作送給積壓的主機。",
+      "optionRationales": {
+        "A": "固定使用者與主機會讓負載更難分散，常跑報表的使用者會一直壓在同一台。",
+        "B": "問題不是請求總量。Network Load Balancer 依連線分配，也不知道每個 HTTP 請求還要多久。",
+        "C": "瓶頸在主機負載不均，縮短使用者到入口的距離不會改變分配方式。",
+        "D": "正確。新請求會送到處理中請求最少的主機，適合請求輕重差很多的情況。"
+      },
+      "commonTrap": "看到請求數平均，就以為負載也平均。每個請求的成本可能差很多。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "負載平衡：依協定與流量選擇",
+    "sources": [
+      {
+        "title": "Edit target group attributes for your Application Load Balancer",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Application Load Balancer",
+      "路由演算法"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0007",
+    "domain": "S3",
+    "task": "S34",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家線上課程網站把影片放在單一區域的來源伺服器，學生遍布全球。新課上架時，各地學生在幾分鐘內觀看同一批影片，來源伺服器收到大量重複請求而變慢，遠地學生的下載也很慢。應採取哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立 Amazon CloudFront 分佈，由各地節點快取影片"
+      },
+      {
+        "id": "B",
+        "text": "把來源伺服器的執行個體換成更大的類型"
+      },
+      {
+        "id": "C",
+        "text": "啟用 CloudFront Origin Shield，集中向來源取檔"
+      },
+      {
+        "id": "D",
+        "text": "建立 AWS Global Accelerator，指向來源伺服器"
+      },
+      {
+        "id": "E",
+        "text": "用 Route 53 延遲路由指向來源伺服器"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "全球重複讀取相同影片，用 CloudFront 快取，再以 Origin Shield 減輕來源負擔。",
+      "correctRationale": "CloudFront 讓內容靠近學生。不同節點第一次遇到新影片時，仍可能同時向來源要檔案，Origin Shield 會把這些請求集中並合併。",
+      "optionRationales": {
+        "A": "正確。學生從附近節點取得影片，縮短距離，也減少來源伺服器重複回應的次數。",
+        "B": "加大主機能多承受一些請求，但遠地學生的距離沒有改變，重複請求也沒有減少。",
+        "C": "正確。它在來源前多一層集中快取，把各地對同一影片的請求合併，降低來源負擔。",
+        "D": "它能改善傳輸路徑，但不快取內容，每一次觀看仍會打到來源伺服器。",
+        "E": "來源只有一個區域，延遲路由沒有其他區域可以選擇。"
+      },
+      "commonTrap": "把 Global Accelerator 當成會快取的服務。它改善路徑，但不會減少來源的請求數。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "邊緣網路：CloudFront 與 Global Accelerator",
+    "sources": [
+      {
+        "title": "What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Use Amazon CloudFront Origin Shield",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon CloudFront",
+      "Origin Shield"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0008",
+    "domain": "S3",
+    "task": "S34",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家公司用一條 AWS Site-to-Site VPN 連線把機房接到單一 VPC，使用虛擬私有閘道與標準通道，流量已達單一通道上限。公司需要在短期內把總頻寬提高到約 4 Gbps，並且繼續使用 VPN。機房設備支援 BGP 動態路由，流量由許多獨立連線組成。應採取哪兩種做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "在虛擬私有閘道上啟用 Origin Shield"
+      },
+      {
+        "id": "B",
+        "text": "建立 AWS Transit Gateway，將 VPN 接到它"
+      },
+      {
+        "id": "C",
+        "text": "將 VPN 改成靜態路由，固定使用同一條通道"
+      },
+      {
+        "id": "D",
+        "text": "建立多條 VPN 連線，以動態路由和 ECMP 分流"
+      },
+      {
+        "id": "E",
+        "text": "為 VPC 再加入一個次要 CIDR 區塊"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "要讓多條 VPN 通道一起提供頻寬，使用 Transit Gateway、動態路由與 ECMP。",
+      "correctRationale": "單一標準通道最高約 1.25 Gbps。把多條 VPN 連線接到 Transit Gateway，再用 ECMP 分散許多獨立連線，就能取得更高的總頻寬。",
+      "optionRationales": {
+        "A": "Origin Shield 是 CloudFront 的快取功能，和 VPN 通道的頻寬無關。",
+        "B": "正確。Transit Gateway 上的 VPN 連線可以使用 ECMP，把多條通道的頻寬合併。",
+        "C": "ECMP 需要動態路由。固定用一條通道，頻寬仍受單一通道的上限限制。",
+        "D": "正確。流量可以同時分散到多條通道，總頻寬隨通道數增加。",
+        "E": "次要 CIDR 增加的是 IP 位址數量，不會增加 VPN 的頻寬。"
+      },
+      "commonTrap": "以為在虛擬私有閘道多接幾條 VPN 就會自動加總頻寬。合併通道需要支援 ECMP 的 Transit Gateway。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "連接地端：Site-to-Site VPN 與 Direct Connect",
+    "sources": [
+      {
+        "title": "AWS Site-to-Site VPN quotas",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Transit Gateway Quotas",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-quotas.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Site-to-Site VPN",
+      "ECMP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0009",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家軟體公司提供報價 API，部署在自己的 VPC。300 家客戶要從各自的 VPC 以私有 IP 呼叫它，客戶數還會增加。許多客戶都使用 10.0.0.0/16，和軟體公司的網段重疊；雙方只需要這個 API，不需要網路互通。應如何設計？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 AWS PrivateLink 把 API 開放為端點服務"
+      },
+      {
+        "id": "B",
+        "text": "與每家客戶的 VPC 建立對等互連並設定路由"
+      },
+      {
+        "id": "C",
+        "text": "建立 AWS Transit Gateway，接上全部客戶的 VPC"
+      },
+      {
+        "id": "D",
+        "text": "為每家客戶建立一條 AWS Site-to-Site VPN 連線"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要把單一服務提供給大量、網段重疊的 VPC，使用 AWS PrivateLink。",
+      "correctRationale": "PrivateLink 在客戶子網路放一個使用當地私有 IP 的端點。呼叫不依賴兩個 VPC 之間的路由，因此網段可以重疊，新客戶也只要建立自己的端點。",
+      "optionRationales": {
+        "A": "正確。客戶在自己的 VPC 建立介面端點即可呼叫，不受網段重疊影響，也不必打通網路。",
+        "B": "CIDR 重疊的 VPC 不能建立對等互連，300 條連線也難以管理。",
+        "C": "Transit Gateway 靠路由互通，重疊的網段無法正確路由，也打通了超出需要的網路。",
+        "D": "VPN 同樣要處理重疊網段的路由，還要維護 300 條連線與加密通道。"
+      },
+      "commonTrap": "把「要連線」都理解成打通網路。只需要一個服務時，用端點更容易擴展。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "AWS PrivateLink 與 VPC 端點：只開放一個服務",
+    "sources": [
+      {
+        "title": "What is AWS PrivateLink?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Building a Scalable and Secure Multi-VPC AWS Network Infrastructure：AWS PrivateLink",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "How VPC peering connections work",
+        "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS PrivateLink",
+      "架構"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S34-0010",
+    "domain": "S3",
+    "task": "S34",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "私有子網路中的數百台分析主機，每晚從同一區域的 Amazon S3 讀取大量資料。所有流量經過單一 NAT 閘道，使它達到頻寬上限，也拖慢其他需要連外的系統。S3 讀取要改走不經過 NAT 閘道的路徑，並且不改變應用程式的 S3 位址。最直接的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把分析主機移到公有子網路，並為每台配置公有 IP"
+      },
+      {
+        "id": "B",
+        "text": "在 S3 儲存貯體啟用 S3 Transfer Acceleration"
+      },
+      {
+        "id": "C",
+        "text": "建立 S3 閘道端點，並加入私有子網路的路由表"
+      },
+      {
+        "id": "D",
+        "text": "建立第二個 VPC，用對等互連連到原本的 VPC"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "私有子網路大量存取同區域的 S3，用閘道端點避開 NAT 閘道。",
+      "correctRationale": "閘道端點在路由表中為 S3 加一條專用路由，應用程式照原本方式存取。大量 S3 流量移開後，NAT 閘道只需處理其他連外流量。",
+      "optionRationales": {
+        "A": "流量可以避開 NAT 閘道，但要搬移數百台主機並使用公有 IP，改動大也沒有必要。",
+        "B": "它改善遠距離的傳輸，要改用加速位址，私有子網路的流量仍需要對外路徑。",
+        "C": "正確。送往 S3 的流量會依路由表直接走端點，不再佔用 NAT 閘道的頻寬。",
+        "D": "對等互連只連接兩個 VPC，不會提供到 S3 的路徑，也不會減少 NAT 閘道的流量。"
+      },
+      "commonTrap": "看到 NAT 閘道滿載就想加更多 NAT 閘道。先看目的地，S3 與 DynamoDB 可以使用閘道端點。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "AWS PrivateLink 與 VPC 端點：只開放一個服務",
+    "sources": [
+      {
+        "title": "Gateway endpoints",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "NAT gateway basics",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "閘道端點",
+      "NAT 閘道",
+      "Amazon S3"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

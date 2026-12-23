@@ -1,0 +1,1373 @@
+[
+  {
+    "id": "original-S12-0001",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某台 EC2 執行個體的安全群組允許外部連入 TCP 443，但沒有任何連出規則。使用者從瀏覽器連入 443 時，伺服器的回應會怎麼處理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自動放行，因為安全群組會記住連線狀態"
+      },
+      {
+        "id": "B",
+        "text": "會被擋下，因為安全群組不記住連線狀態"
+      },
+      {
+        "id": "C",
+        "text": "會被擋下，直到新增暫時性連接埠的規則"
+      },
+      {
+        "id": "D",
+        "text": "自動放行，因為安全群組不檢查連出流量"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "安全群組有狀態，允許連入後，回應會自動放行。",
+      "correctRationale": "安全群組會追蹤連線。連入 443 已被允許，對應的回應就能離開執行個體，不必另寫連出規則。",
+      "optionRationales": {
+        "A": "正確。安全群組是有狀態的，已允許的連入流量，其回應不受連出規則限制。",
+        "B": "不記住狀態的是網路 ACL，安全群組則是有狀態的。",
+        "C": "需要為回應開放暫時性連接埠的是網路 ACL。",
+        "D": "伺服器主動發起的連出流量仍會受連出規則管制，這個理由不對。"
+      },
+      "commonTrap": "把網路 ACL 的無狀態特性套到安全群組。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "2. 安全群組與網路 ACL",
+    "sources": [
+      {
+        "title": "Control traffic to your AWS resources using security groups",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Infrastructure security in Amazon VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "安全群組"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0002",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "資安團隊想持續分析 AWS CloudTrail 事件、VPC 流量日誌與 DNS 紀錄，找出憑證遭盜用或挖礦等可疑活動。應該啟用哪一項服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Macie"
+      },
+      {
+        "id": "C",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "D",
+        "text": "AWS WAF"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "分析活動紀錄找出可疑行為，用 Amazon GuardDuty。",
+      "correctRationale": "GuardDuty 的基礎資料來源就是 CloudTrail 管理事件、VPC 流量日誌與 DNS 紀錄，並利用威脅情報與機器學習辨識異常。",
+      "optionRationales": {
+        "A": "它掃描軟體漏洞與意外的網路暴露，不是分析活動紀錄。",
+        "B": "它找的是 S3 中的敏感資料。",
+        "C": "正確。它是威脅偵測服務，啟用後就會分析這些資料來源並產生發現項目。",
+        "D": "它過濾送往網站的 HTTP 請求，不分析帳戶內的活動。"
+      },
+      "commonTrap": "把找「漏洞」的 Inspector 和找「可疑行為」的 GuardDuty 搞混。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "9. 偵測威脅與漏洞",
+    "sources": [
+      {
+        "title": "What is Amazon GuardDuty?",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon GuardDuty"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0003",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司替公有子網路套用自訂網路 ACL，連入與連出都只允許 TCP 443。子網路中的網站伺服器安全群組已允許 443 連入，但網際網路上的使用者連線一直逾時。應該如何修正？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在網路 ACL 的連入規則，允許暫時性連接埠範圍"
+      },
+      {
+        "id": "B",
+        "text": "在安全群組的連出規則，允許暫時性連接埠範圍"
+      },
+      {
+        "id": "C",
+        "text": "在安全群組的連入規則，允許暫時性連接埠範圍"
+      },
+      {
+        "id": "D",
+        "text": "在網路 ACL 的連出規則，允許暫時性連接埠範圍"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "網路 ACL 無狀態，要替回應流量開放連出的暫時性連接埠。",
+      "correctRationale": "使用者的電腦用暫時性連接埠接收回應，因此回應的目的地連接埠不是 443。連出規則只允許 443，回應就離不開子網路。",
+      "optionRationales": {
+        "A": "使用者是連到伺服器的 443，連入已經放行；缺的是回應的方向。",
+        "B": "安全群組有狀態，回應本來就會放行。",
+        "C": "這會多開不需要的連接埠，也沒有解決回應被網路 ACL 擋下的問題。",
+        "D": "正確。網路 ACL 無狀態，伺服器回應會送往使用者端的暫時性連接埠，必須另外放行。"
+      },
+      "commonTrap": "以為連入和連出都開 443 就足夠，忘了回應是送到使用者端的另一個連接埠。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "2. 安全群組與網路 ACL",
+    "sources": [
+      {
+        "title": "Custom network ACLs for your VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Infrastructure security in Amazon VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "網路 ACL",
+      "暫時性連接埠"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0004",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一段固定的外部 IP 範圍持續掃描某個公有子網路中的多台 EC2 執行個體。團隊想在子網路層級立即封鎖這段 IP，其他使用者不受影響。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在網路 ACL 新增拒絕規則，編號大於現有的允許規則"
+      },
+      {
+        "id": "B",
+        "text": "在網路 ACL 新增拒絕規則，編號小於現有的允許規則"
+      },
+      {
+        "id": "C",
+        "text": "在各台執行個體的安全群組中，新增這段 IP 的拒絕規則"
+      },
+      {
+        "id": "D",
+        "text": "在子網路的路由表中，刪除通往網際網路閘道的路由"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要在子網路層級封鎖特定 IP，用網路 ACL 的拒絕規則，並放在允許規則前面。",
+      "correctRationale": "網路 ACL 支援拒絕規則並套用到整個子網路。規則依編號由小到大比對，拒絕規則要先被比對到才有作用。",
+      "optionRationales": {
+        "A": "流量會先符合編號較小的允許規則而放行，拒絕規則不會生效。",
+        "B": "正確。網路 ACL 可以寫拒絕，而且從編號小的規則開始比對，符合就停止。",
+        "C": "安全群組只有允許規則，無法寫拒絕。",
+        "D": "這會讓其他使用者也連不進來。"
+      },
+      "commonTrap": "知道要用網路 ACL，卻忽略規則編號決定先後。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "2. 安全群組與網路 ACL",
+    "sources": [
+      {
+        "title": "Network ACL rules",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Infrastructure security in Amazon VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "網路 ACL",
+      "安全群組"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0005",
+    "domain": "S1",
+    "task": "S12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司要部署三層式網站：負載平衡器、會自動增減的應用程式伺服器，以及資料庫。規定資料庫不得從網際網路直接存取，而且只有應用程式伺服器能連線。下列哪兩項設計符合需求？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把資料庫放在沒有通往網際網路閘道路由的子網路"
+      },
+      {
+        "id": "B",
+        "text": "把資料庫放在公有子網路，並使用不易猜到的連接埠"
+      },
+      {
+        "id": "C",
+        "text": "資料庫安全群組的來源，設為應用程式的安全群組"
+      },
+      {
+        "id": "D",
+        "text": "資料庫安全群組的來源，設為整個 VPC 的 IP 範圍"
+      },
+      {
+        "id": "E",
+        "text": "在資料庫的子網路加上 NAT 閘道，用來過濾連入流量"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "資料庫放私有子網路，並以安全群組參照只接受應用程式層。",
+      "correctRationale": "路由決定網際網路能不能直接到達，安全群組決定誰能連線。參照應用程式的安全群組，可以配合伺服器自動增減。",
+      "optionRationales": {
+        "A": "正確。沒有這條路由，網際網路就無法直接連到資料庫。",
+        "B": "公有子網路仍有網際網路路由，換連接埠不是存取控制。",
+        "C": "正確。伺服器增減時會自動適用，不必更新 IP。",
+        "D": "負載平衡器和其他資源也連得到，範圍過大。",
+        "E": "NAT 閘道用來讓內部連出，不是連入流量的過濾工具。"
+      },
+      "commonTrap": "把來源設成整個 VPC 的範圍，看似是內部網路就安全，實際上不是最小權限。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "1. 用子網路分區",
+    "sources": [
+      {
+        "title": "Infrastructure security in Amazon VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Subnets for your VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Security group rules",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "三層架構",
+      "私有子網路",
+      "安全群組"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0006",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "私有子網路中的 EC2 執行個體使用 IPv4，需要從外部軟體廠商的網站下載更新，但不能讓網際網路主動連入。公司希望使用代管服務，減少維護。應該怎麼設計？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立僅輸出網際網路閘道，並把對外路由指向它"
+      },
+      {
+        "id": "B",
+        "text": "建立 NAT 執行個體，並由團隊自行更新與監控它"
+      },
+      {
+        "id": "C",
+        "text": "建立公有 NAT 閘道，並把私有子網路的對外路由指向它"
+      },
+      {
+        "id": "D",
+        "text": "替執行個體配置公有 IP，並把對外路由指向網際網路閘道"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "私有子網路要連網際網路又不接受連入，用 NAT 閘道。",
+      "correctRationale": "公有 NAT 閘道讓私有子網路的資源主動連到網際網路，外部則無法主動發起連線，而且由 AWS 代管。",
+      "optionRationales": {
+        "A": "這種閘道只支援 IPv6，題目使用的是 IPv4。",
+        "B": "功能上可行，但要自己維護，不符合減少維護的要求。",
+        "C": "正確。NAT 閘道是代管服務，只允許由內部發起的連線。",
+        "D": "這會讓子網路變成公有子網路，執行個體直接暴露在網際網路上。"
+      },
+      "commonTrap": "看到「只能連出」就選僅輸出網際網路閘道，沒注意它只適用 IPv6。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "3. 私有子網路如何對外連線",
+    "sources": [
+      {
+        "title": "NAT gateways",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Subnets for your VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "NAT 閘道",
+      "路由表"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0007",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "私有子網路中的分析程式要讀寫同一個 Region 的 Amazon S3。資安規定流量不得經過網際網路閘道或 NAT 閘道，公司也希望連線元件本身不另外收費。應該選擇哪個做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立 S3 的介面端點，並放進私有子網路"
+      },
+      {
+        "id": "B",
+        "text": "建立 S3 的閘道端點，並關聯私有子網路的路由表"
+      },
+      {
+        "id": "C",
+        "text": "建立 NAT 閘道，並把私有子網路的對外路由指向它"
+      },
+      {
+        "id": "D",
+        "text": "建立 Site-to-Site VPN，並把 S3 的流量導向它"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "同 Region 的 VPC 私下存取 S3，又不想付端點費用，用閘道端點。",
+      "correctRationale": "閘道端點在路由表加入通往 S3 的路由，不需要網際網路閘道或 NAT 裝置，而且沒有額外費用，兩個條件都符合。",
+      "optionRationales": {
+        "A": "流量路徑符合規定，但介面端點依時數與流量計費。",
+        "B": "正確。閘道端點讓 VPC 不經網際網路閘道或 NAT 就能連到 S3，端點本身不另外收費。",
+        "C": "題目明確禁止流量經過 NAT 閘道。",
+        "D": "這是連接地端網路與 VPC 的服務，不是存取 S3 的方式。"
+      },
+      "commonTrap": "忽略費用條件而選介面端點。兩種端點都能私下連到 S3，差別在使用範圍與計費。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "4. 用 VPC 端點私下連到 AWS 服務",
+    "sources": [
+      {
+        "title": "Gateway endpoints",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Gateway endpoints for Amazon S3",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "VPC 端點",
+      "Amazon S3"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0008",
+    "domain": "S1",
+    "task": "S12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "應用程式放在沒有網際網路連線的私有子網路，需要呼叫 AWS Secrets Manager 取得資料庫密碼。角色權限已設定正確。還需要哪兩項設定才能連線？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 VPC 中建立 Secrets Manager 的閘道端點"
+      },
+      {
+        "id": "B",
+        "text": "在 VPC 中建立 Secrets Manager 的介面端點"
+      },
+      {
+        "id": "C",
+        "text": "在路由表加入通往網際網路閘道的預設路由"
+      },
+      {
+        "id": "D",
+        "text": "在端點政策中填入資料庫的使用者名稱與密碼"
+      },
+      {
+        "id": "E",
+        "text": "讓端點的安全群組允許應用程式連入 TCP 443"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "私下呼叫 S3、DynamoDB 以外的 AWS 服務，用介面端點並放行 443。",
+      "correctRationale": "介面端點是子網路中的網路介面，因此同時需要「端點存在」與「安全群組允許 HTTPS 連入」兩個條件。",
+      "optionRationales": {
+        "A": "閘道端點只支援 Amazon S3 與 Amazon DynamoDB。",
+        "B": "正確。介面端點在子網路提供私有 IP，讓程式不經網際網路就能呼叫服務。",
+        "C": "這會讓子網路變成公有子網路，違反沒有網際網路連線的設計。",
+        "D": "端點政策用來限制誰能經由端點存取服務，不是存放密碼的地方。",
+        "E": "正確。介面端點受安全群組管制，要放行 HTTPS 連入。"
+      },
+      "commonTrap": "建好端點卻忘了它有自己的安全群組。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "4. 用 VPC 端點私下連到 AWS 服務",
+    "sources": [
+      {
+        "title": "Access an AWS service using an interface VPC endpoint",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Gateway endpoints",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "VPC 端點",
+      "AWS PrivateLink",
+      "Secrets Manager"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0009",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司已為 VPC 建立 S3 閘道端點。稽核要求某個儲存貯體只接受經由這個端點送來的請求，即使有人在外部取得有效的憑證也不能讀取。應該怎麼設定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在儲存貯體政策中，拒絕 aws:SourceIp 不在 VPC 私有 IP 範圍的請求"
+      },
+      {
+        "id": "B",
+        "text": "在端點政策中，允許 VPC 內的角色讀取這個儲存貯體"
+      },
+      {
+        "id": "C",
+        "text": "在安全群組中，允許執行個體連到 S3 的受管前綴清單"
+      },
+      {
+        "id": "D",
+        "text": "在儲存貯體政策中，拒絕 aws:SourceVpce 不等於該端點 ID 的請求"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "限制儲存貯體只能從特定端點存取，用 aws:SourceVpce 條件。",
+      "correctRationale": "控制要放在資源這一端。儲存貯體政策以 aws:SourceVpce 明確拒絕其他來源，從網際網路來的請求即使帶著有效憑證也會被拒。",
+      "optionRationales": {
+        "A": "經過 VPC 端點的 S3 請求不能用 aws:SourceIp 判斷。",
+        "B": "端點政策只管經過端點的請求，擋不住從外部直接送來的請求。",
+        "C": "這是執行個體的連出規則，管不到外部對儲存貯體的請求。",
+        "D": "正確。這個條件比對請求經過的端點，不符合就明確拒絕，憑證有效也沒用。"
+      },
+      "commonTrap": "以為設定端點政策就夠了，忽略不經過端點的請求不受它管。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "4. 用 VPC 端點私下連到 AWS 服務",
+    "sources": [
+      {
+        "title": "Controlling access from VPC endpoints with bucket policies",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Gateway endpoints for Amazon S3",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "VPC 端點",
+      "儲存貯體政策"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0010",
+    "domain": "S1",
+    "task": "S12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "電商網站使用 Application Load Balancer。紀錄顯示有人在搜尋欄位塞入惡意 SQL 語法，另有少數 IP 在短時間內大量嘗試登入。團隊想在請求到達應用程式前擋下這兩種行為。應採取哪兩項做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "啟用 Amazon GuardDuty，由它攔截含有 SQL 的請求"
+      },
+      {
+        "id": "B",
+        "text": "在 AWS WAF 加入 SQL 注入規則，並套用到負載平衡器"
+      },
+      {
+        "id": "C",
+        "text": "在安全群組加入規則，檢查網址列中的 SQL 關鍵字"
+      },
+      {
+        "id": "D",
+        "text": "在 AWS WAF 加入速率型規則，限制同一來源的請求量"
+      },
+      {
+        "id": "E",
+        "text": "改用 AWS Shield Standard，由它過濾登入表單的內容"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "惡意 SQL 與過量請求都屬於網站請求層的問題，用 AWS WAF 的兩種規則處理。",
+      "correctRationale": "WAF 可以掛在 Application Load Balancer 上，SQL 注入規則看請求內容，速率型規則看請求數量，正好各對應一種行為。",
+      "optionRationales": {
+        "A": "GuardDuty 用來偵測威脅，不在請求路徑上攔截。",
+        "B": "正確。這種規則會檢查請求內容是否含有惡意 SQL 語法。",
+        "C": "安全群組依協定、連接埠與來源判斷，看不到請求內容。",
+        "D": "正確。速率型規則會統計請求數，超過門檻就限制該來源。",
+        "E": "Shield Standard 防禦常見的網路層與傳輸層 DDoS，不檢查表單內容。"
+      },
+      "commonTrap": "看到「攻擊」就選 Shield 或 GuardDuty，沒有分辨是要檢查內容、抵擋流量，還是偵測異常。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 防禦外部攻擊",
+    "sources": [
+      {
+        "title": "SQL injection attack rule statement",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-sqli-match.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Using rate-based rule statements in AWS WAF",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS WAF",
+      "SQL 注入"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0011",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家線上遊戲公司多次遭受大規模 DDoS 攻擊。公司需要攻擊期間的即時指標、可以向 AWS 的 DDoS 專家團隊求助，並希望減少攻擊造成帳單暴增的損失。應該採用哪個方案？",
+    "options": [
+      {
+        "id": "A",
+        "text": "訂閱 AWS Shield Advanced，並把資源加入保護"
+      },
+      {
+        "id": "B",
+        "text": "沿用 AWS Shield Standard，並把資源加入保護"
+      },
+      {
+        "id": "C",
+        "text": "訂閱 AWS Firewall Manager，並建立安全群組政策"
+      },
+      {
+        "id": "D",
+        "text": "啟用 Amazon Inspector，並定期掃描對外的主機"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "需要專家協助、進階能見度與費用保障時，選 AWS Shield Advanced。",
+      "correctRationale": "Shield Standard 對各客戶自動提供基本防護；題目的三項需求都是 Shield Advanced 才有的功能。使用回應團隊還要符合支援方案的條件。",
+      "optionRationales": {
+        "A": "正確。它提供進階的攻擊能見度、Shield 回應團隊的協助與費用保障。",
+        "B": "Standard 自動提供基本防護，但沒有題目要求的這些進階功能。",
+        "C": "它用來集中管理多帳戶的防護規則，本身不提供這些 DDoS 服務。",
+        "D": "它找的是軟體漏洞與網路暴露，不處理 DDoS。"
+      },
+      "commonTrap": "只看到 DDoS 就選免費的 Standard，沒注意題目列出的進階需求。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 防禦外部攻擊",
+    "sources": [
+      {
+        "title": "AWS Shield Advanced capabilities and options",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Shield Standard overview",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Shield",
+      "DDoS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0012",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "應用程式把 Amazon RDS 的密碼寫在設定檔裡。新規定要求每 30 天自動更換密碼，而且更換後不必重新部署程式。哪個做法的維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "存到 Parameter Store 的 SecureString，程式執行時再取用"
+      },
+      {
+        "id": "B",
+        "text": "存到加密的 S3 物件，並由管理員每 30 天手動更新內容"
+      },
+      {
+        "id": "C",
+        "text": "存到 AWS Secrets Manager 並啟用自動輪換，程式執行時再取用"
+      },
+      {
+        "id": "D",
+        "text": "存到 Lambda 環境變數，並由排程程式每 30 天改寫設定"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "資料庫密碼要自動輪換，用 AWS Secrets Manager。",
+      "correctRationale": "Secrets Manager 能依排程同時更新密碼與資料庫的設定，程式改為執行時讀取，因此輪換後不必重新部署。",
+      "optionRationales": {
+        "A": "它會加密保存，但沒有內建輪換，要自己開發。",
+        "B": "這不是自動更換，還要同步修改資料庫的密碼。",
+        "C": "正確。它內建資料庫密碼輪換，程式每次取得的都是目前的密碼。",
+        "D": "輪換邏輯要自己寫與維護，密碼也仍存在設定裡。"
+      },
+      "commonTrap": "以為 Parameter Store 的加密參數也會自動輪換。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 保管應用程式的設定與密碼",
+    "sources": [
+      {
+        "title": "What is AWS Secrets Manager?",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Secrets Manager",
+      "輪換"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0013",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一款手機 App 要讓顧客自行註冊或用 Google 帳號登入，登入後直接把照片上傳到 Amazon S3。App 中不得內建長期的 AWS 憑證。應該怎麼設計？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 Cognito 使用者集區登入，再以登入權杖直接呼叫 S3"
+      },
+      {
+        "id": "B",
+        "text": "用 IAM Identity Center 登入，再指派可存取 S3 的權限集"
+      },
+      {
+        "id": "C",
+        "text": "替每位顧客建立 IAM 使用者，再由後端把存取金鑰傳給 App"
+      },
+      {
+        "id": "D",
+        "text": "用 Cognito 使用者集區登入，再以身分集區換取臨時 AWS 憑證"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "App 顧客登入用使用者集區，直接存取 AWS 資源再加身分集區。",
+      "correctRationale": "題目有兩件事：確認顧客是誰，以及給他存取 S3 的權限。前者由使用者集區負責，後者由身分集區換成臨時憑證。",
+      "optionRationales": {
+        "A": "使用者集區發的是權杖，不是 AWS 憑證，S3 不接受這種方式。",
+        "B": "這是給員工登入 AWS 帳戶與公司應用程式用的，不適合 App 顧客。",
+        "C": "這是長期憑證，也不該用 IAM 使用者管理 App 顧客。",
+        "D": "正確。使用者集區處理登入，身分集區把權杖換成權限受限的臨時憑證。"
+      },
+      "commonTrap": "以為登入成功就能直接存取 AWS 資源，漏掉換取憑證的步驟。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. 使用者登入與管理者連線",
+    "sources": [
+      {
+        "title": "What is Amazon Cognito?",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Cognito"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0014",
+    "domain": "S1",
+    "task": "S12",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "資安主管正在整理各項安全服務的用途。下列哪三項配對正確？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon GuardDuty：在請求到達網站前擋下 SQL 注入"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Macie：找出 S3 物件中的個資等敏感資料"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector：掃描 EC2 與容器映像檔的軟體漏洞"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield Standard：保管資料庫密碼並定期輪換"
+      },
+      {
+        "id": "E",
+        "text": "Amazon Detective：彙整紀錄，協助調查事件的根本原因"
+      },
+      {
+        "id": "F",
+        "text": "Amazon Cognito：讓員工單一登入組織內的 AWS 帳戶"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "summary": "Macie 看敏感資料、Inspector 看漏洞、Detective 查原因。",
+      "correctRationale": "三項服務各回答不同的問題：S3 裡有什麼敏感資料、工作負載有什麼弱點，以及一個事件是怎麼發生的。",
+      "optionRationales": {
+        "A": "GuardDuty 負責偵測；擋下 SQL 注入是 AWS WAF 的工作。",
+        "B": "正確。Macie 用機器學習與樣式比對尋找 S3 中的敏感資料。",
+        "C": "正確。Inspector 會持續掃描工作負載的漏洞與意外網路暴露。",
+        "D": "Shield 防禦 DDoS；保管與輪換密碼是 AWS Secrets Manager 的工作。",
+        "E": "正確。Detective 把紀錄整理成視覺化資料，加快調查。",
+        "F": "Cognito 處理 App 使用者登入；員工登入多個帳戶用 IAM Identity Center。"
+      },
+      "commonTrap": "只記得它們都是安全服務，沒有分清楚是偵測、調查還是阻擋。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "9. 偵測威脅與漏洞",
+    "sources": [
+      {
+        "title": "What is Amazon Macie?",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Inspector?",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon Detective?",
+        "url": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon GuardDuty?",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon Macie",
+      "Amazon Inspector",
+      "Amazon Detective"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0015",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "銀行已用 AWS Direct Connect 連接資料中心與 VPC。稽核發現線路上的流量沒有加密，並要求在維持穩定專線的前提下，改用 IPsec 加密。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "改用網際網路上的 AWS Site-to-Site VPN 取代專線"
+      },
+      {
+        "id": "B",
+        "text": "在現有的 Direct Connect 上建立 AWS Site-to-Site VPN"
+      },
+      {
+        "id": "C",
+        "text": "在現有的 Direct Connect 上啟用 MACsec 加密功能"
+      },
+      {
+        "id": "D",
+        "text": "替每台地端伺服器安裝 AWS Client VPN 的用戶端"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "專線要加 IPsec 加密：Direct Connect 加上 Site-to-Site VPN。",
+      "correctRationale": "Direct Connect 預設不加密。在上面建立 Site-to-Site VPN，可以同時得到專線的穩定性與 IPsec 加密。",
+      "optionRationales": {
+        "A": "有 IPsec 加密，但失去題目要求保留的穩定專線。",
+        "B": "正確。兩者結合後，流量仍走專線，並由 VPN 提供 IPsec 加密。",
+        "C": "MACsec 是第 2 層的加密標準，不是 IPsec，而且只保護到 Direct Connect 據點。",
+        "D": "Client VPN 供個別使用者遠端連線，使用 TLS，也不適合連接整個機房。"
+      },
+      "commonTrap": "以為專線是私有的就等於有加密，或忽略題目指定 IPsec 而選 MACsec。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "8. 保護地端與 AWS 的連線",
+    "sources": [
+      {
+        "title": "Encryption in AWS Direct Connect",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Site-to-Site VPN?",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Direct Connect",
+      "VPN",
+      "IPsec"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0016",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "兩百名員工在家工作，要從自己的筆電安全連到 VPC 中的內部系統，並用公司的身分提供者驗證。公司不想自行維護 VPN 伺服器。應該選擇哪項服務？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Client VPN"
+      },
+      {
+        "id": "B",
+        "text": "AWS Site-to-Site VPN"
+      },
+      {
+        "id": "C",
+        "text": "AWS Direct Connect"
+      },
+      {
+        "id": "D",
+        "text": "AWS PrivateLink"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "個別使用者從筆電連進 VPC，用 AWS Client VPN。",
+      "correctRationale": "判斷重點是連線的對象。個人裝置選 Client VPN；整個辦公室或機房的網路選 Site-to-Site VPN。",
+      "optionRationales": {
+        "A": "正確。它是代管的遠端存取 VPN，讓個別裝置以 TLS 連線，並支援聯合身分驗證。",
+        "B": "它連接整個據點的網路與 VPC，不是給個別筆電使用。",
+        "C": "它是機房到 AWS 的專用線路，不適合在家工作的員工。",
+        "D": "它讓 VPC 私下連到特定服務，不提供員工筆電的遠端存取。"
+      },
+      "commonTrap": "看到 VPN 就選 Site-to-Site VPN，沒注意連線的是人還是據點。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "8. 保護地端與 AWS 的連線",
+    "sources": [
+      {
+        "title": "What is AWS Client VPN?",
+        "url": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Site-to-Site VPN?",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Client VPN",
+      "VPN"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0017",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "維運人員目前透過堡壘主機以 SSH 登入私有子網路的 EC2 執行個體。公司想關閉連入的 SSH 連接埠、不再管理 SSH 金鑰，並保留操作紀錄。哪個做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保留堡壘主機，並用安全群組限制只有公司 IP 能連入 SSH"
+      },
+      {
+        "id": "B",
+        "text": "把 SSH 金鑰存到 AWS Secrets Manager，並設定每月自動輪換金鑰"
+      },
+      {
+        "id": "C",
+        "text": "改用 AWS Systems Manager Session Manager，並把工作階段紀錄存到 S3"
+      },
+      {
+        "id": "D",
+        "text": "把執行個體移到公有子網路，並用網路 ACL 限制只有公司 IP 能連入"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "不開連接埠也能管理伺服器，用 Session Manager。",
+      "correctRationale": "Session Manager 以 IAM 控制誰能連線，不需要連入連接埠與 SSH 金鑰，並能把工作階段紀錄送到 S3 或 CloudWatch Logs。",
+      "optionRationales": {
+        "A": "範圍縮小了，但仍要開放連接埠並管理金鑰。",
+        "B": "金鑰保管得更好，但仍在使用 SSH 金鑰與連入連接埠。",
+        "C": "正確。它不需要連入連接埠、堡壘主機或 SSH 金鑰，也能記錄操作內容。",
+        "D": "這會增加暴露面，也沒有解決金鑰與紀錄的問題。"
+      },
+      "commonTrap": "停在「把堡壘主機鎖得更緊」，沒有注意題目要求不再使用 SSH 金鑰與連入連接埠。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. 使用者登入與管理者連線",
+    "sources": [
+      {
+        "title": "AWS Systems Manager Session Manager",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Session Manager",
+      "堡壘主機"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0018",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司把網站圖片放在 S3 儲存貯體，並以 Amazon CloudFront 提供給使用者。有人直接用 S3 網址下載檔案，繞過 CloudFront 上的 AWS WAF 規則。應該怎麼防止？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把儲存貯體設為公開讀取，並替圖片換成難以猜測的檔名"
+      },
+      {
+        "id": "B",
+        "text": "在 CloudFront 啟用 HTTPS，並把 HTTP 請求重新導向 HTTPS"
+      },
+      {
+        "id": "C",
+        "text": "在 CloudFront 設定簽章 URL，並保留儲存貯體的公開讀取"
+      },
+      {
+        "id": "D",
+        "text": "設定來源存取控制（OAC），並讓儲存貯體政策只允許該分發"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "讓 S3 只接受 CloudFront 的請求，用 OAC 加儲存貯體政策。",
+      "correctRationale": "OAC 讓 CloudFront 以可驗證的身分向 S3 請求。儲存貯體政策只允許該分發後，使用者就必須經過 CloudFront 與 WAF。",
+      "optionRationales": {
+        "A": "知道網址的人仍可直接下載，檔名不是存取控制。",
+        "B": "這是傳輸加密，擋不住直接存取 S3 的請求。",
+        "C": "簽章只管 CloudFront 的網址，公開的儲存貯體仍可直接下載。",
+        "D": "正確。儲存貯體只接受代表該 CloudFront 分發的請求，直接用 S3 網址會被拒絕。"
+      },
+      "commonTrap": "只加強 CloudFront 這一端，卻沒有關上 S3 的直接入口。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 防禦外部攻擊",
+    "sources": [
+      {
+        "title": "Restrict access to an Amazon S3 origin",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "CloudFront",
+      "Amazon S3",
+      "OAC"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0019",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司用 AWS Organizations 管理 80 個帳戶，各帳戶都會自行建立 Application Load Balancer。資安團隊要讓這些負載平衡器都套用同一組 AWS WAF 規則，日後新增的帳戶與資源也要自動套用。哪個做法的維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在各帳戶建立相同的 WAF 規則，並由帳戶管理員自行套用"
+      },
+      {
+        "id": "B",
+        "text": "用 AWS Firewall Manager 建立 WAF 政策，套用到整個組織"
+      },
+      {
+        "id": "C",
+        "text": "用 AWS Config 找出未套用規則的資源，再通知帳戶管理員"
+      },
+      {
+        "id": "D",
+        "text": "撰寫 Lambda 函數定期掃描各帳戶，再替資源套用規則"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "跨帳戶統一套用 WAF 並涵蓋新資源，用 AWS Firewall Manager。",
+      "correctRationale": "Firewall Manager 只要設定一次政策，就會套用到組織中的帳戶與資源，新加入的也會自動納入。",
+      "optionRationales": {
+        "A": "要重複設定 80 次，新資源也可能漏掉。",
+        "B": "正確。它能集中管理多帳戶的防護，並自動納入新的帳戶與資源。",
+        "C": "這只能發現問題，套用仍要靠人工。",
+        "D": "做得到，但程式與跨帳戶權限都要自己維護。"
+      },
+      "commonTrap": "選了能達成但要自行開發的方案，忽略「維運負擔最低」。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 防禦外部攻擊",
+    "sources": [
+      {
+        "title": "AWS Firewall Manager",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Firewall Manager",
+      "AWS WAF",
+      "多帳戶"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0020",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "私有子網路的伺服器經由 NAT 閘道連到網際網路。資安團隊要求伺服器只能連到核准的網域清單，並檢查離開 VPC 的流量是否含有惡意內容。應該加入哪項控制？",
+    "options": [
+      {
+        "id": "A",
+        "text": "安全群組，在連出規則中逐一填入核准的網域名稱"
+      },
+      {
+        "id": "B",
+        "text": "AWS WAF，把規則套用到 NAT 閘道並檢查連出的請求"
+      },
+      {
+        "id": "C",
+        "text": "AWS Network Firewall，讓離開 VPC 的流量先經過它檢查"
+      },
+      {
+        "id": "D",
+        "text": "VPC 流量日誌，記錄連線並封鎖不在清單上的目的地"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "依網域限制並檢查 VPC 的連出流量，用 AWS Network Firewall。",
+      "correctRationale": "Network Firewall 在 VPC 邊界檢查進出流量，可以設定允許的網域清單，也具備入侵偵測與防禦能力。",
+      "optionRationales": {
+        "A": "安全群組的目的地是 IP 範圍、前綴清單或安全群組，不能填網域。",
+        "B": "WAF 保護網站入口等資源，不能套用到 NAT 閘道。",
+        "C": "正確。它能只放行信任的網域，並以入侵防禦規則檢查封包內容。",
+        "D": "流量日誌只做記錄，沒有封鎖功能，也不含封包內容。"
+      },
+      "commonTrap": "把 AWS WAF 當成通用防火牆。它檢查的是送往網站的 HTTP 請求，不是伺服器的連出流量。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "3. 私有子網路如何對外連線",
+    "sources": [
+      {
+        "title": "What is AWS Network Firewall?",
+        "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Infrastructure security in Amazon VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Network Firewall"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S12-0021",
+    "domain": "S1",
+    "task": "S12",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家軟體公司在自己的 VPC 提供計費 API，要讓數十家客戶從各自的 AWS 帳戶私下呼叫。流量不得經過網際網路，客戶也只能連到這個 API，不能碰到 VPC 中的其他資源。應該怎麼設計？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 Network Load Balancer 建立端點服務，由客戶建立介面端點連線"
+      },
+      {
+        "id": "B",
+        "text": "與每家客戶的 VPC 建立對等互連，再用路由表連接雙方的網路"
+      },
+      {
+        "id": "C",
+        "text": "把 API 放在公有子網路，再用安全群組允許各客戶的公有 IP"
+      },
+      {
+        "id": "D",
+        "text": "與每家客戶建立 Site-to-Site VPN，再把 API 的位址提供給客戶"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "只對外提供單一服務、不打通網路，用 AWS PrivateLink 端點服務。",
+      "correctRationale": "提供者把服務放在 Network Load Balancer 後面建立端點服務，客戶在自己的 VPC 建立介面端點。流量不經網際網路，也不會連通整個網路。",
+      "optionRationales": {
+        "A": "正確。這是 AWS PrivateLink 的做法，客戶只能存取這一個服務。",
+        "B": "這會打通雙方的網路，還要另外限制，客戶越多越難管理。",
+        "C": "API 會暴露在網際網路上，不符合流量的要求。",
+        "D": "這用來連接地端網路，而且會為每家客戶增加一條連線要維護。"
+      },
+      "commonTrap": "看到 VPC 之間要連線就選對等互連，忽略「只能連到這個 API」的條件。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "4. 用 VPC 端點私下連到 AWS 服務",
+    "sources": [
+      {
+        "title": "Create a service powered by AWS PrivateLink",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-endpoint-service.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS PrivateLink?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS PrivateLink",
+      "端點服務"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

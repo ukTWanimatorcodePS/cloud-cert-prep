@@ -1,0 +1,666 @@
+[
+  {
+    "id": "original-S44-0001",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司的 Amazon EC2 主機位於私有子網路，每天與同一區域的 Amazon S3 交換大量資料。這些流量目前都經過 NAT 閘道，每 GB 的處理費很高。要以最低的總費用避開這筆處理費，應使用哪項功能？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon S3 的介面端點"
+      },
+      {
+        "id": "B",
+        "text": "Amazon S3 的閘道端點"
+      },
+      {
+        "id": "C",
+        "text": "AWS Global Accelerator"
+      },
+      {
+        "id": "D",
+        "text": "第二個 NAT 閘道"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "私有子網路存取同區域的 S3，用免費的閘道端點。",
+      "correctRationale": "NAT 閘道對經過的每 GB 收處理費，即使目的地是同區域的 S3。閘道端點讓流量經由路由表直接前往 S3，沒有小時費，也沒有處理費。",
+      "optionRationales": {
+        "A": "它可以私有連線到 S3，但要按小時與處理量付費，不是最省的選項。",
+        "B": "正確。閘道端點支援 S3 與 DynamoDB，不另收費，流量也不再經過 NAT 閘道。",
+        "C": "它用來改善使用者連到應用程式的路徑，會增加費用，與這裡的流量無關。",
+        "D": "流量仍要經過 NAT 閘道並支付處理費，還多一份小時費。"
+      },
+      "commonTrap": "以為所有 VPC 端點的計費相同。介面端點要收費，閘道端點不另收費。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "3. VPC 端點：不必繞過 NAT",
+    "sources": [
+      {
+        "title": "Gateway endpoints",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Pricing for NAT gateways",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "VPC 端點",
+      "NAT 閘道"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0002",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某團隊的開發環境分布在三個可用區域，每區各有一個 NAT 閘道。主機每天只從網際網路下載少量套件，偶爾半天無法下載也可以接受。團隊沒有人力維護網路主機。如何以最低費用保留連外能力？",
+    "options": [
+      {
+        "id": "A",
+        "text": "維持每個可用區域各一個 NAT 閘道"
+      },
+      {
+        "id": "B",
+        "text": "改用涵蓋三個可用區域的區域型 NAT 閘道"
+      },
+      {
+        "id": "C",
+        "text": "改用每個可用區域各一台 NAT 執行個體"
+      },
+      {
+        "id": "D",
+        "text": "三個可用區域共用一個 NAT 閘道"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "低流量、可接受中斷的環境，共用一個 NAT 閘道最省。",
+      "correctRationale": "NAT 閘道的小時費不論有沒有流量都要付。開發環境流量少又能接受中斷，共用一個可以省下兩份固定費，增加的跨可用區域傳輸費很少，而且仍由 AWS 代管。",
+      "optionRationales": {
+        "A": "這能避免單一可用區域故障的影響，但測試環境不需要，三份小時費也遠高於少量流量的費用。",
+        "B": "它簡化設定，但按涵蓋的可用區域數計算小時費，仍等於付三份。",
+        "C": "需要自行修補與監控主機，不符合沒有維護人力的條件。",
+        "D": "正確。只付一份小時費；流量很少，跨可用區域傳輸費有限，也可以接受該區故障時暫時中斷。"
+      },
+      "commonTrap": "把正式環境的高可用性做法直接套用到開發環境。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "2. NAT：讓私有子網路連出去",
+    "sources": [
+      {
+        "title": "NAT gateway basics",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Amazon VPC pricing",
+        "url": "https://aws.amazon.com/vpc/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "NAT 閘道",
+      "非正式環境"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0003",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司併購後，要讓同一區域的兩個 VPC 以私有 IP 雙向互通。兩邊有許多不同服務互相呼叫，每天傳輸數十 TB，IP 範圍沒有重疊，未來也沒有其他網路要加入。哪個方案的網路費用最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC 對等互連"
+      },
+      {
+        "id": "B",
+        "text": "AWS Transit Gateway"
+      },
+      {
+        "id": "C",
+        "text": "AWS PrivateLink 介面端點"
+      },
+      {
+        "id": "D",
+        "text": "兩個 VPC 之間的 VPN 連線"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "少數 VPC、流量大，用 VPC 對等互連最省。",
+      "correctRationale": "只有兩個 VPC，不需要集線器或轉送能力。對等互連沒有小時費與處理費，同一可用區域內的傳輸還免費。實際省下多少，要看跨可用區域的流量比例。",
+      "optionRationales": {
+        "A": "正確。建立連線不收費，也沒有每 GB 處理費，只在跨可用區域時付一般傳輸費。",
+        "B": "每個連接按小時收費，流量還要按 GB 付處理費，只有兩個 VPC 時較貴。",
+        "C": "適合只公開少數服務；許多服務雙向互通時要建立很多端點，並支付小時費與處理費。",
+        "D": "要付連線或主機費用，頻寬也較受限，流量很大時不划算。"
+      },
+      "commonTrap": "看到要連接 VPC 就選 Transit Gateway。它的優點在大量網路的集中管理。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "4. 連接多個 VPC",
+    "sources": [
+      {
+        "title": "What is VPC peering?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Transit Gateway pricing",
+        "url": "https://aws.amazon.com/transit-gateway/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "VPC 對等互連",
+      "資料傳輸"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0004",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某集團在同一區域有 60 個 VPC，彼此都要能互通，也都要連到同一個地端機房，每個月還會新增幾個。各 VPC 之間的流量不大。網路團隊只有兩人，希望連線與維護的總成本最低。應採用哪個架構？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 60 個 VPC 之間建立兩兩相連的 VPC 對等互連"
+      },
+      {
+        "id": "B",
+        "text": "讓全部 VPC 與一個中央 VPC 對等互連，由它轉送流量"
+      },
+      {
+        "id": "C",
+        "text": "把 60 個 VPC 與地端連線都接到 AWS Transit Gateway"
+      },
+      {
+        "id": "D",
+        "text": "為每個 VPC 各建一條到地端機房的 VPN，經地端互通"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "大量 VPC 互通又要連地端，用 AWS Transit Gateway。",
+      "correctRationale": "題目看的是連線與維護的總成本。Transit Gateway 要付連接時數與處理費，但每個 VPC 只要一個連接，地端連線也能共用。流量不大時，省下的管理工作更有價值。",
+      "optionRationales": {
+        "A": "需要一千七百多條連線，每次新增 VPC 還要更新大量路由，維護成本過高。",
+        "B": "VPC 對等互連不能透過中間的 VPC 轉送，各 VPC 之間仍無法互通。",
+        "C": "正確。每個 VPC 只需一個連接，由集線器統一路由，並共用地端連線；流量不大，處理費也有限。",
+        "D": "VPC 之間的流量要繞經地端，還要維護 60 條 VPN 並支付傳出費。"
+      },
+      "commonTrap": "以為對等互連沒有小時費就最省，忽略連線數會隨 VPC 數量快速增加，也不能轉送流量。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "4. 連接多個 VPC",
+    "sources": [
+      {
+        "title": "What is AWS Transit Gateway for Amazon VPC?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "How VPC peering connections work",
+        "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Transit Gateway",
+      "網路拓撲"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0005",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某媒體公司每天從 AWS 傳大量影像回地端剪輯室，全天平均約 300 Mbps，尖峰不超過 450 Mbps，預計持續數年。目前經網際網路傳輸，傳出費高，速度也不穩定。公司可以等待數週建置。哪個方案的長期費用較低且速度穩定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "向 AWS 申請 10 Gbps 的 Direct Connect 專用連線"
+      },
+      {
+        "id": "B",
+        "text": "透過合作夥伴使用 500 Mbps 的託管連線"
+      },
+      {
+        "id": "C",
+        "text": "建立兩條 Site-to-Site VPN，並把流量分散到兩邊"
+      },
+      {
+        "id": "D",
+        "text": "維持網際網路傳輸，並啟用 AWS Global Accelerator"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "長期穩定的大量傳出，用埠速剛好的 Direct Connect 託管連線。",
+      "correctRationale": "每天持續約 300 Mbps，每月的傳出量很大，Direct Connect 較低的傳出單價能抵過連接埠費，速度也較穩定。尖峰只有 450 Mbps，託管連線可以選 500 Mbps，不必買最小就是 1 Gbps 的專用連線。",
+      "optionRationales": {
+        "A": "傳出單價較低、速度穩定，但連接埠容量遠超過需求，要為閒置的頻寬付費。",
+        "B": "正確。頻寬足以應付尖峰，連接埠費比大型專用連線低，長期大量傳出又能享有較低的單價。",
+        "C": "VPN 仍走網際網路，速度會波動，傳出費也按一般網際網路費率計算。",
+        "D": "它會增加固定費與每 GB 費用，沒有降低傳回地端的傳出費。"
+      },
+      "commonTrap": "決定用 Direct Connect 後，直接選最大的連接埠。沒有流量也要付連接埠費。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 連接地端：網際網路、VPN、Direct Connect",
+    "sources": [
+      {
+        "title": "Direct Connect hosted connections",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS Direct Connect pricing",
+        "url": "https://aws.amazon.com/directconnect/pricing/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Overview of Data Transfer Costs for Common Architectures",
+        "url": "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Direct Connect",
+      "頻寬規劃"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0006",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某零售公司的新門市要在三天內以加密方式連到 AWS 上 VPC 的庫存系統。門市已有網際網路與支援 IPsec 的路由器，平均流量不到 10 Mbps，偶爾延遲波動可以接受。哪個連線方式的費用最低且符合時程？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Direct Connect 專用連線"
+      },
+      {
+        "id": "B",
+        "text": "AWS Direct Connect 託管連線加備援 VPN"
+      },
+      {
+        "id": "C",
+        "text": "AWS Transit Gateway 加四條 VPN"
+      },
+      {
+        "id": "D",
+        "text": "一個 AWS Site-to-Site VPN 連線"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "低流量、急著使用、可接受波動，選 Site-to-Site VPN。",
+      "correctRationale": "Site-to-Site VPN 使用現有的網際網路，不必施工，依連線時數與傳出量付費。10 Mbps 遠低於單一通道的頻寬，也不需要專線的穩定性。",
+      "optionRationales": {
+        "A": "建置通常需要較長時間，最小埠速 1 Gbps 也遠超過需求，連接埠費不划算。",
+        "B": "仍要等待建置並支付專線費用，流量這麼小並不需要。",
+        "C": "單一門市、低流量不需要集線器與多條連線，會增加小時費。",
+        "D": "正確。利用現有網際網路與路由器建立加密通道，設定快、固定費低，也足以應付這個流量。"
+      },
+      "commonTrap": "認為企業連線就要用專線。流量小時，專線的固定費很難回收。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 連接地端：網際網路、VPN、Direct Connect",
+    "sources": [
+      {
+        "title": "What is AWS Site-to-Site VPN?",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AWS VPN pricing",
+        "url": "https://aws.amazon.com/vpn/pricing/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Site-to-Site VPN"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0007",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司要進行六週的資料同步，地端與 AWS 之間需要約 4 Gbps 的加密頻寬。地端網際網路頻寬充足，路由器支援 BGP 動態路由，現有的 VPN 使用每條通道最高 1.25 Gbps 的標準連線。公司不想為短期需求申請專線。哪個做法合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在虛擬私有閘道上增加一條標準 VPN，並使用靜態路由"
+      },
+      {
+        "id": "B",
+        "text": "把多條標準 VPN 接到 Transit Gateway，使用靜態路由"
+      },
+      {
+        "id": "C",
+        "text": "把多條標準 VPN 接到 Transit Gateway，使用動態路由與 ECMP"
+      },
+      {
+        "id": "D",
+        "text": "維持一條標準 VPN，並在前面加上 Amazon CloudFront"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "短期需要更高的 VPN 頻寬，用 Transit Gateway 加 ECMP 合併多條通道。",
+      "correctRationale": "單一標準通道最高約 1.25 Gbps。Transit Gateway 支援 ECMP，可以把流量分散到多條 VPN 通道，但連線要使用動態路由。VPN 與 Transit Gateway 連接都按時數計費，用完刪除即可，適合六週的需求。",
+      "optionRationales": {
+        "A": "虛擬私有閘道不會以 ECMP 把流量分散到多條 VPN，增加連線也達不到所需的合計頻寬。",
+        "B": "ECMP 需要動態路由，使用靜態路由無法把流量分散到多條通道。",
+        "C": "正確。流量分散到多條通道，合計頻寬可以超過單一通道上限，六週後刪除就停止計費。",
+        "D": "CloudFront 用來向使用者傳遞內容，不會提高 VPN 通道的頻寬。"
+      },
+      "commonTrap": "以為多建一條 VPN，頻寬就會自動相加。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "5. 連接地端：網際網路、VPN、Direct Connect",
+    "sources": [
+      {
+        "title": "Site-to-Site VPN quotas",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Transit gateways in AWS Transit Gateway",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Site-to-Site VPN",
+      "AWS Transit Gateway",
+      "ECMP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0008",
+    "domain": "S4",
+    "task": "S44",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某軟體公司把公開的安裝檔放在 Amazon S3，全球使用者直接從儲存貯體下載。九成流量集中在最近三個版本，檔案發布後不會變動。每月的傳出費與請求費快速上升。哪個做法最能降低費用，又不影響下載？",
+    "options": [
+      {
+        "id": "A",
+        "text": "啟用 S3 Transfer Acceleration，並提供加速網址"
+      },
+      {
+        "id": "B",
+        "text": "把檔案複寫到五個區域，讓使用者就近下載"
+      },
+      {
+        "id": "C",
+        "text": "在儲存貯體前使用 Amazon CloudFront，並設定較長的快取時間"
+      },
+      {
+        "id": "D",
+        "text": "建立 AWS Global Accelerator，把使用者導向最近的端點"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "重複下載的公開檔案，用 CloudFront 快取。",
+      "correctRationale": "安裝檔不會變動，又集中在少數版本，快取命中率會很高。CloudFront 從邊緣回應重複的下載，減少對 S3 的請求；源站到 CloudFront 的傳輸不收費，對使用者的傳出改以 CloudFront 計費。",
+      "optionRationales": {
+        "A": "它按傳輸量另外收費，用來加快遠距傳輸，不會減少重複下載。",
+        "B": "要多付跨區域傳輸與五份儲存費，每次下載仍有傳出費。",
+        "C": "正確。熱門檔案由邊緣快取回應，S3 的請求減少，而且 S3 傳到 CloudFront 不收資料傳輸費。",
+        "D": "它不快取檔案，還會增加固定費與每 GB 費用。"
+      },
+      "commonTrap": "把「加速」和「省錢」混在一起。S3 Transfer Acceleration 與 Global Accelerator 都要另外付費。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. Amazon CloudFront 與 DNS",
+    "sources": [
+      {
+        "title": "Amazon CloudFront pay-as-you-go pricing",
+        "url": "https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon CloudFront",
+      "資料傳輸"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0009",
+    "domain": "S4",
+    "task": "S44",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "帳單分析顯示兩筆高額傳輸費：一、可重跑的批次叢集分散在三個可用區域，節點之間持續交換大量中間資料；二、區域乙的分析程式，每天跨區讀取區域甲的整份資料集，只產出一份小報表。哪兩項調整最能降低傳輸費？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把批次叢集的節點集中在同一個可用區域"
+      },
+      {
+        "id": "B",
+        "text": "讓批次節點改用公有 IP 位址互相傳輸"
+      },
+      {
+        "id": "C",
+        "text": "用 Transit Gateway 對等連接兩個區域"
+      },
+      {
+        "id": "D",
+        "text": "在區域甲執行分析，只把報表傳到區域乙"
+      },
+      {
+        "id": "E",
+        "text": "為分析程式啟用 AWS Global Accelerator"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "summary": "大量互傳的節點放在同一可用區域，運算放在資料旁邊。",
+      "correctRationale": "跨可用區域與跨區域的傳輸都按量收費，最有效的做法是讓大量資料不要跨越邊界。批次工作可以重跑，適合集中在單一可用區域；分析的輸出很小，應移動運算，而不是反覆移動資料。",
+      "optionRationales": {
+        "A": "正確。同一可用區域內以私有 IP 傳輸通常免費；工作可以重跑，不需要多可用區域的可用性。",
+        "B": "節點仍然跨可用區域，傳輸費沒有消除，公有 IPv4 位址還會另外收費。",
+        "C": "跨區域傳輸費仍在，還會增加連接時數費與處理費。",
+        "D": "正確。把運算移到資料旁邊，跨區傳輸量就從整份資料集縮小為一份報表。",
+        "E": "它改善使用者連到應用程式的路徑，不會減少跨區讀取的資料量，還會增加費用。"
+      },
+      "commonTrap": "更換連線服務，卻沒有減少跨區傳輸量。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 降低傳輸費的路由設計",
+    "sources": [
+      {
+        "title": "Overview of Data Transfer Costs for Common Architectures",
+        "url": "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Understanding data transfer charges",
+        "url": "https://docs.aws.amazon.com/cur/latest/userguide/cur-data-transfers-charges.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料傳輸",
+      "可用區域",
+      "區域"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S44-0010",
+    "domain": "S4",
+    "task": "S44",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司用 Amazon API Gateway 的 REST API 提供匯率查詢。少數客戶常突然送出大量請求，迫使後端長期維持高容量；多數請求查的是五分鐘內不變的相同匯率。公司可以接受節流並非精準上限，也會用 AWS Budgets 監看。哪兩項做法最能避免後端過度配置？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "把後端容量固定在歷史最高請求量"
+      },
+      {
+        "id": "B",
+        "text": "以用量計畫與 API 金鑰，為每個客戶設定速率與配額"
+      },
+      {
+        "id": "C",
+        "text": "提高 API 的帳戶層級節流上限，讓突增請求通過"
+      },
+      {
+        "id": "D",
+        "text": "在 API 前加上 AWS Global Accelerator"
+      },
+      {
+        "id": "E",
+        "text": "啟用 API 快取，並把存留時間設為五分鐘"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "用節流抑制突增，用快取吸收重複查詢。",
+      "correctRationale": "兩個問題要分開處理。少數客戶的突增，用用量計畫設定每個客戶的速率與配額；大量重複查詢，用快取直接回應。後端只需處理較平穩且不重複的請求，就能縮小容量。快取本身按時數收費，因此適合重複率高的情況。",
+      "optionRationales": {
+        "A": "這正是目前過度配置的問題，離峰時會有大量閒置容量。",
+        "B": "正確。突增的請求會被節流，後端不必為少數客戶放大，也能減少對其他客戶的影響。",
+        "C": "更多請求會到達後端，需要的容量反而增加。",
+        "D": "它改善連線路徑，不會減少請求數，並會增加費用。",
+        "E": "正確。相同的查詢由快取回應，減少對後端的呼叫，而且符合資料更新的頻率。"
+      },
+      "commonTrap": "把節流當成精準的費用上限。它是盡力而為的機制，仍要搭配預算監看。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "8. 節流：不為突增的請求過度配置",
+    "sources": [
+      {
+        "title": "Usage plans and API keys for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Throttle requests to your REST APIs for better throughput in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Cache settings for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon API Gateway",
+      "節流",
+      "快取"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

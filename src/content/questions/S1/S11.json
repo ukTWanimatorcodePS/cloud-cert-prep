@@ -1,0 +1,1350 @@
+[
+  {
+    "id": "original-S11-0001",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家公司原本在 Amazon EC2 上自行安裝 MySQL，現在改用 Amazon RDS for MySQL。依共同責任模型，下列哪一項工作會從公司移轉給 AWS？",
+    "options": [
+      {
+        "id": "A",
+        "text": "設定哪些人員能讀取客戶資料表"
+      },
+      {
+        "id": "B",
+        "text": "修補資料庫軟體與底層作業系統"
+      },
+      {
+        "id": "C",
+        "text": "調整執行緩慢的 SQL 查詢語法"
+      },
+      {
+        "id": "D",
+        "text": "依機密程度替資料分類與標示"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "改用代管資料庫後，作業系統與資料庫軟體的修補交給 AWS。",
+      "correctRationale": "在 EC2 上自己安裝資料庫時，作業系統和資料庫軟體都要自己修補；RDS 由 AWS 代管這兩層，客戶則繼續負責資料、權限與查詢。",
+      "optionRationales": {
+        "A": "誰能存取資料屬於客戶的責任，換成代管服務也不會移轉。",
+        "B": "正確。RDS 是代管服務，資料庫軟體與作業系統的修補改由 AWS 負責。",
+        "C": "查詢效能和資料表設計、使用方式有關，RDS 文件把查詢調校列為客戶的工作。",
+        "D": "資料分類屬於「雲端裡面」的安全，仍由客戶自己做。"
+      },
+      "commonTrap": "以為換成代管服務後，資料與權限的責任也一起交給 AWS。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "1. 共同責任模型",
+    "sources": [
+      {
+        "title": "What is Amazon RDS?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "共同責任模型",
+      "Amazon RDS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0002",
+    "domain": "S1",
+    "task": "S11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家新創公司剛開通 AWS 帳戶。下列哪兩項是保護根使用者（root user）的建議做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "替根使用者建立存取金鑰，供自動化部署程式使用"
+      },
+      {
+        "id": "B",
+        "text": "註冊多個 MFA 裝置，優先使用安全金鑰或通行金鑰"
+      },
+      {
+        "id": "C",
+        "text": "把根使用者密碼交給資訊部門成員，方便輪流值班"
+      },
+      {
+        "id": "D",
+        "text": "另建管理身分處理日常工作，平時不登入根使用者"
+      },
+      {
+        "id": "E",
+        "text": "在根使用者附加唯讀的 IAM 政策，限制可用的動作"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "根使用者要用強的 MFA 保護，而且平時不用。",
+      "correctRationale": "AWS 的建議是替根使用者註冊 MFA（可註冊多個），不建立存取金鑰，並另外建立管理身分做日常工作。",
+      "optionRationales": {
+        "A": "根使用者的存取金鑰一旦外洩，等於交出整個帳戶，AWS 強烈建議不要建立。",
+        "B": "正確。多個裝置可以避免遺失後登不進去，安全金鑰與通行金鑰能抵抗網路釣魚。",
+        "C": "根使用者憑證不應共用，否則無法追查是誰做的，也擴大外洩風險。",
+        "D": "正確。根使用者權限過大，應留給非它不可的少數工作。",
+        "E": "身分型政策無法附加到根使用者，這個做法行不通。"
+      },
+      "commonTrap": "以為根使用者和一般 IAM 使用者一樣，可以用附加政策的方式縮小權限。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "practical",
+    "lessonSection": "4. 根使用者與 MFA",
+    "sources": [
+      {
+        "title": "Root user best practices for your AWS account",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Policies and permissions in AWS Identity and Access Management",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "根使用者",
+      "MFA"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0003",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "工程師的 IAM 政策允許對某個 S3 儲存貯體執行各種 S3 動作。同一個帳戶中，該儲存貯體的政策明確拒絕這位工程師執行 s3:DeleteObject，此外沒有其他相關政策。他嘗試刪除物件時會發生什麼事？",
+    "options": [
+      {
+        "id": "A",
+        "text": "刪除成功，因為身分型政策的優先順序較高"
+      },
+      {
+        "id": "B",
+        "text": "刪除成功，因為同帳戶內有一份政策允許即可"
+      },
+      {
+        "id": "C",
+        "text": "刪除被拒絕，因為明確拒絕優先於允許"
+      },
+      {
+        "id": "D",
+        "text": "刪除被拒絕，因為資源型政策會取代身分型政策"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "任何一份適用的政策寫了明確拒絕，請求就會被拒絕。",
+      "correctRationale": "判斷時先找明確拒絕，找到就結束。儲存貯體政策已明確拒絕刪除動作，IAM 政策中的允許不會改變結果。",
+      "optionRationales": {
+        "A": "兩種政策沒有誰優先的關係，明確拒絕寫在哪一邊都有效。",
+        "B": "「一邊允許就放行」的前提是沒有任何明確拒絕，這裡有。",
+        "C": "正確。只要有一份適用的政策明確拒絕，結果就是拒絕，不論允許寫在哪裡。",
+        "D": "結果雖然是拒絕，但理由不對：兩種政策會一起評估，沒有取代關係。"
+      },
+      "commonTrap": "只記得「同帳戶一邊允許就可以」，忘了要先確認沒有明確拒絕。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "5. 最小權限與政策判斷",
+    "sources": [
+      {
+        "title": "How AWS enforcement code logic evaluates requests to allow or deny access",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "IAM",
+      "政策判斷"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0004",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "帳戶甲的 IAM 角色要讀取帳戶乙的 S3 儲存貯體。帳戶乙的儲存貯體政策已允許該角色執行 s3:GetObject，物件沒有使用 KMS 金鑰加密，也沒有任何明確拒絕，但角色仍收到存取遭拒的錯誤。最可能缺少哪一項設定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "帳戶甲沒有在該角色的 IAM 政策中允許讀取"
+      },
+      {
+        "id": "B",
+        "text": "帳戶乙沒有替該角色建立同名的 IAM 使用者"
+      },
+      {
+        "id": "C",
+        "text": "兩個帳戶的 VPC 之間沒有建立對等互連"
+      },
+      {
+        "id": "D",
+        "text": "帳戶乙沒有關閉 S3 Block Public Access 設定"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "跨帳戶存取要資源端與身分端兩邊都允許。",
+      "correctRationale": "AWS 會在兩個帳戶各評估一次。資源所在的帳戶乙已允許，剩下的缺口就在請求者所在的帳戶甲：角色的身分型政策沒有允許這個動作。",
+      "optionRationales": {
+        "A": "正確。跨帳戶請求兩邊都要允許，帳戶甲的身分型政策也必須放行。",
+        "B": "跨帳戶存取不需要在對方帳戶建立使用者，政策直接指定角色即可。",
+        "C": "S3 的授權由 IAM 與儲存貯體政策決定，和 VPC 之間是否互連無關。",
+        "D": "指定特定角色的政策不算公開存取，封鎖公開存取不會擋下這個請求。"
+      },
+      "commonTrap": "把同帳戶「任一邊允許即可」的規則套到跨帳戶。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "7. 跨帳戶存取與資源型政策",
+    "sources": [
+      {
+        "title": "Cross-account policy evaluation logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Cross account resource access in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "跨帳戶",
+      "Amazon S3"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0005",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "稽核發現，一支在 Amazon EC2 上執行的影像處理程式把 IAM 使用者的存取金鑰寫在設定檔裡，用來讀寫 Amazon S3。公司希望不再保管長期憑證，而且維運負擔最低。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把存取金鑰移到 AWS Secrets Manager，並設定定期輪換"
+      },
+      {
+        "id": "B",
+        "text": "用 AWS KMS 加密設定檔，程式啟動時再解密取得金鑰"
+      },
+      {
+        "id": "C",
+        "text": "替每台執行個體各建一個 IAM 使用者，分散外洩風險"
+      },
+      {
+        "id": "D",
+        "text": "建立具備所需 S3 權限的 IAM 角色，掛到 EC2 執行個體"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "EC2 上的程式要存取 AWS，直接掛 IAM 角色。",
+      "correctRationale": "角色透過執行個體設定檔掛到 EC2 後，程式會取得自動更新的臨時憑證，同時解決「不保管長期憑證」與「維運負擔最低」兩個條件。",
+      "optionRationales": {
+        "A": "比寫在檔案裡安全，但仍在使用長期憑證，還多了一套輪換要維護。",
+        "B": "金鑰只是換個方式存放，長期憑證依然存在。",
+        "C": "長期金鑰的數量反而變多，保管與輪換的工作也跟著增加。",
+        "D": "正確。角色會自動提供並更新臨時憑證，程式不必保存任何金鑰。"
+      },
+      "commonTrap": "看到金鑰外洩就想找地方把金鑰藏好，而不是讓程式不必自行保管長期金鑰。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 角色、AWS STS 與臨時憑證",
+    "sources": [
+      {
+        "title": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "IAM 角色",
+      "Amazon EC2"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0006",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司把訂單服務與報表服務部署在同一個 Amazon ECS 叢集，兩者的容器可能跑在同一台 EC2 執行個體上。訂單服務只需要寫入 Amazon DynamoDB，報表服務只需要讀取 Amazon S3。要符合最小權限，該如何授權？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把兩種權限合併成一個角色，掛到 EC2 執行個體"
+      },
+      {
+        "id": "B",
+        "text": "在兩個服務的任務定義中，各自指定一個任務角色"
+      },
+      {
+        "id": "C",
+        "text": "替 EC2 執行個體掛上兩個角色，由容器各自選用"
+      },
+      {
+        "id": "D",
+        "text": "建立兩組存取金鑰，分別寫進兩個容器的環境變數"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "同一台主機上的容器要分開授權，用 ECS 任務角色。",
+      "correctRationale": "任務角色讓每個任務只拿到自己需要的權限，與它跑在哪一台主機無關，正好符合兩個服務權限不同的需求。",
+      "optionRationales": {
+        "A": "兩個服務都會拿到對方的權限，不符合最小權限。",
+        "B": "正確。任務角色以任務為單位授權，同一台主機上的容器也能有不同權限。",
+        "C": "一台 EC2 執行個體同時只能指派一個角色，這樣設定不了。",
+        "D": "這是長期憑證，容易外洩，也要自己輪換。"
+      },
+      "commonTrap": "習慣把角色掛在 EC2 上，忽略同一台主機上的程式會共用那份權限。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 角色、AWS STS 與臨時憑證",
+    "sources": [
+      {
+        "title": "Amazon ECS task IAM role",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon ECS",
+      "最小權限"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0007",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司聘請一家雲端成本分析廠商，對方需要讀取公司 AWS 帳戶中的資料，同時也服務許多其他客戶。公司不想分享長期憑證，還要避免廠商被其他客戶誘導而誤用公司的角色。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "建立信任廠商帳戶的 IAM 角色，並把角色 ARN 當機密保管"
+      },
+      {
+        "id": "B",
+        "text": "建立供廠商使用的 IAM 使用者，並每 90 天更換存取金鑰"
+      },
+      {
+        "id": "C",
+        "text": "建立信任廠商帳戶的 IAM 角色，並在信任政策要求外部 ID"
+      },
+      {
+        "id": "D",
+        "text": "在帳戶中建立廠商專用的 IAM 群組，並附加唯讀的政策"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "給第三方的跨帳戶角色要搭配外部 ID。",
+      "correctRationale": "跨帳戶角色讓廠商用臨時憑證存取，不必分享金鑰。廠商替每位客戶使用不同的外部 ID，信任政策檢查它，就能避免廠商被其他客戶誘導而動到你的帳戶。",
+      "optionRationales": {
+        "A": "角色 ARN 不是機密，可能被猜到或取得，擋不住混淆代理人問題。",
+        "B": "這仍是把長期憑證交給外部廠商，違反題目的條件。",
+        "C": "正確。角色提供臨時憑證，外部 ID 讓廠商只有在替你做事時才能擔任這個角色。",
+        "D": "群組不能被外部帳戶擔任，還是得先替廠商建立使用者。"
+      },
+      "commonTrap": "只做到跨帳戶角色就停下來，沒處理廠商同時服務多個客戶的風險。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. 跨帳戶存取與資源型政策",
+    "sources": [
+      {
+        "title": "Access to AWS accounts owned by third parties",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "The confused deputy problem",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "跨帳戶",
+      "外部 ID"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0008",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家金融公司用 AWS Organizations 管理 60 個成員帳戶。法規要求資源不得建立在核准的兩個 Region 以外，成員帳戶的管理員也不能例外，日後加入同一個 OU 的新帳戶也要自動適用。哪個做法最符合需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 OU 套用 SCP，拒絕核准 Region 以外的請求，並排除全球服務"
+      },
+      {
+        "id": "B",
+        "text": "在各帳戶建立 IAM 政策，拒絕核准 Region 以外的請求，並附加到角色"
+      },
+      {
+        "id": "C",
+        "text": "用 AWS Config 規則找出其他 Region 的資源，再通知帳戶管理員刪除"
+      },
+      {
+        "id": "D",
+        "text": "把允許使用的 Region 寫進內部規範，並由稽核人員每季抽查各帳戶"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "要讓整群帳戶都無法越線，用 SCP。",
+      "correctRationale": "SCP 劃出成員帳戶的權限上限，連帳戶管理員也受限。用 aws:RequestedRegion 條件拒絕送往其他 Region 的請求，並排除 IAM 等全球服務。少數能跨 Region 建立資源的操作，例如建立 S3 儲存貯體，要再加上該服務專用的條件。",
+      "optionRationales": {
+        "A": "正確。SCP 會限制 OU 內每個成員帳戶的身分，新帳戶加入 OU 就自動適用。",
+        "B": "帳戶管理員可以自行移除政策，新帳戶也要另外設定。",
+        "C": "這是事後偵測，資源已經建立了，不符合「不得建立」的要求。",
+        "D": "規範沒有技術上的強制力，也無法即時擋下違規。"
+      },
+      "commonTrap": "把「防止」和「找出」混在一起。AWS Config 能找出違規資源，但擋不住建立動作。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "8. 多帳戶治理",
+    "sources": [
+      {
+        "title": "Service control policies (SCPs)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS global condition context keys",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Organizations",
+      "SCP",
+      "Region"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0009",
+    "domain": "S1",
+    "task": "S11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "關於 AWS Organizations 的服務控制政策（SCP），下列哪兩項敘述正確？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "成員帳戶的根使用者也會受到 SCP 限制"
+      },
+      {
+        "id": "B",
+        "text": "SCP 允許某項服務後，使用者就取得該服務的權限"
+      },
+      {
+        "id": "C",
+        "text": "SCP 可以附加到單一 IAM 使用者，限制個人的權限"
+      },
+      {
+        "id": "D",
+        "text": "SCP 能限制組織外的身分存取組織內的儲存貯體"
+      },
+      {
+        "id": "E",
+        "text": "管理帳戶中的使用者與角色不受 SCP 限制"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "summary": "SCP 限制成員帳戶（含根使用者），但管不到管理帳戶，也不會給權限。",
+      "correctRationale": "SCP 是成員帳戶內所有身分的權限上限。它對管理帳戶沒有作用，也不負責授權。",
+      "optionRationales": {
+        "A": "正確。SCP 影響成員帳戶中的使用者與角色，包括根使用者。",
+        "B": "SCP 不會給權限，使用者仍需要 IAM 政策允許。",
+        "C": "SCP 附加在組織、OU 或帳戶；要限制單一使用者，可用 IAM 政策或許可界限。",
+        "D": "SCP 管的是組織內的身分；限制外部身分要用資源控制政策（RCP）或資源型政策。",
+        "E": "正確。這是官方建議管理帳戶不要放工作負載的原因之一。"
+      },
+      "commonTrap": "把 SCP 當成一般授權政策，以為寫了允許就等於給了權限。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "8. 多帳戶治理",
+    "sources": [
+      {
+        "title": "Service control policies (SCPs)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Authorization policies in AWS Organizations",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_authorization_policies.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "SCP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0010",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "集團預計一年內開設上百個 AWS 帳戶。平台團隊人力有限，希望依照現成的最佳做法快速建立多帳戶環境，開新帳戶時自動套用標準設定，並能在儀表板看到哪些帳戶不合規。哪個方案的維運負擔最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 AWS Organizations 開設帳戶，再自行撰寫腳本套用設定與彙整報表"
+      },
+      {
+        "id": "B",
+        "text": "用 AWS CloudFormation 範本逐一設定帳戶，並以試算表追蹤合規狀態"
+      },
+      {
+        "id": "C",
+        "text": "用單一 AWS 帳戶搭配多個 VPC 隔離各部門，並以標籤區分費用與權限"
+      },
+      {
+        "id": "D",
+        "text": "用 AWS Control Tower 建立 landing zone，以 Account Factory 開設帳戶"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "要現成的多帳戶治理方案，選 AWS Control Tower。",
+      "correctRationale": "Control Tower 依最佳做法建立 landing zone，Account Factory 用範本開帳戶，控制項與儀表板負責持續檢查，三項需求都有現成功能。",
+      "optionRationales": {
+        "A": "做得到，但腳本與報表要自己開發和維護，負擔較高。",
+        "B": "範本能統一設定，但開帳戶與追蹤合規仍靠人工。",
+        "C": "單一帳戶無法提供帳戶層級的隔離，也不符合開設上百個帳戶的需求。",
+        "D": "正確。它把帳戶範本、控制項與儀表板整合在一起，不必自己組裝。"
+      },
+      "commonTrap": "選了功能上可行、但要自己寫程式維護的方案，忽略「維運負擔最低」。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "8. 多帳戶治理",
+    "sources": [
+      {
+        "title": "What Is AWS Control Tower?",
+        "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Control Tower",
+      "多帳戶"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0011",
+    "domain": "S1",
+    "task": "S11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司有 1,500 名員工，帳號都在 Microsoft Entra ID 管理，並用 AWS Organizations 管理 25 個帳戶。公司希望員工用現有帳號單一登入各個 AWS 帳戶，各部門權限不同，而且不建立 IAM 使用者。應採取哪兩項做法？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "在每個帳戶建立與員工同名的 IAM 使用者並同步密碼"
+      },
+      {
+        "id": "B",
+        "text": "建立 Amazon Cognito 使用者集區，匯入員工的帳號"
+      },
+      {
+        "id": "C",
+        "text": "在 IAM Identity Center 把 Entra ID 設為身分來源"
+      },
+      {
+        "id": "D",
+        "text": "建立權限集，依部門群組指派到對應的 AWS 帳戶"
+      },
+      {
+        "id": "E",
+        "text": "建立一個共用的管理員角色，讓各部門的員工輪流使用"
+      }
+    ],
+    "correctOptionIds": [
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "summary": "外部身分提供者接上 IAM Identity Center，再用權限集授權。",
+      "correctRationale": "Identity Center 是員工登入多個 AWS 帳戶的集中入口。先接上 Entra ID 解決「用現有帳號登入」，再用權限集指派解決「各部門權限不同」。",
+      "optionRationales": {
+        "A": "題目要求不建立 IAM 使用者，而且 25 個帳戶的帳號很難維護。",
+        "B": "Cognito 是給 App 的顧客登入用的，不是用來管理員工登入多個 AWS 帳戶。",
+        "C": "正確。Identity Center 支援以外部身分提供者作為身分來源，員工用原本的帳號登入。",
+        "D": "正確。權限集會在各帳戶建立對應的角色，讓不同部門拿到不同權限。",
+        "E": "各部門權限不同，共用管理員角色違反最小權限，也難以追查。"
+      },
+      "commonTrap": "看到「使用者登入」就選 Cognito。先分清楚登入的是員工還是 App 的顧客。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "9. 聯合身分與公司目錄",
+    "sources": [
+      {
+        "title": "External identity providers",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Manage AWS accounts with permission sets",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "IAM Identity Center",
+      "聯合身分"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0012",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司在地端有一套 Microsoft Active Directory（AD）。現在要讓 EC2 上的 Windows 伺服器加入同一個網域，員工也沿用地端 AD 帳號登入相容的 AWS 應用程式。公司要求不在雲端存放目錄資料，也不做目錄同步。應該選擇哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Managed Microsoft AD，在雲端執行 AD 網域"
+      },
+      {
+        "id": "B",
+        "text": "AD Connector，把目錄要求轉送到地端的 AD"
+      },
+      {
+        "id": "C",
+        "text": "Simple AD，在雲端建立與 AD 相容的獨立目錄"
+      },
+      {
+        "id": "D",
+        "text": "IAM Identity Center 內建目錄，重建員工的帳號"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "只想沿用地端 AD、不在雲端存目錄，選 AD Connector。",
+      "correctRationale": "AD Connector 把驗證與查詢要求轉送給地端網域控制站，使用者與密碼仍在地端管理，符合「不存放、不同步」的條件。",
+      "optionRationales": {
+        "A": "這會在雲端建立一套真正的 AD，目錄資料就存在雲端。",
+        "B": "正確。它是目錄閘道，不在雲端快取資訊，也不需要同步目錄。",
+        "C": "它是獨立目錄，不支援和地端 AD 建立信任關係，也會把資料存在雲端。",
+        "D": "要重建帳號，也不能讓 Windows 伺服器加入地端網域。"
+      },
+      "commonTrap": "看到「Microsoft AD」就選 AWS Managed Microsoft AD。它適合在雲端需要完整 AD 功能的情況。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "9. 聯合身分與公司目錄",
+    "sources": [
+      {
+        "title": "AD Connector",
+        "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Directory Service?",
+        "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Directory Service"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0013",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "開發團隊使用 AWS 以外的 CI/CD 平台，把應用程式部署到 AWS。該平台能替每次工作簽發 OIDC 權杖。資安團隊要求平台上不得存放 AWS 長期憑證。應該怎麼做？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 IAM 建立 OIDC 身分提供者，讓工作以權杖換取臨時憑證"
+      },
+      {
+        "id": "B",
+        "text": "建立部署專用的 IAM 使用者，把存取金鑰存成平台的加密變數"
+      },
+      {
+        "id": "C",
+        "text": "建立部署專用的 IAM 使用者，並為這個使用者啟用 MFA 登入"
+      },
+      {
+        "id": "D",
+        "text": "在 EC2 掛上 IAM 角色，再把它的臨時憑證定期複製到平台上"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "AWS 外的平台能簽發 OIDC 權杖時，用 OIDC 聯合身分換臨時憑證。",
+      "correctRationale": "IAM 信任該平台的 OIDC 身分提供者後，每次工作可用權杖換到指定角色的臨時憑證，信任政策還能限定只接受特定的程式庫。",
+      "optionRationales": {
+        "A": "正確。每次工作用自己的權杖擔任角色，平台上不必存放任何 AWS 金鑰。",
+        "B": "加密存放仍是長期憑證，違反資安團隊的要求。",
+        "C": "啟用 MFA 後仍要保存長期金鑰，也不適合無人值守的部署流程。",
+        "D": "憑證很快就會過期，複製過程也多了外洩風險與維護工作。"
+      },
+      "commonTrap": "以為把金鑰加密存放就等於沒有長期憑證。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 角色、AWS STS 與臨時憑證",
+    "sources": [
+      {
+        "title": "OIDC federation",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Security best practices in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "OIDC",
+      "CI/CD",
+      "AWS STS"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0014",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "平台團隊想讓開發人員自行替 Lambda 函數建立 IAM 角色，但擔心有人建立權限過大的角色，再透過它取得管理員權限。哪個做法可以下放建立角色的工作，又能限制新角色的權限上限？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 AWS CloudTrail 記錄建立角色的動作，並每週檢查"
+      },
+      {
+        "id": "B",
+        "text": "把開發人員加入同一個 IAM 群組，統一附加許可政策"
+      },
+      {
+        "id": "C",
+        "text": "要求開發人員建立角色時，都要附加指定的許可界限"
+      },
+      {
+        "id": "D",
+        "text": "改由平台團隊審核申請單，再代替開發人員建立角色"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "要下放權限管理又怕越權，用許可界限。",
+      "correctRationale": "許可界限是身分型政策的上限，本身不給權限。規定新角色必須套用它，開發人員就無法建立出超過上限的角色。",
+      "optionRationales": {
+        "A": "這是事後稽核，檢查之前過大的角色已經可以使用。",
+        "B": "群組限制的是開發人員自己的權限，管不到他們建立出來的角色。",
+        "C": "正確。許可界限劃出上限，新角色即使附加了更大的政策，也用不到超出的部分。",
+        "D": "可以控管權限，但沒有把建立角色的工作下放出去。"
+      },
+      "commonTrap": "把許可界限當成授權工具。它只劃上限，角色仍要另外附加許可政策。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "5. 最小權限與政策判斷",
+    "sources": [
+      {
+        "title": "Permissions boundaries for IAM entities",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Security best practices in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "許可界限",
+      "IAM"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0015",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "公司有十多個專案，各專案成員只能管理自己專案的 EC2 執行個體。專案與資源經常增加，管理員不想每次都修改 IAM 政策。哪個授權設計最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "替每個專案建立角色，政策中列出該專案的執行個體 ARN"
+      },
+      {
+        "id": "B",
+        "text": "替每個專案建立群組，政策允許操作帳戶內的 EC2 資源"
+      },
+      {
+        "id": "C",
+        "text": "在資源加上專案標籤，用 AWS Config 檢查標籤是否齊全"
+      },
+      {
+        "id": "D",
+        "text": "在角色與資源加上專案標籤，政策比對兩者相同才允許"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "專案常變動時，用標籤做屬性型存取控制（ABAC）。",
+      "correctRationale": "ABAC 的政策比對身分與資源的標籤，一份政策就能涵蓋多個專案。新增專案時只要貼對標籤，不必改政策。",
+      "optionRationales": {
+        "A": "每次新增執行個體都要回頭改政策，正是管理員想避免的事。",
+        "B": "各專案成員會碰得到別人的執行個體，不符合需求。",
+        "C": "Config 只檢查標籤有沒有貼好，不會限制誰能操作。",
+        "D": "正確。這是 ABAC，新資源貼上正確標籤就納入管理，不必改政策。"
+      },
+      "commonTrap": "以為貼了標籤就有權限控管。標籤要寫進政策條件才會生效。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "3. IAM 的身分與政策",
+    "sources": [
+      {
+        "title": "Define permissions based on attributes with ABAC authorization",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ABAC",
+      "標籤"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0016",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "帳戶甲的資料處理程式以自己的 IAM 角色執行，需要在同一個工作中讀取帳戶甲的 DynamoDB 資料表，並把結果寫入帳戶乙的 S3 儲存貯體。團隊希望程式不必來回切換身分。哪個做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在帳戶乙建立可寫入儲存貯體的角色，讓程式在寫入前擔任它"
+      },
+      {
+        "id": "B",
+        "text": "在帳戶乙的儲存貯體政策與程式的角色政策中，都允許寫入動作"
+      },
+      {
+        "id": "C",
+        "text": "在帳戶乙建立 IAM 使用者，把存取金鑰交給帳戶甲的程式使用"
+      },
+      {
+        "id": "D",
+        "text": "在帳戶乙把儲存貯體設為可公開寫入，再用物件前綴區分資料來源"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要保留原本權限又存取對方資源，用資源型政策。",
+      "correctRationale": "經由資源型政策存取時，程式仍是原本的身分，兩邊的權限可以同時使用。因為是跨帳戶，角色自己的政策也要允許寫入。",
+      "optionRationales": {
+        "A": "擔任角色後會暫時放下原本的權限，讀寫兩邊就得來回切換身分。",
+        "B": "正確。資源型政策讓程式保留原本的權限，同時能寫入對方的儲存貯體。",
+        "C": "這是長期憑證，要保管與輪換，程式也得管理兩組身分。",
+        "D": "公開寫入讓任何人都能放檔案進來，前綴不是存取控制。"
+      },
+      "commonTrap": "一看到跨帳戶就選擔任角色，忘了擔任後會暫時失去原本的權限。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "7. 跨帳戶存取與資源型政策",
+    "sources": [
+      {
+        "title": "Cross account resource access in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資源型政策",
+      "跨帳戶"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0017",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "總公司把共用設定檔放在一個 S3 儲存貯體，要讓 AWS Organizations 組織內的各帳戶讀取。組織的帳戶每個月都會增減，團隊希望不必跟著修改儲存貯體政策，也不能讓組織外的帳戶讀取。應該怎麼設定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在儲存貯體政策的 Principal 中，逐一列出目前的帳戶號碼"
+      },
+      {
+        "id": "B",
+        "text": "在儲存貯體政策加上 aws:SourceIp 條件，指定總公司的 IP 範圍"
+      },
+      {
+        "id": "C",
+        "text": "在儲存貯體政策加上 aws:PrincipalOrgID 條件，指定組織 ID"
+      },
+      {
+        "id": "D",
+        "text": "在組織的根層級套用 SCP，允許各帳戶執行 s3:GetObject 動作"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "只開放給自己組織內的帳戶，用 aws:PrincipalOrgID 條件。",
+      "correctRationale": "aws:PrincipalOrgID 比對請求者所屬的組織 ID，可以取代逐一列出帳戶。帳戶加入或離開組織時，政策不必修改。",
+      "optionRationales": {
+        "A": "帳戶每個月增減都要改政策，不符合需求。",
+        "B": "這是限制來源位址，和請求者是否屬於組織無關。",
+        "C": "正確。條件比對請求者所屬的組織，帳戶增減時自動適用。",
+        "D": "SCP 不會給權限，也不會開放這個儲存貯體。"
+      },
+      "commonTrap": "用 SCP 來「開放」權限。SCP 只劃上限，真正的授權要寫在儲存貯體政策與各帳戶的 IAM 政策。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 跨帳戶存取與資源型政策",
+    "sources": [
+      {
+        "title": "AWS global condition context keys",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Policies and permissions in AWS Identity and Access Management",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon S3",
+      "AWS Organizations"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0018",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "資安團隊想知道組織內有哪些 S3 儲存貯體、IAM 角色與 KMS 金鑰已經開放給組織以外的對象使用，並在日後出現新的對外分享時收到發現項目。應該使用哪個工具？",
+    "options": [
+      {
+        "id": "A",
+        "text": "IAM Access Analyzer"
+      },
+      {
+        "id": "B",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "C",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Inspector"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "找出對外分享的資源，用 IAM Access Analyzer。",
+      "correctRationale": "把組織設為信任範圍後，Access Analyzer 會持續分析支援的資源，只要政策允許信任範圍外的對象存取，就產生發現項目。",
+      "optionRationales": {
+        "A": "正確。它分析資源型政策，替每個分享給信任範圍以外對象的資源產生發現項目。",
+        "B": "它提供最佳做法檢查，並不分析角色信任政策或 KMS 金鑰政策的對外分享。",
+        "C": "它從活動紀錄偵測可疑行為，不是盤點誰有權限存取資源。",
+        "D": "它掃描軟體漏洞與網路暴露，不分析資源型政策。"
+      },
+      "commonTrap": "把「誰有權限」和「有沒有可疑行為」混在一起。前者看政策，後者看活動。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "5. 最小權限與政策判斷",
+    "sources": [
+      {
+        "title": "Using AWS Identity and Access Management Access Analyzer",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "IAM Access Analyzer"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0019",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "一家醫療機構要把病歷系統搬上 AWS。規定要求資料與備份都留在臺灣，而且單一資料中心發生火災時，系統仍要能繼續運作。哪個部署方式符合需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "部署在台北 Region，並在東京 Region 建立備援"
+      },
+      {
+        "id": "B",
+        "text": "部署在台北 Region，並分散到多個可用區域"
+      },
+      {
+        "id": "C",
+        "text": "部署在台北 Region 的單一可用區域，並每天備份"
+      },
+      {
+        "id": "D",
+        "text": "部署在東京 Region，並用 CloudFront 就近提供內容"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "資料不能出境又要耐機房事故：境內 Region 加多個可用區域。",
+      "correctRationale": "Region 決定資料放在哪裡，可用區域決定能不能承受單一機房故障。台北 Region 有三個可用區域，分散部署可以同時滿足兩個條件。",
+      "optionRationales": {
+        "A": "備援資料會離開臺灣，違反規定。",
+        "B": "正確。資料留在同一個 Region，各可用區域實體隔離，可以承受單一機房事故。",
+        "C": "該可用區域發生火災時系統會中斷，得花時間還原。",
+        "D": "資料存放在日本，不符合留在臺灣的規定。"
+      },
+      "commonTrap": "看到「備援」就選第二個 Region，忽略資料落地的限制。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "2. Region 與可用區域",
+    "sources": [
+      {
+        "title": "AWS Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Regions",
+        "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Region",
+      "可用區域"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0020",
+    "domain": "S1",
+    "task": "S11",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "資安主管要求逐步收斂既有 IAM 角色過大的權限，朝最小權限前進。下列哪三項做法有助於達成？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 IAM Access Analyzer 依 CloudTrail 紀錄產生較精確的政策"
+      },
+      {
+        "id": "B",
+        "text": "先給開發人員管理員權限，再靠 CloudTrail 追查濫用"
+      },
+      {
+        "id": "C",
+        "text": "查看上次存取資訊，移除長期沒有使用的服務權限"
+      },
+      {
+        "id": "D",
+        "text": "讓多個應用程式共用一個角色，減少要維護的政策數量"
+      },
+      {
+        "id": "E",
+        "text": "把客戶受管政策換成 AWS 受管政策，由 AWS 收斂權限"
+      },
+      {
+        "id": "F",
+        "text": "在政策中加入條件，限制請求來源並要求使用 TLS"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "F"
+    ],
+    "explanation": {
+      "summary": "看實際使用情形縮小權限，並用條件限制範圍。",
+      "correctRationale": "收斂權限要有依據：Access Analyzer 與上次存取資訊告訴你實際用了什麼，條件則進一步限制在什麼情況下可以用。",
+      "optionRationales": {
+        "A": "正確。它根據實際使用過的動作產生政策範本，適合用來縮小權限。",
+        "B": "這會擴大權限，稽核紀錄也只能事後追查。",
+        "C": "正確。上次存取資訊能看出哪些權限沒在用，是收斂權限的依據。",
+        "D": "每個程式都會拿到別人的權限，方向相反。",
+        "E": "AWS 受管政策為通用情境設計，給的權限可能比實際需要的多。",
+        "F": "正確。條件讓允許的範圍更窄，只在符合情境時才放行。"
+      },
+      "commonTrap": "以為 AWS 受管政策一定符合最小權限。它適合起步，之後要換成自己的政策。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "5. 最小權限與政策判斷",
+    "sources": [
+      {
+        "title": "Security best practices in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Refine permissions in AWS using last accessed information",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Using AWS Identity and Access Management Access Analyzer",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "最小權限",
+      "IAM Access Analyzer"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S11-0021",
+    "domain": "S1",
+    "task": "S11",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "工程師平常以開發帳戶的 IAM 使用者工作，偶爾要進入正式帳戶排除故障。公司不想在正式帳戶另建使用者，並要求進入正式帳戶前要先通過 MFA。應該怎麼設計？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在正式帳戶建立同名的 IAM 使用者，並要求登入主控台時使用 MFA"
+      },
+      {
+        "id": "B",
+        "text": "在兩個帳戶的 VPC 之間建立對等互連，並用安全群組限制來源 IP"
+      },
+      {
+        "id": "C",
+        "text": "把正式帳戶的根使用者憑證存在保險箱，需要時由主管取出並登入"
+      },
+      {
+        "id": "D",
+        "text": "在正式帳戶建立信任開發帳戶的角色，並在信任政策加上 MFA 條件"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "跨帳戶切換角色，並在信任政策要求 MFA。",
+      "correctRationale": "信任政策決定誰能擔任角色。加上 aws:MultiFactorAuthPresent 條件後，沒有通過 MFA 的請求就無法擔任，也就拿不到正式帳戶的權限。",
+      "optionRationales": {
+        "A": "題目要求不在正式帳戶另建使用者。",
+        "B": "這是網路連線，沒有給予 AWS 資源的操作權限，也沒有 MFA。",
+        "C": "根使用者不應用來處理日常故障，權限也過大。",
+        "D": "正確。工程師通過 MFA 後才能切換到這個角色，取得正式帳戶的臨時憑證。"
+      },
+      "commonTrap": "把 MFA 條件和登入主控台的 MFA 混為一談。前者寫在政策條件裡，控制能不能擔任角色。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "4. 根使用者與 MFA",
+    "sources": [
+      {
+        "title": "Secure API access with MFA",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS global condition context keys",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "MFA",
+      "切換角色"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

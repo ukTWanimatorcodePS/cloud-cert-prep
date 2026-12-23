@@ -1,0 +1,901 @@
+[
+  {
+    "id": "original-F22-0001",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服助理引用了一條公司從未訂過的退貨規定，語氣肯定，還附上不存在的條號。這種現象稱為什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "幻覺"
+      },
+      {
+        "id": "B",
+        "text": "延遲"
+      },
+      {
+        "id": "C",
+        "text": "低度擬合"
+      },
+      {
+        "id": "D",
+        "text": "資料標註"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "編出聽起來合理但不存在的內容，是幻覺。",
+      "correctRationale": "生成式模型是在預測可能的內容，不是查證事實，所以可能產生流暢卻錯誤的回答。",
+      "optionRationales": {
+        "A": "正確。內容是虛構的，卻說得像真的一樣。",
+        "B": "延遲是等待回應的時間，與內容真假無關。",
+        "C": "低度擬合是模型沒有學會資料中的規律，不是指虛構規定的現象。",
+        "D": "標註是替訓練資料加上答案。"
+      },
+      "commonTrap": "回答語氣肯定、格式完整，不代表內容正確。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "生成式 AI 的限制",
+    "sources": [
+      {
+        "title": "What Are AI Hallucinations? - AWS",
+        "url": "https://aws.amazon.com/what-is/ai-hallucinations/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "幻覺"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0002",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "測試人員用同一句提示問了模型兩次，得到兩個用詞不同、但內容都正確的回答。這最能說明生成式 AI 的哪一項特性？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可解釋性不足"
+      },
+      {
+        "id": "B",
+        "text": "輸出的不確定性"
+      },
+      {
+        "id": "C",
+        "text": "訓練資料的偏差"
+      },
+      {
+        "id": "D",
+        "text": "上下文視窗不足"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "同樣輸入得到不同輸出，是不確定性。",
+      "correctRationale": "模型產生內容時，會從多個可能的 Token 中選擇下一個，所以相同提示也可能得到不同的回答。",
+      "optionRationales": {
+        "A": "這是指難以說明回答的理由，題目談的是兩次結果不同。",
+        "B": "正確。輸入相同，輸出仍可能改變。",
+        "C": "偏差是對不同群體不平衡，題目沒有這種情況。",
+        "D": "視窗不足會放不下內容，不是兩次用詞不同的原因。"
+      },
+      "commonTrap": "回答不同不等於幻覺，兩個回答也可能都正確。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "生成式 AI 的限制",
+    "sources": [
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Influence response generation with inference parameters - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "不確定性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0003",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "行銷部門用同一個基礎模型寫廣告標題、整理會議紀錄，也用來翻譯電子郵件，只要更換提示即可。這最能展現生成式 AI 的哪一項優點？",
+    "options": [
+      {
+        "id": "A",
+        "text": "回答結果固定不變"
+      },
+      {
+        "id": "B",
+        "text": "決策理由清楚透明"
+      },
+      {
+        "id": "C",
+        "text": "能適應多種不同工作"
+      },
+      {
+        "id": "D",
+        "text": "不需要人員檢查內容"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "同一個模型做多種工作，展現的是適應力。",
+      "correctRationale": "基礎模型學過多樣的資料，換個提示就能處理不同工作，不必為每項工作各訓練一個模型。",
+      "optionRationales": {
+        "A": "生成式 AI 的回答可能每次不同。",
+        "B": "大型模型的內部通常難以解釋。",
+        "C": "正確。更換提示就能用在不同工作。",
+        "D": "內容可能有錯，重要用途仍應由人檢查。"
+      },
+      "commonTrap": "不要把生成式 AI 的限制當成優點。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "生成式 AI 的優點",
+    "sources": [
+      {
+        "title": "What are Foundation Models? - AWS",
+        "url": "https://aws.amazon.com/what-is/foundation-models/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "適應力"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0004",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "某公司想用大型語言模型自動核定保險理賠。測試時答案大多正確，但稽核人員問「為什麼這件被拒絕」，團隊說不出模型的判斷依據。最主要的問題是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型的回應速度太慢"
+      },
+      {
+        "id": "B",
+        "text": "模型不會產生文字內容"
+      },
+      {
+        "id": "C",
+        "text": "模型的輸入 Token 太少"
+      },
+      {
+        "id": "D",
+        "text": "模型的可解釋性不足"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "說不出模型的判斷理由，是可解釋性不足。",
+      "correctRationale": "大型模型的內部很複雜，像黑箱。即使答案正確，也不容易說明理由，在需要稽核的工作中會成為風險。",
+      "optionRationales": {
+        "A": "題目沒有提到等待時間的問題。",
+        "B": "模型能回答，問題在於無法說明依據。",
+        "C": "輸入數量不是稽核人員提出的問題。",
+        "D": "正確。無法說明判斷過程，難以滿足稽核要求。"
+      },
+      "commonTrap": "準確不代表可解釋，兩者要分開評估。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "生成式 AI 的限制",
+    "sources": [
+      {
+        "title": "MLOPS01-BP02 Discuss and agree on the level of model explainability",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What Is Explainable AI? - AWS",
+        "url": "https://aws.amazon.com/what-is/explainable-ai/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "可解釋性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0005",
+    "domain": "F2",
+    "task": "F22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "主管想了解生成式 AI 的限制。下列哪兩項屬於常見的限制？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "無法用日常語言和使用者互動"
+      },
+      {
+        "id": "B",
+        "text": "可能產生看似合理的錯誤內容"
+      },
+      {
+        "id": "C",
+        "text": "換一種工作就得重新訓練模型"
+      },
+      {
+        "id": "D",
+        "text": "同樣的提示可能得到不同回答"
+      },
+      {
+        "id": "E",
+        "text": "無法協助產生文章或圖片"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "幻覺與不確定性是生成式 AI 的常見限制。",
+      "correctRationale": "模型可能編出錯誤內容，也可能對同樣的提示給出不同回答。因此重要用途需要查證與測試。",
+      "optionRationales": {
+        "A": "用日常語言對話是它的優點。",
+        "B": "正確。這就是幻覺。",
+        "C": "基礎模型可以透過提示做不同工作，不必每次重新訓練。",
+        "D": "正確。這就是不確定性。",
+        "E": "產生文章與圖片是它的主要能力。"
+      },
+      "commonTrap": "先分清楚能力與限制，再判斷題目要的是哪一種。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "生成式 AI 的限制",
+    "sources": [
+      {
+        "title": "What Are AI Hallucinations? - AWS",
+        "url": "https://aws.amazon.com/what-is/ai-hallucinations/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "限制"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0006",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "購物網站要即時把客人的短訊息分成五種簡單主題。大型與小型模型在測試中的正確程度相近，團隊希望回應快、費用低。應該怎麼選？",
+    "options": [
+      {
+        "id": "A",
+        "text": "選小型模型，品質足夠且較快較省"
+      },
+      {
+        "id": "B",
+        "text": "選大型模型，因為參數較多較安全"
+      },
+      {
+        "id": "C",
+        "text": "選圖片生成模型，讓分類更有創意"
+      },
+      {
+        "id": "D",
+        "text": "兩個模型都呼叫，再隨機選一個答案"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "品質相近時，選較快、較省的小型模型。",
+      "correctRationale": "小型模型通常延遲與成本較低。既然測試顯示品質已經足夠，就沒有必要使用更大的模型。",
+      "optionRationales": {
+        "A": "正確。符合品質、速度與成本三項要求。",
+        "B": "參數較多通常較慢、較貴，題目也看不出品質優勢。",
+        "C": "題目是短訊息分類，不需要產生圖片。",
+        "D": "呼叫兩次會增加費用，隨機選擇也沒有改善品質。"
+      },
+      "commonTrap": "以為模型愈大愈好。應該選「足夠好」且符合條件的模型。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "選擇模型要看什麼",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "A comprehensive foundation model selection framework for generative AI - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/beyond-the-basics-a-comprehensive-foundation-model-selection-framework-for-generative-ai/",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "延遲",
+      "成本",
+      "模型複雜度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0007",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "研究單位要讓模型一次閱讀一份 300 頁的報告，並比較前後章節的說法是否矛盾。選模型時，哪一項能力最需要先確認？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能產生的圖片解析度是否夠高"
+      },
+      {
+        "id": "B",
+        "text": "上下文視窗能否容納整份報告"
+      },
+      {
+        "id": "C",
+        "text": "是否支援多種語音的朗讀風格"
+      },
+      {
+        "id": "D",
+        "text": "是否能在一秒內完成短句回答"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "要一次讀完長文件，先看上下文視窗。",
+      "correctRationale": "上下文視窗決定模型一次能處理多少 Token。放不下整份報告，就無法一次比較前後章節。",
+      "optionRationales": {
+        "A": "這項工作不需要產生圖片。",
+        "B": "正確。長文件能否一次放入，是最先要滿足的條件。",
+        "C": "朗讀風格與閱讀報告無關。",
+        "D": "題目沒有要求立即回應，短句速度也不能代表長文件能力。"
+      },
+      "commonTrap": "先從工作需求找出必要能力，再比較其他條件。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "選擇模型要看什麼",
+    "sources": [
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Definitions - Agentic AI Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "上下文視窗",
+      "模型能力"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0008",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "歐洲的醫療公司依規定須讓病患資料在歐洲境內處理。團隊正在比較四個模型。最合適的第一步是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先選公開排行榜分數最高的模型"
+      },
+      {
+        "id": "B",
+        "text": "先選單次呼叫價格最低的模型"
+      },
+      {
+        "id": "C",
+        "text": "先排除無法符合資料處理地點的模型"
+      },
+      {
+        "id": "D",
+        "text": "先部署回答最長、內容最完整的模型"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "合規是不能妥協的條件，先用它篩選。",
+      "correctRationale": "資料處理地點是法規要求。先排除不符合的模型，再從剩下的模型比較品質、延遲與成本。",
+      "optionRationales": {
+        "A": "分數再高，不符合規定也不能使用。",
+        "B": "價格低不能抵銷違反規定的風險。",
+        "C": "正確。先滿足必要條件，再比較其他因素。",
+        "D": "回答長度不代表品質，也沒有處理法規要求。"
+      },
+      "commonTrap": "把合規當成最後才處理的項目，可能要整個重來。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "選擇模型要看什麼",
+    "sources": [
+      {
+        "title": "Route model inference requests across AWS Regions with cross-Region inference - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "合規"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0009",
+    "domain": "F2",
+    "task": "F22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "銀行要替手機 App 選擇客服模型。客人會用中文提問，希望幾秒內得到回答，預估每天有數萬次對話。哪三項是最相關的選擇因素？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "中文理解與回答品質"
+      },
+      {
+        "id": "B",
+        "text": "模型名稱是否容易記住"
+      },
+      {
+        "id": "C",
+        "text": "回應延遲與同時服務量"
+      },
+      {
+        "id": "D",
+        "text": "圖片生成的藝術風格"
+      },
+      {
+        "id": "E",
+        "text": "開發公司成立的年數"
+      },
+      {
+        "id": "F",
+        "text": "長期使用的 Token 成本"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "F"
+    ],
+    "explanation": {
+      "summary": "依情境看語言品質、延遲與流量、長期成本。",
+      "correctRationale": "題目提到中文、幾秒內回答與每天數萬次對話，分別對應能力、效能與成本。",
+      "optionRationales": {
+        "A": "正確。客人使用中文，語言品質是必要能力。",
+        "B": "名稱好不好記不影響服務效果。",
+        "C": "正確。客人在等，而且同時使用的人多。",
+        "D": "文字客服不需要產生圖片。",
+        "E": "成立年數不能直接說明模型是否符合需求。",
+        "F": "正確。使用量大時，每次的小差距會累積成大筆費用。"
+      },
+      "commonTrap": "回到題目的條件，逐項對應需要的因素。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "選擇模型要看什麼",
+    "sources": [
+      {
+        "title": "A comprehensive foundation model selection framework for generative AI - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/beyond-the-basics-a-comprehensive-foundation-model-selection-framework-for-generative-ai/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "模型選擇"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0010",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "電商用 AI 改寫商品介紹。主管想知道看過頁面的訪客中，完成購買的比例有沒有提高。應該看哪一個指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "回應延遲"
+      },
+      {
+        "id": "B",
+        "text": "顧客終身價值"
+      },
+      {
+        "id": "C",
+        "text": "跨領域表現"
+      },
+      {
+        "id": "D",
+        "text": "轉換率"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "完成目標行動的比例是轉換率。",
+      "correctRationale": "轉換率是完成目標行動的人占全部訪客的比例。這裡的目標行動是購買，可比較改寫前後的變化。",
+      "optionRationales": {
+        "A": "它衡量等待時間，不是購買比例。",
+        "B": "它看顧客長期帶來的總價值，不是單次造訪的購買比例。",
+        "C": "它衡量模型在不同領域的表現。",
+        "D": "正確。購買人數除以訪客人數，就是這裡的轉換率。"
+      },
+      "commonTrap": "看到和顧客有關，就選顧客終身價值。先分清楚是比例還是長期金額。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "商業價值與指標",
+    "sources": [
+      {
+        "title": "MLCOST06-BP02 Monitor return on investment for ML models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "轉換率"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0011",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "電信公司用 AI 改善客服後，想評估每位顧客在整段往來期間帶來的總價值是否提高。最適合的指標是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "轉換率"
+      },
+      {
+        "id": "B",
+        "text": "顧客終身價值"
+      },
+      {
+        "id": "C",
+        "text": "模型準確度"
+      },
+      {
+        "id": "D",
+        "text": "每次呼叫的 Token 數"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "看整段往來期間的總價值，用顧客終身價值。",
+      "correctRationale": "顧客終身價值估計一位顧客從開始到結束往來所帶來的價值。服務改善後，顧客留得更久，數字可能提高。",
+      "optionRationales": {
+        "A": "轉換率看完成某項行動的比例，不看長期總價值。",
+        "B": "正確。它看的是長期關係帶來的價值。",
+        "C": "它只說明結果是否正確，不代表顧客帶來的價值。",
+        "D": "它影響使用成本，不能衡量顧客價值。"
+      },
+      "commonTrap": "關鍵字是「整段往來期間」，不是某個月或某次購買。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "商業價值與指標",
+    "sources": [
+      {
+        "title": "MLCOST06-BP02 Monitor return on investment for ML models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "顧客終身價值"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0012",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司只想維護一個 AI 助理，同時服務法務、業務與工程部門。評估時要確認它在三種專業的工作上都有穩定表現。這是在評估什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每位使用者平均營收"
+      },
+      {
+        "id": "B",
+        "text": "模型的推論延遲"
+      },
+      {
+        "id": "C",
+        "text": "模型的跨領域表現"
+      },
+      {
+        "id": "D",
+        "text": "顧客終身價值"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "同一個模型在不同領域的表現，是跨領域表現。",
+      "correctRationale": "模型在某個專業表現好，不代表其他專業也好。若要共用同一個助理，就要分別測試各領域的工作。",
+      "optionRationales": {
+        "A": "它計算平均每人帶來的營收，不能說明專業能力。",
+        "B": "它衡量回應要等多久，不是各領域的品質。",
+        "C": "正確。用三種專業的工作分別測試，再比較結果。",
+        "D": "它看顧客長期帶來的價值，與內部助理的能力無關。"
+      },
+      "commonTrap": "只測一個部門就推論其他部門也適用。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "商業價值與指標",
+    "sources": [
+      {
+        "title": "A comprehensive foundation model selection framework for generative AI - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/beyond-the-basics-a-comprehensive-foundation-model-selection-framework-for-generative-ai/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "跨領域表現"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0013",
+    "domain": "F2",
+    "task": "F22",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "訂閱制 App 加入 AI 功能後，團隊把當月總營收除以當月使用者人數，再和導入前比較。這是哪一個指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "投資報酬率"
+      },
+      {
+        "id": "B",
+        "text": "轉換率"
+      },
+      {
+        "id": "C",
+        "text": "召回率"
+      },
+      {
+        "id": "D",
+        "text": "每位使用者平均營收"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "總營收除以使用者人數，是每位使用者平均營收。",
+      "correctRationale": "這個指標反映平均每位使用者在一段期間帶來多少營收，可以用來觀察新功能是否提高收入。",
+      "optionRationales": {
+        "A": "投資報酬率要把投入成本一起算進來。",
+        "B": "轉換率是完成行動的人數比例，不是平均金額。",
+        "C": "召回率是模型指標，看該找到的有多少被找到。",
+        "D": "正確。計算方式就是營收除以使用者人數。"
+      },
+      "commonTrap": "營收增加不等於投資報酬率高，後者還要考慮成本。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "商業價值與指標",
+    "sources": [
+      {
+        "title": "AIF-C01 考試指南：Content Domain 2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "每位使用者平均營收"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F22-0014",
+    "domain": "F2",
+    "task": "F22",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服主管要計算 AI 助理的投資報酬率。下列哪兩項應該算進「成本」？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "每件客服案件省下的處理時間"
+      },
+      {
+        "id": "B",
+        "text": "人員抽查與修正 AI 回答的工時"
+      },
+      {
+        "id": "C",
+        "text": "顧客滿意度提高後增加的續約收入"
+      },
+      {
+        "id": "D",
+        "text": "模型使用費與系統維護費"
+      },
+      {
+        "id": "E",
+        "text": "因回覆較快而減少流失的營收"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "人工審查、模型使用與維護都是成本。",
+      "correctRationale": "投資報酬率要把投入與效益放在一起比。除了模型費用，審查與維護所需的人力也要計入。",
+      "optionRationales": {
+        "A": "省下的時間屬於效益。",
+        "B": "正確。為了確保品質而投入的人力也是成本。",
+        "C": "增加的收入屬於效益。",
+        "D": "正確。這些是持續發生的支出。",
+        "E": "避免流失的營收屬於效益。"
+      },
+      "commonTrap": "只算模型費用，漏掉人工審查與維護，會高估投資報酬率。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "商業價值與指標",
+    "sources": [
+      {
+        "title": "Delivering and sustaining the value of a generative AI application - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "MLCOST02-BP01 Identify if machine learning is the right solution",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "ROI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

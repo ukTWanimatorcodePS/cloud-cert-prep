@@ -1,0 +1,894 @@
+[
+  {
+    "id": "original-F13-0001",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊已經訓練好三個候選模型，下一步要用模型沒看過的資料比較它們的表現，再決定要上線哪一個。這是機器學習管線的哪一個階段？",
+    "options": [
+      {
+        "id": "A",
+        "text": "特徵工程"
+      },
+      {
+        "id": "B",
+        "text": "資料前處理"
+      },
+      {
+        "id": "C",
+        "text": "模型評估"
+      },
+      {
+        "id": "D",
+        "text": "模型監控"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "用沒看過的資料比較候選模型，是評估階段。",
+      "correctRationale": "評估位於訓練之後、部署之前，目的是確認模型面對新資料也有好表現，再決定是否上線。",
+      "optionRationales": {
+        "A": "特徵工程在訓練之前，負責做出有用的輸入欄位。",
+        "B": "資料前處理在訓練之前，負責清理原始資料。",
+        "C": "正確。訓練後、部署前，用沒看過的資料檢查表現。",
+        "D": "監控在部署之後，看的是線上持續的表現。"
+      },
+      "commonTrap": "評估和監控都會看表現，差別是評估在上線前，監控在上線後。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "機器學習管線的階段",
+    "sources": [
+      {
+        "title": "Machine learning lifecycle - Machine Learning Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "管線"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0002",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "資料已清理乾淨。分析師再用每位會員的登入時間，算出「距離上次登入幾天」和「近 30 天登入次數」兩個新欄位，供模型學習。這項工作屬於什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "特徵工程"
+      },
+      {
+        "id": "B",
+        "text": "資料標註"
+      },
+      {
+        "id": "C",
+        "text": "模型調校"
+      },
+      {
+        "id": "D",
+        "text": "資料收集"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "把原始資料變成更有用的輸入，是特徵工程。",
+      "correctRationale": "登入時間本身不容易直接使用，換算成天數與次數後，更能反映會員的活躍程度。這是在建立特徵。",
+      "optionRationales": {
+        "A": "正確。從既有資料做出對預測更有用的新欄位。",
+        "B": "標註是替資料加上正確答案，例如標記是否流失。",
+        "C": "調校是調整模型的設定，這裡改變的是輸入資料。",
+        "D": "收集是取得資料；題目用的是已經有的資料。"
+      },
+      "commonTrap": "前處理是把資料弄乾淨，特徵工程是做出新的有用欄位。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "機器學習管線的階段",
+    "sources": [
+      {
+        "title": "Data processing - Machine Learning Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-processing.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "特徵工程"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0003",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家公司第一次使用基礎模型，需求是一般的文章摘要，希望最快開始，也不想投入訓練成本。最適合的模型來源是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "蒐集公開文章，從頭訓練自己的模型"
+      },
+      {
+        "id": "B",
+        "text": "直接使用現成的預訓練模型"
+      },
+      {
+        "id": "C",
+        "text": "先標註大量摘要，再微調開源模型"
+      },
+      {
+        "id": "D",
+        "text": "用公司文件持續預訓練既有模型"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "一般需求先用現成的預訓練模型。",
+      "correctRationale": "摘要是基礎模型常見的能力，直接使用預訓練模型不必準備訓練資料，時間與成本都最低。",
+      "optionRationales": {
+        "A": "從頭訓練掌控度最高，但資料、運算與專業的要求也最高。",
+        "B": "正確。需求一般，現成模型就能快速開始。",
+        "C": "微調需要準備資料與訓練，應在現成模型不夠用時再考慮。",
+        "D": "持續預訓練同樣需要大量資料與運算，不符合最快開始的條件。"
+      },
+      "commonTrap": "不要一開始就想自己訓練。先試最省力的做法，不夠再往下走。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "基礎模型從哪裡來",
+    "sources": [
+      {
+        "title": "MLCOST02-BP02 Perform a tradeoff analysis between custom and pre-trained models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "基礎模型來源"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0004",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "新創公司只有兩位工程師，想在網站加入文字問答功能。流量時高時低，他們不想管理主機，希望透過 API 就能使用基礎模型。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在 Amazon EC2 上自行託管開源模型"
+      },
+      {
+        "id": "B",
+        "text": "在 Amazon EKS 上部署模型並設定擴展"
+      },
+      {
+        "id": "C",
+        "text": "用 Amazon SageMaker AI 從頭訓練模型"
+      },
+      {
+        "id": "D",
+        "text": "透過 Amazon Bedrock 的 API 呼叫模型"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "不想管主機、想用 API，選受管 API 服務。",
+      "correctRationale": "Amazon Bedrock 是受管服務，工程師呼叫 API 就能使用基礎模型，不必準備與維護運算資源。",
+      "optionRationales": {
+        "A": "自行託管要自己管理主機、擴展與更新，負擔較重。",
+        "B": "仍要自己管理容器、部署與擴展設定，不符合人力條件。",
+        "C": "從頭訓練的時間與成本高，也不是問答功能的必要條件。",
+        "D": "正確。維運負擔低，流量變動時也不用自己調整主機。"
+      },
+      "commonTrap": "自行託管的掌控度較高，但題目強調的是人力少、不想管主機。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "在正式環境使用模型的方法",
+    "sources": [
+      {
+        "title": "What is Amazon Bedrock?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Choosing a generative AI service - AWS",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "受管 API",
+      "Amazon Bedrock"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0005",
+    "domain": "F1",
+    "task": "F13",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪兩項做法符合 MLOps 的精神？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "訓練與部署步驟自動化，讓流程可以重複執行"
+      },
+      {
+        "id": "B",
+        "text": "由資料科學家各自在自己的電腦保存模型檔"
+      },
+      {
+        "id": "C",
+        "text": "模型上線後停止收集表現，避免影響系統"
+      },
+      {
+        "id": "D",
+        "text": "每次實驗後覆蓋舊紀錄，保持資料夾整齊"
+      },
+      {
+        "id": "E",
+        "text": "同時對程式碼、資料與模型做版本控管"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "summary": "自動化與版本控管是 MLOps 的核心做法。",
+      "correctRationale": "MLOps 把 DevOps 的做法用在機器學習。自動化讓流程一致又可重複，版本控管讓結果能重現，也能退回前一版。",
+      "optionRationales": {
+        "A": "正確。自動化能減少人工差異，也方便擴展。",
+        "B": "各自保存會讓版本難以追蹤，也不利於合作與稽核。",
+        "C": "上線後要持續監控，才能發現表現變差。",
+        "D": "覆蓋紀錄後就無法比較實驗，也難以重現結果。",
+        "E": "正確。三者都會影響結果，都需要留下版本。"
+      },
+      "commonTrap": "機器學習的結果也受資料影響，不能只管程式碼的版本。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "MLOps 的基本觀念",
+    "sources": [
+      {
+        "title": "What is MLOps? - AWS",
+        "url": "https://aws.amazon.com/what-is/mlops/",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "Why Should You Use MLOps? - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-why.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "MLOps"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0006",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊為了趕上線，靠手動複製資料、沒有寫文件，也沒記錄線上是哪個模型版本。半年後，每次小改都要花好幾天確認。這種長期累積的維護負擔稱為什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "概念漂移"
+      },
+      {
+        "id": "B",
+        "text": "技術債"
+      },
+      {
+        "id": "C",
+        "text": "過度擬合"
+      },
+      {
+        "id": "D",
+        "text": "類別不平衡"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "為求快留下的捷徑，日後變成維護負擔，就是技術債。",
+      "correctRationale": "技術債像借錢，先省下的時間會變成日後的維護成本。自動化、版本控管與文件可以減少這種負擔。",
+      "optionRationales": {
+        "A": "概念漂移是輸入與答案的關係改變，不是流程混亂。",
+        "B": "正確。趕工留下的捷徑讓後續修改愈來愈慢。",
+        "C": "過度擬合是模型在訓練資料上表現很好，遇到新資料卻變差，與維護流程無關。",
+        "D": "類別不平衡是各類資料的數量懸殊，不是維護成本。"
+      },
+      "commonTrap": "這裡變差的是「維護效率」，不是模型的預測能力。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "MLOps 的基本觀念",
+    "sources": [
+      {
+        "title": "Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)",
+        "url": "https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 1",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "技術債"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0007",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "叫車平台的需求預測模型上線時很準。後來服務擴展到新的城市，輸入資料的分布和訓練時差很多，預測愈來愈不準。最合適的處理方式是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "確認資料漂移後，用新資料重新訓練"
+      },
+      {
+        "id": "B",
+        "text": "延長訓練時間，讓模型記住舊資料"
+      },
+      {
+        "id": "C",
+        "text": "更換更快的主機，縮短推論的時間"
+      },
+      {
+        "id": "D",
+        "text": "改用召回率評估，讓分數看起來較高"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "輸入分布改變是資料漂移，應使用新資料重新訓練。",
+      "correctRationale": "模型只學過舊城市的情況。監控發現輸入分布已改變、表現也下降，就應把新資料納入，重新訓練並再次評估。",
+      "optionRationales": {
+        "A": "正確。讓訓練資料重新符合目前的真實情況。",
+        "B": "繼續學舊資料，不能讓模型了解新城市的情況。",
+        "C": "更快的主機改善的是速度，不是預測品質。",
+        "D": "更換指標不會讓預測變準，也不適合數值預測。"
+      },
+      "commonTrap": "模型本身沒有改變，也可能因為外在環境改變而變差。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "MLOps 的基本觀念",
+    "sources": [
+      {
+        "title": "MLPERF06-BP03 Evaluate data drift",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp03.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "MLSUS06-BP02 Retrain only when necessary",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus06-bp02.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料漂移",
+      "重新訓練"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0008",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "醫院用模型初步篩檢一種嚴重疾病，結果為陽性的人會再由醫師複查。院方最擔心漏掉真正的病人，可以接受多一些誤報。選模型時應優先看哪一個指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "精確率"
+      },
+      {
+        "id": "B",
+        "text": "每位使用者成本"
+      },
+      {
+        "id": "C",
+        "text": "準確率"
+      },
+      {
+        "id": "D",
+        "text": "召回率"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "最怕漏掉，優先看召回率。",
+      "correctRationale": "召回率表示真正的病人中，有多少被模型找出來。召回率愈高，漏掉的病人愈少。",
+      "optionRationales": {
+        "A": "精確率關心誤報多不多，但院方可以接受誤報。",
+        "B": "這是商業指標，不能反映漏掉多少病人。",
+        "C": "病人比例很低時，準確率可能很高，卻仍漏掉許多病人。",
+        "D": "正確。它直接反映真正的病人有多少被找出來。"
+      },
+      "commonTrap": "精確率問「抓到的有多準」，召回率問「該抓的抓到多少」。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "模型指標：準確率、精確率、召回率、F1",
+    "sources": [
+      {
+        "title": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "MLPERF02-BP01 Define relevant evaluation metrics",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "召回率"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0009",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "電商用模型自動停權疑似假帳號。先前常誤停正常顧客，引發大量客訴。主管決定寧可漏掉少數假帳號，也要減少誤停。應優先提高哪一個指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "召回率"
+      },
+      {
+        "id": "B",
+        "text": "準確率"
+      },
+      {
+        "id": "C",
+        "text": "精確率"
+      },
+      {
+        "id": "D",
+        "text": "開發成本"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "最怕誤報，優先看精確率。",
+      "correctRationale": "精確率表示被判為假帳號的帳號中，有多少真的是假帳號。提高精確率可以減少誤停正常顧客。",
+      "optionRationales": {
+        "A": "提高召回率會抓到更多假帳號，但誤停往往也會增加。",
+        "B": "準確率把所有判斷混在一起算，看不出誤停的比例。",
+        "C": "正確。被停權的帳號中，真的是假帳號的比例會提高。",
+        "D": "這是專案的花費，不能衡量誤停的情況。"
+      },
+      "commonTrap": "先判斷題目怕的是誤報還是漏報，再選指標。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "模型指標：準確率、精確率、召回率、F1",
+    "sources": [
+      {
+        "title": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "title": "MLPERF02-BP01 Define relevant evaluation metrics",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "精確率"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0010",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "工廠的產品只有 1% 有瑕疵。某模型把每件產品都判為「正常」，準確率達 99%。關於這個模型，哪一個說法最正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "準確率很高，適合直接上線使用"
+      },
+      {
+        "id": "B",
+        "text": "找不到任何瑕疵品，召回率為零"
+      },
+      {
+        "id": "C",
+        "text": "精確率很高，能減少正常品誤判"
+      },
+      {
+        "id": "D",
+        "text": "屬於資料漂移，需要重新訓練"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "類別不平衡時，準確率會掩蓋模型沒抓到瑕疵的事實。",
+      "correctRationale": "模型從未判出瑕疵，真正的瑕疵品一件都沒找到，所以召回率是零。高準確率只是因為正常品占了 99%。",
+      "optionRationales": {
+        "A": "準確率高是因為瑕疵很少，模型並沒有完成找瑕疵的任務。",
+        "B": "正確。瑕疵品全部漏掉，對實際需求沒有幫助。",
+        "C": "模型沒有判出任何瑕疵，談不上判得準。",
+        "D": "資料漂移是輸入隨時間改變，題目的問題是類別不平衡。"
+      },
+      "commonTrap": "看到 99% 就覺得很好。要先看各類別的比例。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "模型指標：準確率、精確率、召回率、F1",
+    "sources": [
+      {
+        "title": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "準確率",
+      "類別不平衡"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0011",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊既在意誤報，也在意漏報，希望用一個分數同時反映精確率與召回率。應該選哪一個指標？",
+    "options": [
+      {
+        "id": "A",
+        "text": "準確率"
+      },
+      {
+        "id": "B",
+        "text": "投資報酬率"
+      },
+      {
+        "id": "C",
+        "text": "顧客回饋"
+      },
+      {
+        "id": "D",
+        "text": "F1 分數"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "F1 分數綜合精確率與召回率。",
+      "correctRationale": "F1 是精確率與召回率的調和平均數。兩者中只要有一個很低，F1 就會跟著偏低。",
+      "optionRationales": {
+        "A": "準確率看整體答對的比例，不是專門綜合這兩個指標。",
+        "B": "投資報酬率衡量效益與成本，屬於商業指標。",
+        "C": "顧客回饋反映使用感受，不是模型的分類指標。",
+        "D": "正確。用一個分數反映兩者是否平衡。"
+      },
+      "commonTrap": "準確率和 F1 都是單一分數，但類別不平衡時，F1 較能反映少數類別的表現。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "模型指標：準確率、精確率、召回率、F1",
+    "sources": [
+      {
+        "title": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "F1"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0012",
+    "domain": "F1",
+    "task": "F13",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服 AI 上線三個月後，主管想知道它「值不值得繼續投資」。下列哪兩項屬於商業指標？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "精確率"
+      },
+      {
+        "id": "B",
+        "text": "投資報酬率"
+      },
+      {
+        "id": "C",
+        "text": "召回率"
+      },
+      {
+        "id": "D",
+        "text": "每位使用者成本"
+      },
+      {
+        "id": "E",
+        "text": "F1 分數"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "投資報酬率與每位使用者成本衡量的是商業價值。",
+      "correctRationale": "商業指標把模型和成本、效益連在一起。投資報酬率看效益是否大於投入，每位使用者成本看服務一個人要花多少錢。",
+      "optionRationales": {
+        "A": "它衡量判為陽性的結果有多準，屬於模型指標。",
+        "B": "正確。它比較效益與投入的成本。",
+        "C": "它衡量該找到的有多少被找到，屬於模型指標。",
+        "D": "正確。它反映服務每位使用者的花費。",
+        "E": "它綜合精確率與召回率，屬於模型指標。"
+      },
+      "commonTrap": "模型很準不代表划算，兩類指標要一起看。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "商業指標",
+    "sources": [
+      {
+        "title": "MLCOST06-BP02 Monitor return on investment for ML models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AIF-C01 考試指南：Content Domain 1",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "商業指標",
+      "ROI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0013",
+    "domain": "F1",
+    "task": "F13",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "公司要替 AI 專案選擇工具。下列哪三項「需求與服務」的配對最合適？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "開發人員要用 AI 協助撰寫應用程式：Kiro"
+      },
+      {
+        "id": "B",
+        "text": "業務主管要用對話分析銷售資料：Kiro"
+      },
+      {
+        "id": "C",
+        "text": "資料科學家要訓練自訂的預測模型：Amazon SageMaker AI"
+      },
+      {
+        "id": "D",
+        "text": "業務主管要製作互動式儀表板：Amazon Quick"
+      },
+      {
+        "id": "E",
+        "text": "資料科學家要訓練自訂的預測模型：Amazon Quick"
+      },
+      {
+        "id": "F",
+        "text": "工程師要用 API 呼叫基礎模型：Amazon Transcribe"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "summary": "寫軟體用 Kiro，自訓模型用 SageMaker AI，商業分析用 Amazon Quick。",
+      "correctRationale": "Kiro 是 AI 輔助的開發環境；Amazon SageMaker AI 用來建立、訓練與部署模型；Amazon Quick 讓商業人員分析資料與製作儀表板。",
+      "optionRationales": {
+        "A": "正確。Kiro 協助開發人員規劃、撰寫與檢查程式。",
+        "B": "Kiro 的對象是軟體開發工作，銷售分析較適合 Amazon Quick。",
+        "C": "正確。它能使用自己的資料與演算法訓練模型。",
+        "D": "正確。它包含資料視覺化與商業智慧功能。",
+        "E": "它的對象是商業人員，不是用來訓練自訂模型。",
+        "F": "它把語音轉成文字；用 API 呼叫基礎模型應選 Amazon Bedrock。"
+      },
+      "commonTrap": "先看使用者是誰：開發人員、資料科學家，還是商業人員。Amazon Quick 現名 AWS Quick，考試指南仍用舊名。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "comparison",
+    "lessonSection": "AWS 服務對照",
+    "sources": [
+      {
+        "title": "Kiro Documentation",
+        "url": "https://kiro.dev/docs/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon SageMaker AI?",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Kiro",
+      "Amazon Quick",
+      "Amazon SageMaker AI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F13-0014",
+    "domain": "F1",
+    "task": "F13",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊想集中登錄每一版訓練好的模型，記錄訓練指標與核准狀態，核准後才部署。Amazon SageMaker AI 的哪一項功能最符合？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SageMaker Model Registry"
+      },
+      {
+        "id": "B",
+        "text": "SageMaker Feature Store"
+      },
+      {
+        "id": "C",
+        "text": "SageMaker JumpStart"
+      },
+      {
+        "id": "D",
+        "text": "SageMaker Canvas"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "管理模型版本與核准狀態，用 Model Registry。",
+      "correctRationale": "SageMaker Model Registry 可以登錄模型版本、附上訓練指標、管理核准狀態，並接上部署流程。",
+      "optionRationales": {
+        "A": "正確。模型目錄、版本與核准狀態都是它的功能。",
+        "B": "它儲存與共用的是特徵，不是訓練好的模型版本。",
+        "C": "它提供現成的預訓練模型，重點不在核准流程。",
+        "D": "它讓使用者不寫程式就能準備資料與建立模型。"
+      },
+      "commonTrap": "Feature Store 管輸入的特徵，Model Registry 管訓練出的模型。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "AWS 服務對照",
+    "sources": [
+      {
+        "title": "Model Registration Deployment with Model Registry - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Model Registry"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

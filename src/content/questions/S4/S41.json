@@ -1,0 +1,730 @@
+[
+  {
+    "id": "original-S41-0001",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某研究機構把大型基因資料集放在 Amazon S3，提供給其他已有 AWS 帳戶的合作單位下載。機構願意負擔存放費，但希望下載產生的請求費與傳輸費由各單位自己付，也不想替每個單位複製一份資料。應採用哪個做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把儲存貯體開放為公開讀取，讓合作單位匿名下載"
+      },
+      {
+        "id": "B",
+        "text": "啟用 Requester Pays，由合作單位以自己的 AWS 帳戶下載"
+      },
+      {
+        "id": "C",
+        "text": "把資料集轉到 S3 One Zone-IA，降低每 GB 的存放單價"
+      },
+      {
+        "id": "D",
+        "text": "啟用 S3 Transfer Acceleration，讓合作單位縮短下載時間"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Requester Pays 讓下載資料的人支付請求費與傳輸費。",
+      "correctRationale": "一般情況下，儲存貯體擁有者要付存放、請求與傳輸的全部費用。啟用 Requester Pays 後，請求與下載傳輸由請求者付費，擁有者仍付存放費，剛好符合分享大型資料集的需求。因為要知道向誰收費，請求者必須通過 AWS 驗證。",
+      "optionRationales": {
+        "A": "匿名下載無法辨識請求者是誰，請求費與傳輸費仍記在擁有者帳上，還會讓資料對外公開。",
+        "B": "正確。啟用後，請求費與下載傳輸費由請求者負擔，擁有者只繼續付存放費，資料也只需要一份。",
+        "C": "這只改變存放費，還會加上取回費，下載產生的費用仍由擁有者支付。",
+        "D": "它是為了加快遠距傳輸，會另外收費，而且沒有把費用轉給下載的人。"
+      },
+      "commonTrap": "把「公開分享」和「由對方付費」混為一談。公開讀取是匿名的，AWS 無從得知該向誰收費。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "6. Requester Pays：由下載的人付費",
+    "sources": [
+      {
+        "title": "Using Requester Pays general purpose buckets for storage transfers and usage",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon S3",
+      "Requester Pays"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0002",
+    "domain": "S4",
+    "task": "S41",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "財務團隊提出兩項需求：一、預測本月花費會超過額度時，提前以電子郵件通知主管；二、把逐小時、逐資源的帳務明細定期存到公司自己的 Amazon S3，再用 SQL 分析。應選擇哪兩項工具？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Cost Explorer 的每月成本圖表與篩選檢視"
+      },
+      {
+        "id": "B",
+        "text": "AWS Budgets 的成本預算與預測門檻通知"
+      },
+      {
+        "id": "C",
+        "text": "AWS Compute Optimizer 的資源建議報告"
+      },
+      {
+        "id": "D",
+        "text": "AWS Organizations 的合併帳單"
+      },
+      {
+        "id": "E",
+        "text": "AWS Data Exports 匯出的成本和用量報告（CUR 2.0）"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "提早警告用 AWS Budgets，最細的原始明細用成本和用量報告。",
+      "correctRationale": "第一項需求的關鍵是「預測會超過就通知」，這是 AWS Budgets 的用途。第二項需求的關鍵是「逐小時、逐資源」和「存到自己的 Amazon S3」，這是成本和用量報告的用途；CUR 2.0 由 AWS Data Exports 建立，是目前建議的做法。",
+      "optionRationales": {
+        "A": "它適合查看趨勢、分組與預測，但不會在超過門檻時主動寄信，也不是把最細明細送到自己儲存貯體的工具。",
+        "B": "正確。AWS Budgets 可以用預測花費當門檻，超過時透過電子郵件或 Amazon SNS 通知。",
+        "C": "它分析資源是否過大或閒置並提出規格建議，不負責預算通知，也不提供帳單明細。",
+        "D": "它把多個帳戶合成一張帳單並共享折扣，沒有預測超支的通知功能。",
+        "E": "正確。它提供最完整的成本與用量明細，可細到每小時與個別資源，並定期送到自己的 S3 儲存貯體供查詢。"
+      },
+      "commonTrap": "看到「預測」就選 AWS Cost Explorer。它能顯示預測，但主動通知要靠 AWS Budgets。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "12. 成本管理工具與多帳戶帳單",
+    "sources": [
+      {
+        "title": "Managing your costs with AWS Budgets",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What are AWS Cost and Usage Reports?",
+        "url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Data Exports?",
+        "url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS Budgets",
+      "CUR",
+      "AWS Cost Explorer"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0003",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司用 AWS Organizations 管理 12 個帳戶，三週前已替各帳戶的資源貼上「project」標籤。財務人員想在 AWS Cost Explorer 依專案分組，卻找不到這個標籤。以工作量最少的方式解決，應先做什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "請各成員帳戶的管理員，各自在帳單主控台啟用標籤"
+      },
+      {
+        "id": "B",
+        "text": "替每個專案各建立一個 AWS Budgets 預算並設定通知"
+      },
+      {
+        "id": "C",
+        "text": "由管理帳戶把「project」啟用為成本分配標籤"
+      },
+      {
+        "id": "D",
+        "text": "把各專案的資源搬到以專案命名的獨立帳戶"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "標籤要由管理帳戶啟用為成本分配標籤，帳務工具才看得到。",
+      "correctRationale": "「貼標籤」和「啟用成本分配標籤」是兩個步驟。資源已有標籤，缺少的是在帳單主控台啟用。組織中只有管理帳戶能做這件事，啟用後要等帳務資料更新，才能用來分組。",
+      "optionRationales": {
+        "A": "組織裡的成員帳戶沒有啟用成本分配標籤的權限，這項設定由管理帳戶負責。",
+        "B": "預算用來追蹤額度與通知，不會讓尚未啟用的標籤出現在 AWS Cost Explorer。",
+        "C": "正確。標籤貼上資源後，還要在管理帳戶啟用為成本分配標籤，才會出現在 AWS Cost Explorer 與報告中。",
+        "D": "依帳戶拆分也能看出各專案花費，但要搬移資源，工作量遠高於啟用一個標籤。"
+      },
+      "commonTrap": "以為貼上標籤後，帳單就會自動依標籤拆分。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "12. 成本管理工具與多帳戶帳單",
+    "sources": [
+      {
+        "title": "Organizing and tracking costs using AWS cost allocation tags",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Activating user-defined cost allocation tags",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "成本分配標籤",
+      "AWS Organizations"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0004",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某醫學影像平台的每個影像檔約 40 MB，上傳後 60 天內每天會被多位醫師反覆調閱，之後平均每季調閱一次。調閱時必須在一秒內開始顯示，影像無法重新拍攝，並須保存 7 年。哪個做法的總費用最低且符合需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "上傳時直接存入 S3 Glacier Instant Retrieval，7 年後刪除"
+      },
+      {
+        "id": "B",
+        "text": "存入 S3 Standard，60 天後轉到 S3 Glacier Flexible Retrieval"
+      },
+      {
+        "id": "C",
+        "text": "存入 S3 Standard，60 天後轉到 S3 One Zone-IA"
+      },
+      {
+        "id": "D",
+        "text": "存入 S3 Standard，60 天後轉到 S3 Glacier Instant Retrieval"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "每季讀一次又要立即顯示的長期資料，適合 S3 Glacier Instant Retrieval。",
+      "correctRationale": "先把資料分成兩個階段。前 60 天常讀，S3 Standard 沒有取回費，總費用較低。之後每季讀一次、要毫秒回應、要保存多年，S3 Glacier Instant Retrieval 的存放費比 IA 類別低，又不必先還原。資料跨多個可用區域存放，也符合無法重拍的條件。",
+      "optionRationales": {
+        "A": "前 60 天反覆調閱會累積大量取回費與較高的請求費，頻繁讀取的階段應留在 S3 Standard。",
+        "B": "存放費更低，但讀取前要先還原，最快也要數分鐘，達不到一秒內顯示。",
+        "C": "它只存放在一個可用區域，影像又無法重新產生，不適合當唯一一份；每季才讀一次時，存放費也不是最低。",
+        "D": "正確。頻繁讀取期用 S3 Standard 避免取回費；之後每季讀一次且要毫秒回應，正是 S3 Glacier Instant Retrieval 的用途。"
+      },
+      "commonTrap": "看到「Glacier」就以為都要先還原。S3 Glacier Instant Retrieval 是毫秒讀取，要還原的是 Flexible Retrieval 與 Deep Archive。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "3. Amazon S3 儲存類別",
+    "sources": [
+      {
+        "title": "Understanding and managing Amazon S3 storage classes",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Understanding S3 Glacier storage classes for long-term data storage",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon S3",
+      "S3 Lifecycle",
+      "S3 Glacier"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0005",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某影音素材公司在 Amazon S3 存有數百萬個 5 MB 以上的檔案。部分檔案沉寂數月後會突然熱門，團隊無法預測是哪些；讀取時須在毫秒內回應。團隊不想分析存取紀錄或維護搬移規則。哪個做法最具成本效益？",
+    "options": [
+      {
+        "id": "A",
+        "text": "存入 S3 Intelligent-Tiering，不啟用選用的封存層"
+      },
+      {
+        "id": "B",
+        "text": "存入 S3 Standard-IA，以較低單價存放全部檔案"
+      },
+      {
+        "id": "C",
+        "text": "存入 S3 Standard，90 天後轉到 S3 Glacier Flexible Retrieval"
+      },
+      {
+        "id": "D",
+        "text": "存入 S3 Standard，每月依 S3 Storage Class Analysis 調整規則"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "讀取模式無法預測時，用 S3 Intelligent-Tiering 自動分層。",
+      "correctRationale": "題目的關鍵是「無法預測」「毫秒回應」和「不想維護規則」。S3 Intelligent-Tiering 逐一監看物件並自動分層，只收小額的監控與自動化費，沒有取回費。檔案都大於 128 KB，可以參與自動分層。不啟用需要先還原的封存層，才能維持毫秒讀取。",
+      "optionRationales": {
+        "A": "正確。它依實際讀取情況自動把物件移到較低價的層，再被讀到時搬回，沒有取回費，三個自動層都是毫秒讀取。",
+        "B": "檔案突然熱門時會累積取回費，而且無法預測哪些檔案會變熱，總費用難以控制。",
+        "C": "檔案再次熱門時要先還原，達不到毫秒回應；轉換後也不會依讀取情況自動搬回。",
+        "D": "這需要人員持續檢視分析結果並修改規則，不符合團隊不想維護的條件。"
+      },
+      "commonTrap": "把 S3 Lifecycle 當成會依讀取頻率搬移的功能。它依天數執行，不會因為檔案變熱門而搬回。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "4. 生命週期規則與自動分層",
+    "sources": [
+      {
+        "title": "How S3 Intelligent-Tiering works",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon S3",
+      "S3 Intelligent-Tiering"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0006",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某物聯網公司每天產生約 200 萬個 5 KB 的感測紀錄檔，須保存 10 年。這些紀錄幾乎不會讀取，需要時可以等一天。上傳前的處理程式可以修改。哪個做法能讓 10 年的總費用最低？",
+    "options": [
+      {
+        "id": "A",
+        "text": "逐檔上傳到 S3 Glacier Deep Archive，直接使用存放單價最低的類別"
+      },
+      {
+        "id": "B",
+        "text": "逐檔上傳到 S3 Standard-IA，保留隨時可讀的彈性"
+      },
+      {
+        "id": "C",
+        "text": "先把每日紀錄合併成少量大檔，再上傳到 S3 Glacier Deep Archive"
+      },
+      {
+        "id": "D",
+        "text": "逐檔上傳到 S3 Intelligent-Tiering，由系統自動移到低價層"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "大量小檔要先合併，才能真正享有低價封存類別的好處。",
+      "correctRationale": "小檔的主要成本不是容量，而是按物件計算的費用。S3 Glacier Deep Archive 會替每個物件多算 40 KB 中繼資料，上傳也按次收費。把每日紀錄合併成少量大檔再批次上傳，可以同時減少這兩項，再加上可以等一天，適合最低價的封存類別。",
+      "optionRationales": {
+        "A": "每個檔案都產生一次請求費，還要多算 40 KB 的中繼資料，是檔案本身的好幾倍，抵銷了低單價的好處。",
+        "B": "不足 128 KB 的物件以 128 KB 計費，5 KB 的檔案會被放大許多倍，而且資料幾乎不讀，不需要毫秒讀取。",
+        "C": "正確。合併後物件數大幅減少，請求費與每個物件附加的中繼資料也跟著減少，又能用存放費最低的類別。",
+        "D": "不足 128 KB 的物件不會參與自動分層，會一直以經常存取層計費，10 年下來並不便宜。"
+      },
+      "commonTrap": "只比較每 GB 單價，忽略按物件數計算的請求費、中繼資料與最小計費大小。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "5. 小檔案先合併再上傳",
+    "sources": [
+      {
+        "title": "Understanding and managing Amazon S3 storage classes",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Transitioning objects using Amazon S3 Lifecycle",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon S3",
+      "批次上傳",
+      "S3 Glacier Deep Archive"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0007",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某資料團隊在 Amazon EC2 上執行日誌處理程式，每天多次把數 TB 的大型檔案從頭到尾循序讀完。程式需要掛載區塊儲存，重視輸送量，幾乎沒有隨機讀寫。這顆資料磁碟不用來開機。哪種 Amazon EBS 磁碟區最具成本效益？",
+    "options": [
+      {
+        "id": "A",
+        "text": "佈建 IOPS SSD（io2）"
+      },
+      {
+        "id": "B",
+        "text": "輸送量最佳化 HDD（st1）"
+      },
+      {
+        "id": "C",
+        "text": "冷資料 HDD（sc1）"
+      },
+      {
+        "id": "D",
+        "text": "一般用途 SSD（gp3）"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "常讀的大型循序資料，選 st1 比 SSD 省。",
+      "correctRationale": "選 Amazon EBS 類型先看讀寫方式。大型循序讀寫看輸送量，HDD 的每 GB 單價低於 SSD；再看讀取頻率，常讀選 st1，不常讀才選 sc1。題目也說明不用來開機，避開了 HDD 不能當開機磁碟的限制。",
+      "optionRationales": {
+        "A": "它為持續高 IOPS 與極低延遲設計，單價高，這裡幾乎沒有隨機讀寫，用不到。",
+        "B": "正確。st1 是為常讀的大型循序資料設計的低價 HDD，日誌處理正是典型用途。",
+        "C": "它的單價更低，但輸送量也較低，適合不常讀的資料；這裡每天要完整讀取多次。",
+        "D": "它適合開機磁碟與隨機讀寫較多的應用，拿來存放數 TB 的循序資料，容量單價比 HDD 高。"
+      },
+      "commonTrap": "只看單價最低就選 sc1，忽略每天要完整讀取多次。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "comparison",
+    "lessonSection": "7. Amazon EBS 的 SSD 與 HDD",
+    "sources": [
+      {
+        "title": "Amazon EBS volume types",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon EBS Throughput Optimized HDD and Cold HDD volumes",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EBS",
+      "st1"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0008",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某 Amazon EC2 上的應用程式使用一顆 1,000 GiB 的 gp2 磁碟區，實際資料只有 120 GiB，預期幾年內不會超過 180 GiB。當初配置這麼大，是為了取得約 3,000 IOPS；輸送量一直低於 100 MiB/s。要維持這些效能並盡量降低磁碟費用，哪個做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在線上把原本的 gp2 磁碟區縮小為 200 GiB"
+      },
+      {
+        "id": "B",
+        "text": "在線上把原本的磁碟區改為 1,000 GiB 的 gp3"
+      },
+      {
+        "id": "C",
+        "text": "建立 200 GiB、佈建 3,000 IOPS 的 io2，再搬移資料"
+      },
+      {
+        "id": "D",
+        "text": "建立 200 GiB 的 gp3 磁碟區，搬移資料後刪除舊的"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "gp3 的效能和容量分開計算，不必為了 IOPS 買大容量。",
+      "correctRationale": "gp2 每 GiB 提供 3 IOPS，要 3,000 IOPS 就得買 1,000 GiB。gp3 的基本價格已內含 3,000 IOPS 與 125 MiB/s，200 GiB 就能滿足效能。因為磁碟區不能縮小，要新建一顆較小的磁碟區再搬資料，最後刪除舊的才會停止計費。",
+      "optionRationales": {
+        "A": "Amazon EBS 磁碟區只能加大，不能縮小；gp2 的基準 IOPS 也會隨容量變小而下降。",
+        "B": "單價會低一些，IOPS 也足夠，但仍在為八百多 GiB 用不到的空間付費。",
+        "C": "效能足夠，但 io2 的容量單價較高，佈建的 IOPS 還要另外付費，這個需求用不到。",
+        "D": "正確。gp3 不論容量大小都內含 3,000 IOPS 與 125 MiB/s，因此可以把容量降到接近實際需要。"
+      },
+      "commonTrap": "只把 gp2 改成同容量的 gp3，忘了主要的浪費是用不到的容量。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. Amazon EBS 的 SSD 與 HDD",
+    "sources": [
+      {
+        "title": "Amazon EBS General Purpose SSD volumes",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Modify an Amazon EBS volume using Elastic Volumes operations",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EBS",
+      "gp3",
+      "容量規劃"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0009",
+    "domain": "S4",
+    "task": "S41",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某製造公司想停用自管的檔案與傳檔伺服器，並沿用現有協定：一、把地端 NAS 的 40 TB 檔案經專線搬到 Amazon EFS 並驗證完整性；二、讓供應商照舊用 SFTP 把檔案送進 Amazon S3；三、讓地端程式用 NFS 存取，檔案存成 Amazon S3 物件，本機保留快取。哪三個做法合適？（選出 3 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "第一項使用 AWS DataSync 搬移並驗證"
+      },
+      {
+        "id": "B",
+        "text": "第一項使用 Tape Gateway 複製檔案"
+      },
+      {
+        "id": "C",
+        "text": "第二項使用 AWS Transfer Family 提供 SFTP 端點"
+      },
+      {
+        "id": "D",
+        "text": "第二項使用 Volume Gateway 提供 SFTP 端點"
+      },
+      {
+        "id": "E",
+        "text": "第三項使用 AWS DataSync 當作 NFS 掛載點"
+      },
+      {
+        "id": "F",
+        "text": "第三項使用 S3 File Gateway 提供 NFS 掛載點"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C",
+      "F"
+    ],
+    "explanation": {
+      "summary": "搬移用 AWS DataSync，對外傳檔用 AWS Transfer Family，持續存取用 S3 File Gateway。",
+      "correctRationale": "三項工作的用途不同。一次性大量搬移並驗證是 AWS DataSync；讓外部單位沿用 SFTP 是 AWS Transfer Family；讓地端程式長期以檔案方式使用雲端儲存，並保留本機快取，是 S3 File Gateway。改用這些代管服務，就能停用自管伺服器，省下硬體與維護費用。",
+      "optionRationales": {
+        "A": "正確。AWS DataSync 能從地端 NFS 或 SMB 把資料搬到 Amazon EFS，並負責排程、傳輸與驗證。",
+        "B": "Tape Gateway 模擬磁帶櫃，給備份軟體寫入虛擬磁帶，不會把 NAS 檔案搬進 Amazon EFS。",
+        "C": "正確。它是代管的 SFTP、FTPS、FTP、AS2 服務，檔案直接存進 Amazon S3，供應商不必改變做法。",
+        "D": "Volume Gateway 以 iSCSI 提供區塊磁碟，沒有 SFTP 端點。",
+        "E": "AWS DataSync 負責搬移與同步資料，不是讓程式日常掛載使用的檔案系統。",
+        "F": "正確。它讓地端程式以 NFS 或 SMB 存取檔案，內容存成 Amazon S3 物件，並在本機保留快取。"
+      },
+      "commonTrap": "把 AWS DataSync 和 AWS Storage Gateway 當成同一種東西。前者搬資料，後者讓程式持續使用。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "11. 把資料搬到 AWS",
+    "sources": [
+      {
+        "title": "What is AWS DataSync?",
+        "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is AWS Transfer Family?",
+        "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "What is Amazon S3 File Gateway?",
+        "url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AWS DataSync",
+      "AWS Transfer Family",
+      "AWS Storage Gateway"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0010",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某建築模擬公司的 Linux 主機分散在三個可用區域，需以 NFS 同時讀寫同一批專案檔，總量會隨專案起伏。結案一個月後檔案很少再讀，但偶爾仍要直接開啟。任一可用區域故障時，檔案仍須可用。哪個方案最具成本效益？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 Amazon EFS Regional 檔案系統，並啟用生命週期管理"
+      },
+      {
+        "id": "B",
+        "text": "使用 Amazon EFS One Zone 檔案系統，並啟用生命週期管理"
+      },
+      {
+        "id": "C",
+        "text": "每台主機各掛一顆 Amazon EBS gp3 磁碟區，並以排程互相同步"
+      },
+      {
+        "id": "D",
+        "text": "使用 Amazon FSx for Windows File Server 的 Multi-AZ 檔案系統"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "多個可用區域的 Linux 主機共用檔案，用 Amazon EFS Regional 加生命週期管理。",
+      "correctRationale": "先看底線：NFS、跨三個可用區域、單一可用區域故障仍可用，因此選 Amazon EFS Regional。再看成本：容量按實際用量計費，不必預估；結案後少讀的檔案由生命週期管理自動移到 IA 或 Archive，仍可直接開啟，只是讀取時另收費。",
+      "optionRationales": {
+        "A": "正確。Regional 類型跨多個可用區域存放，容量自動增減，生命週期管理會把少讀的檔案移到較低價的儲存類別。",
+        "B": "單價較低，但資料只在一個可用區域，該區域故障時就無法使用，不符合可用性底線。",
+        "C": "每台都要付一份完整容量，還要預估大小並自行維護同步，也無法真正同時讀寫同一份檔案。",
+        "D": "它以 SMB 服務 Windows 環境，需要預先配置容量，不符合 Linux 主機使用 NFS 的需求。"
+      },
+      "commonTrap": "只看單價就選 One Zone，忽略題幹要求可用區域故障時仍能存取。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "8. Amazon EFS 與 Amazon FSx",
+    "sources": [
+      {
+        "title": "Amazon EFS features",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Managing storage lifecycle for Amazon EFS",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EFS",
+      "生命週期管理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-S41-0011",
+    "domain": "S4",
+    "task": "S41",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "SAA-C03 v1.1",
+    "stem": "某公司依稽核規定，每季替一顆 Amazon EBS 磁碟區留一份快照並保存 5 年。每季之間大部分資料都會改寫，過去也從未還原過這些快照；稽核若要求還原，可以等三天。另有獨立的每日備份供日常救援。要降低每季快照的儲存費用，哪個做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 Amazon Data Lifecycle Manager 把保留期限縮短為 90 天"
+      },
+      {
+        "id": "B",
+        "text": "把每季快照移到 Amazon EBS Snapshots Archive"
+      },
+      {
+        "id": "C",
+        "text": "用每季快照建立 sc1 磁碟區，並保持未掛載狀態"
+      },
+      {
+        "id": "D",
+        "text": "把每季快照複製到另一個區域，再保留原本的快照"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "很少還原的長期快照，移到 Amazon EBS Snapshots Archive 較省。",
+      "correctRationale": "保存 5 年遠超過 90 天的最短計費期，可以等三天也符合最長 72 小時的還原時間。封存時快照會轉成完整快照；因為每季之間大部分資料都已改寫，原本的增量快照也接近完整大小，所以改放低價層能真正省下費用。",
+      "optionRationales": {
+        "A": "自動刪除能省錢，但 90 天就刪除，違反保存 5 年的規定。",
+        "B": "正確。它是給長期保存、很少還原的快照使用的低價層，最少計費 90 天，還原最長 72 小時，符合題目條件。",
+        "C": "磁碟區未掛載也會按配置容量計費，單價仍高於快照封存層；資料又只放在一個可用區域，不適合當長期稽核備份。",
+        "D": "這能提高災難復原能力，但等於多付一份儲存費與跨區域傳輸費。"
+      },
+      "commonTrap": "把每天的增量快照也一起封存。每份都會變成完整快照，費用反而可能增加。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "10. 備份與封存",
+    "sources": [
+      {
+        "title": "Archive Amazon EBS snapshots",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Considerations and limitations for archiving Amazon EBS snapshots",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive-considerations.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "Amazon EBS",
+      "快照",
+      "封存"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]

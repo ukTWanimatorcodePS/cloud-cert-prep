@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "original-F31-0001",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "客服助理對同一個問題常給出差異很大的回答，團隊希望回應更一致。最直接的調整是哪一項？",
+    "options": [
+      {
+        "id": "A",
+        "text": "調低 temperature"
+      },
+      {
+        "id": "B",
+        "text": "調高 temperature"
+      },
+      {
+        "id": "C",
+        "text": "調高 Top P 與 Top K"
+      },
+      {
+        "id": "D",
+        "text": "調高回應長度的上限"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "調低 temperature 會讓模型更傾向選擇機率高的詞，回應就比較一致。",
+      "correctRationale": "temperature 影響下一個 token 的機率分布。數值愈低，機率高的詞愈容易被選中，回應的變化就愈小。",
+      "optionRationales": {
+        "A": "正確。數值較低時，模型更常選擇機率高的詞，同一個問題的回答會比較接近。",
+        "B": "會讓機率較低的詞也有機會被選中，回應差異反而更大。",
+        "C": "會納入更多可能性較低的候選詞，讓回應更多變。",
+        "D": "只決定最多能回多長，和每次回答是否一致沒有直接關係。"
+      },
+      "commonTrap": "回應變得一致不等於變得正確。temperature 很低時，模型仍可能每次都給出同樣的錯誤答案。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "scenario",
+    "lessonSection": "推論參數如何影響回應",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推論參數"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0002",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪一項最能說明檢索增強生成（RAG）的運作方式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用公司的標註資料繼續訓練模型，讓模型參數記住公司的內容"
+      },
+      {
+        "id": "B",
+        "text": "由大模型產生訓練資料，再用這些資料訓練較小的模型"
+      },
+      {
+        "id": "C",
+        "text": "先取回與問題相關的外部資料，放進提示後再讓模型回答"
+      },
+      {
+        "id": "D",
+        "text": "把目標拆成多個步驟，並逐一呼叫外部系統來完成動作"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "RAG 先檢索外部資料，把內容加進提示，再由模型產生回應。",
+      "correctRationale": "RAG 的三個步驟是檢索、增強、生成。模型參考提示中的外部資料來回答，本身的參數沒有改變。",
+      "optionRationales": {
+        "A": "這是微調，會改變模型參數；RAG 不會。",
+        "B": "這是模型蒸餾，目的是得到較小、較便宜的模型。",
+        "C": "正確。回答前先從外部可信來源找資料，再連同問題交給模型。",
+        "D": "這是 AI 代理的運作方式，重點在規劃與採取行動。"
+      },
+      "commonTrap": "很容易以為 RAG 會讓模型「學會」公司文件。其實每次提問都要重新檢索，模型沒有被訓練。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "RAG：讓模型查得到你的資料",
+    "sources": [
+      {
+        "title": "AWS: What is RAG (Retrieval-Augmented Generation)?",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: How Amazon Bedrock knowledge bases work",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0003",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "呼叫基礎模型時把 Top K 設為 50，代表什麼意思？",
+    "options": [
+      {
+        "id": "A",
+        "text": "回應的長度最多是 50 個 token，超過就停止輸出"
+      },
+      {
+        "id": "B",
+        "text": "模型從機率最高的 50 個候選 token 中挑選下一個"
+      },
+      {
+        "id": "C",
+        "text": "模型從累積機率前 50% 的候選 token 中挑選下一個"
+      },
+      {
+        "id": "D",
+        "text": "模型一次產生 50 個回應，再挑出其中最好的一個"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Top K 限制候選 token 的「個數」，50 就是只看最可能的 50 個。",
+      "correctRationale": "Top K 決定模型挑選下一個 token 時，要考慮幾個機率最高的候選。數值愈小，候選愈少，回應也愈集中。",
+      "optionRationales": {
+        "A": "這是回應長度上限的作用，和候選 token 的數量無關。",
+        "B": "正確。Top K 是固定個數，不管這些候選的機率加起來是多少。",
+        "C": "這是 Top P 的概念，Top P 看的是累積機率的比例。",
+        "D": "Top K 在產生每一個 token 時起作用，不是產生多個完整回應再比較。"
+      },
+      "commonTrap": "Top K 是「幾個」，Top P 是「幾成」。題目給整數個數時想 Top K，給 0 到 1 的比例時想 Top P。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "推論參數如何影響回應",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推論參數"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0004",
+    "domain": "F3",
+    "task": "F31",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊要為新的文件摘要功能挑選基礎模型，希望品質達標又符合成本效益。下列哪些做法合適？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "用自己的文件與評分標準，比較幾個候選模型的結果"
+      },
+      {
+        "id": "B",
+        "text": "直接採用參數最多的模型，省下後續比較的時間"
+      },
+      {
+        "id": "C",
+        "text": "先測試較小的模型，品質不足時再改用較大的模型"
+      },
+      {
+        "id": "D",
+        "text": "依公開排行榜的名次決定，不另外準備測試資料"
+      },
+      {
+        "id": "E",
+        "text": "先把每個候選模型都微調一次，再開始比較品質"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "summary": "用自己的資料比較候選模型，並從較小的模型開始測，最能兼顧品質與成本。",
+      "correctRationale": "較大的模型通常較貴，但任務不一定需要那麼強的能力。先訂出最低要求，用自己的資料從小模型測起，就能找到達標又較便宜的選擇。",
+      "optionRationales": {
+        "A": "正確。自己的資料最能反映實際任務，測出來的結果才有參考價值。",
+        "B": "模型愈大通常愈貴、愈慢，而且這個任務不一定用得到那麼強的能力。",
+        "C": "正確。從小模型開始測，比較容易找到達標而且成本較低的模型。",
+        "D": "排行榜的題目和自己的文件不同，名次高不代表摘要自己的文件也好。",
+        "E": "微調要準備資料也要付訓練費，應該先縮小候選範圍，確定有需要再做。"
+      },
+      "commonTrap": "公開排行榜適合用來縮小範圍，不能取代用自己的資料測試。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "怎麼選基礎模型",
+    "sources": [
+      {
+        "title": "Generative AI Lens: Right-size model selection to optimize inference costs",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Generative AI Lens: Select and customize the appropriate model for your use case",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "模型選擇",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0005",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家公司要做泰文與越南文的客服問答。三個候選模型的英文測試成績都很好，延遲與價格也都符合要求。選定模型之前，最應該先做哪一件事？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接選擇其中英文測試成績最高的模型"
+      },
+      {
+        "id": "B",
+        "text": "把三個模型的 temperature 調低，再比一次英文成績"
+      },
+      {
+        "id": "C",
+        "text": "選擇上下文視窗最大的模型，以容納兩種語言"
+      },
+      {
+        "id": "D",
+        "text": "用泰文與越南文的實際問題測試這三個模型"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "模型的語言能力要用實際會用到的語言來測。",
+      "correctRationale": "多語言能力是選擇模型的條件之一。英文成績好，不代表泰文與越南文也一樣好，所以要用這兩種語言的實際問題比較。",
+      "optionRationales": {
+        "A": "英文成績無法說明模型處理泰文與越南文的能力。",
+        "B": "調低 temperature 只會減少變化，而且比較的仍然是英文。",
+        "C": "上下文視窗決定一次能放多長的內容，和支援哪些語言是兩回事。",
+        "D": "正確。測試資料要貼近真實使用情況，才能看出語言能力的差別。"
+      },
+      "commonTrap": "看到「成績都很好」時，先確認測的是不是題目真正要做的任務與語言。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "怎麼選基礎模型",
+    "sources": [
+      {
+        "title": "Generative AI Lens: Select and customize the appropriate model for your use case",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Decision Guides: Choosing a generative AI service",
+        "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "模型選擇",
+      "多語言"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0006",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "使用者會針對同一份 200 頁的產品手冊連續提出不同問題，而且需要即時回應。目前每次呼叫都重新送出整份手冊，費用高、回應也慢。哪一項功能最能直接改善這個問題？",
+    "options": [
+      {
+        "id": "A",
+        "text": "批次推論（Batch inference）"
+      },
+      {
+        "id": "B",
+        "text": "提示快取（Prompt caching）"
+      },
+      {
+        "id": "C",
+        "text": "模型評估（Model evaluation）"
+      },
+      {
+        "id": "D",
+        "text": "跨區域推論（Cross-Region inference）"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "提示快取可以重複利用提示中相同的長內容，降低延遲與輸入 token 成本。",
+      "correctRationale": "每次呼叫的手冊內容都相同，只有問題不同。把手冊放在提示前段並快取，後續請求就不必重新處理整份手冊。",
+      "optionRationales": {
+        "A": "適合可以晚一點拿結果的大量請求，不符合即時回應的需求。",
+        "B": "正確。重複而且很長的提示前段，正是提示快取適合的情況。",
+        "C": "用來比較模型或回應的品質，不會減少每次要處理的內容。",
+        "D": "可以把請求分散到不同區域來提高處理量，但每次仍要處理整份手冊。"
+      },
+      "commonTrap": "提示快取存的是提示的前段，不是上一次的答案。使用者換了問題，模型仍會產生新的回應。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "怎麼選基礎模型",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Prompt caching for faster model inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "提示快取",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0007",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家保險公司的理賠規則每週更新。員工要用自然語言查詢最新規則，回答必須附上出處，而且維運負擔要最低。應該採用哪一種做法？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每週用最新的規則，微調一次 Amazon Bedrock 上的模型"
+      },
+      {
+        "id": "B",
+        "text": "在 Amazon SageMaker AI 上從頭預訓練公司專用的模型"
+      },
+      {
+        "id": "C",
+        "text": "用 Amazon Bedrock Knowledge Bases 建立 RAG 應用"
+      },
+      {
+        "id": "D",
+        "text": "在 Amazon EC2 上自行架設向量資料庫與檢索程式"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "資料常更新、要附出處、又要少維運，適合用受管的 Amazon Bedrock Knowledge Bases。",
+      "correctRationale": "RAG 在更新文件並同步後就能使用新內容，回應也能附上來源。Amazon Bedrock Knowledge Bases 代管擷取、分塊、嵌入與檢索，維運負擔較低。",
+      "optionRationales": {
+        "A": "每週都要重新訓練，費時又花錢，而且微調後的模型不會附上出處。",
+        "B": "需要大量資料、運算與專業團隊，成本最高，也跟不上每週更新。",
+        "C": "正確。同步新文件就能更新內容，並提供來源引用，基礎設施多由 AWS 管理。",
+        "D": "同樣可以做到 RAG，但資料庫、伺服器與程式都要自己維護，負擔較重。"
+      },
+      "commonTrap": "「知識常常改變」加上「要附來源」，幾乎都指向 RAG，而不是微調。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "RAG：讓模型查得到你的資料",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Prescriptive Guidance: Comparing Retrieval Augmented Generation and fine-tuning",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-vs-fine-tuning.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG",
+      "Amazon Bedrock Knowledge Bases"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0008",
+    "domain": "F3",
+    "task": "F31",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於 RAG 的優點，下列哪些敘述正確？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型參數會跟著文件的更新自動調整"
+      },
+      {
+        "id": "B",
+        "text": "更新資料來源並同步後，不必重新訓練就能用新內容"
+      },
+      {
+        "id": "C",
+        "text": "加入檢索到的內容後，每次呼叫的輸入 token 會減少"
+      },
+      {
+        "id": "D",
+        "text": "來源文件即使過期，回答仍會保持最新狀態"
+      },
+      {
+        "id": "E",
+        "text": "回應可以附上資料來源，讓使用者自行查證"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "summary": "RAG 的主要優點是容易更新知識，並能提供可查證的來源。",
+      "correctRationale": "RAG 把知識放在模型外部，更新外部資料就能更新回答的依據；回應也能標示內容出自哪份文件，提高可信度。",
+      "optionRationales": {
+        "A": "RAG 不會改變模型參數，會改變參數的是微調等訓練方法。",
+        "B": "正確。只要更新外部資料，模型下次檢索時就能取得新內容。",
+        "C": "檢索到的內容會放進提示，輸入 token 通常會增加。",
+        "D": "回答依據的是檢索到的文件，文件過期，答案也會跟著過期。",
+        "E": "正確。引用來源讓使用者可以回頭核對原始文件。"
+      },
+      "commonTrap": "RAG 能減少幻覺，但品質取決於資料來源與檢索結果，不是裝上去就不會出錯。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "RAG：讓模型查得到你的資料",
+    "sources": [
+      {
+        "title": "AWS: What is RAG (Retrieval-Augmented Generation)?",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0009",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家調查公司想用 RAG 回答「哪些供應商和受制裁企業有間接往來」這類問題，答案需要沿著公司、人員與交易之間的關係，串起多份文件。哪一項服務最適合作為資料儲存？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon OpenSearch Service"
+      },
+      {
+        "id": "B",
+        "text": "Amazon RDS for PostgreSQL"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3 Vectors"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Neptune Analytics"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "需要沿著實體之間的關係查找時，選擇圖形服務 Amazon Neptune Analytics。",
+      "correctRationale": "Amazon Neptune Analytics 結合向量搜尋與圖形走訪，可以支援 GraphRAG，適合需要跨文件串連關係的問題。",
+      "optionRationales": {
+        "A": "擅長全文檢索與向量搜尋，但沒有以圖形關係為核心的走訪能力。",
+        "B": "可以用 pgvector 存向量，適合和關聯式資料一起查詢，不是為多層關係的走訪設計。",
+        "C": "適合低成本保存大量而且不常查詢的向量，沒有圖形關係的功能。",
+        "D": "正確。先找出語意相近的內容，再沿著關係擴展到相關的實體與文件。"
+      },
+      "commonTrap": "題目強調「關係」「間接往來」「串起多份文件」時，想到的是圖形，而不只是向量相似度。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "向量要存在哪裡",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Build a knowledge base with Amazon Neptune Analytics graphs",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Prescriptive Guidance: Vector database options",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "向量儲存",
+      "Amazon Neptune"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0010",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "某電商的商品與庫存資料都在 Amazon RDS for PostgreSQL。團隊想加入語意搜尋，並用同一個 SQL 查詢篩選庫存與比對向量，而且不想再維護另一個資料庫。最合適的做法是什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在現有的資料庫啟用 pgvector 擴充套件"
+      },
+      {
+        "id": "B",
+        "text": "把向量另外存到 Amazon OpenSearch Service"
+      },
+      {
+        "id": "C",
+        "text": "把商品資料搬到 Amazon Neptune Analytics"
+      },
+      {
+        "id": "D",
+        "text": "把向量另外存到 Amazon S3 Vectors"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "pgvector 讓現有的 PostgreSQL 資料庫能直接儲存與搜尋向量。",
+      "correctRationale": "pgvector 是 PostgreSQL 的擴充套件。啟用後，向量和商品、庫存資料放在同一個資料庫，用 SQL 就能同時查詢，不必新增其他服務。",
+      "optionRationales": {
+        "A": "正確。沿用現有資料庫，關聯式條件與向量比對可以寫在同一個查詢。",
+        "B": "搜尋能力很強，但要多維護一個服務，也無法和庫存資料寫在同一個 SQL 查詢。",
+        "C": "適合分析複雜的關係，這裡沒有這個需求，還要搬移資料。",
+        "D": "保存向量的成本低，但向量和庫存資料分開存放，不符合同一個查詢的要求。"
+      },
+      "commonTrap": "服務功能強不代表最合適。題目寫明「不想再維護另一個資料庫」，就先看現有的資料庫能不能做到。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "向量要存在哪裡",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Vector database options",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Prescriptive Guidance: Vector database comparison",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-comparison.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "向量儲存",
+      "pgvector"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0011",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "團隊想改善基礎模型在特定任務上的表現。如果依所需資源與成本由低到高依序嘗試，下列哪一個順序最合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "RAG、微調、提示工程、從頭預訓練"
+      },
+      {
+        "id": "B",
+        "text": "提示工程、RAG、微調、從頭預訓練"
+      },
+      {
+        "id": "C",
+        "text": "微調、提示工程、從頭預訓練、RAG"
+      },
+      {
+        "id": "D",
+        "text": "從頭預訓練、微調、RAG、提示工程"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "先用提示工程，再考慮 RAG，接著是微調，最後才是從頭預訓練。",
+      "correctRationale": "提示工程馬上可以調整，花費最少；RAG 要建立檢索流程，但不必訓練；微調需要標註資料與訓練費；從頭預訓練需要大量資料、運算與專業團隊。",
+      "optionRationales": {
+        "A": "提示工程的花費最少，應該排在最前面，而不是在微調之後。",
+        "B": "正確。從花費最少的方法開始，前一步不夠好才往下一步走。",
+        "C": "微調要準備資料並付訓練費，不適合當第一步。",
+        "D": "順序剛好相反，從頭預訓練是成本最高的選擇。"
+      },
+      "commonTrap": "不要看到「提升表現」就直接選微調。沒有先試提示工程與 RAG，常常是多花錢。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "客製化方法的成本取捨",
+    "sources": [
+      {
+        "title": "Generative AI Lens: Learn when to customize models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "客製化",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0012",
+    "domain": "F3",
+    "task": "F31",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一家公司讓 AI 代理自動處理退款。管理者擔心代理執行過久使費用失控，也擔心退錯大額款項。下列哪些設計最能回應這兩項擔憂？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "縮短代理的指示，減少每次的輸入 token"
+      },
+      {
+        "id": "B",
+        "text": "設定執行時間上限等停止條件"
+      },
+      {
+        "id": "C",
+        "text": "給代理管理員權限，避免流程中斷"
+      },
+      {
+        "id": "D",
+        "text": "大額退款先交由人員核准再執行"
+      },
+      {
+        "id": "E",
+        "text": "調高 temperature，讓代理多嘗試做法"
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "summary": "用停止條件控制執行時間與費用，用人員核准把關高風險動作。",
+      "correctRationale": "代理會反覆呼叫模型與工具，設定時間上限等停止條件，才能限制最多花多少。退款難以復原而且金額大，應該在執行前由人員核准。",
+      "optionRationales": {
+        "A": "每次能省一點輸入費用，但擋不住代理一直執行，也無法避免退錯款。",
+        "B": "正確。到達上限就停止，可以預估代理最多花費多少時間與費用。",
+        "C": "權限過大會放大出錯的後果，應該只給完成任務所需的最小權限。",
+        "D": "正確。高風險或難以復原的動作，先由人員確認可以減少損失。",
+        "E": "會讓行為更難預測，也可能增加嘗試次數與費用。"
+      },
+      "commonTrap": "不必每個動作都要人核准，否則會拖慢流程。依風險與能不能復原來分級，才兼顧效率與安全。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "AI 代理的角色",
+    "sources": [
+      {
+        "title": "Generative AI Lens: Create stopping conditions to control long-running workflows",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost05-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Agentic AI Lens: Establish tiered human oversight and approval workflows",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentrel02-bp05.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AI 代理",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0013",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一個購物網站每秒有大量搜尋，要求低延遲，並希望在同一個平台支援商品名稱的全文檢索、語意相近的向量搜尋，以及搜尋紀錄的分析。哪一項服務最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon S3 Vectors"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Neptune Analytics"
+      },
+      {
+        "id": "C",
+        "text": "Amazon OpenSearch Service"
+      },
+      {
+        "id": "D",
+        "text": "Amazon RDS for PostgreSQL"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "高頻查詢加上全文檢索、向量搜尋與分析，選擇 Amazon OpenSearch Service。",
+      "correctRationale": "Amazon OpenSearch Service 是搜尋與分析引擎，可以在同一個平台結合全文檢索與向量搜尋，也能擴充節點應付大量而且低延遲的查詢。",
+      "optionRationales": {
+        "A": "保存大量向量的成本低，但主要適合不頻繁的查詢，和每秒大量搜尋的需求不符。",
+        "B": "專長是圖形關係的分析，這裡要的是搜尋與紀錄分析。",
+        "C": "正確。全文檢索、向量搜尋與分析都是它的強項，也適合高頻查詢。",
+        "D": "適合把向量和關聯式資料放在一起查，大量全文檢索與紀錄分析不是它的主要用途。"
+      },
+      "commonTrap": "多種服務都能存向量，要看題目還要求什麼：關鍵字與分析看 OpenSearch，SQL 看 PostgreSQL，關係看 Neptune。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "向量要存在哪裡",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: Vector database options",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "AWS Prescriptive Guidance: Vector database comparison",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-comparison.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "向量儲存",
+      "Amazon OpenSearch Service"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0014",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "下列哪一個需求最適合採用 AI 代理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每晚依固定的順序讀取銷售檔案、產生摘要並寄給主管"
+      },
+      {
+        "id": "B",
+        "text": "把英文的產品說明書翻譯成繁體中文的版本"
+      },
+      {
+        "id": "C",
+        "text": "依客戶需求查詢多個系統，判斷下一步並完成換貨"
+      },
+      {
+        "id": "D",
+        "text": "依員工手冊的內容，回答特別休假的相關規定"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "需要依情況決定步驟並操作多個系統的任務，最適合用 AI 代理。",
+      "correctRationale": "AI 代理能把目標拆成步驟、選擇工具，再依每一步的結果決定接下來怎麼做。換貨流程要查多個系統，還會因客戶狀況而改變，正好需要這種能力。",
+      "optionRationales": {
+        "A": "步驟固定，用一般的自動化工作流程就能完成，也比較好預測。",
+        "B": "單次呼叫模型就能翻譯，不需要規劃步驟或操作系統。",
+        "C": "正確。步驟不固定，又要呼叫多個系統採取行動，是代理的典型用途。",
+        "D": "只是查文件回答問題，用 RAG 就足夠。"
+      },
+      "commonTrap": "步驟多不代表需要代理。關鍵是步驟會不會依情況改變，以及需不需要採取行動。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "comparison",
+    "lessonSection": "AI 代理的角色",
+    "sources": [
+      {
+        "title": "AWS: What are AI Agents?",
+        "url": "https://aws.amazon.com/what-is/ai-agents/",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "AI 代理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0015",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "一個大型模型能準確分類客訴，但每天要處理數百萬則，延遲與費用都太高。團隊想要較小、較快的模型，品質要盡量接近原本的大模型，手上卻幾乎沒有標註資料。哪一種做法最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用 Amazon Bedrock Knowledge Bases 讓大模型檢索過去的客訴"
+      },
+      {
+        "id": "B",
+        "text": "在 Amazon SageMaker AI 上從頭預訓練一個小模型"
+      },
+      {
+        "id": "C",
+        "text": "直接換成小模型並調高 temperature，讓分類更有彈性"
+      },
+      {
+        "id": "D",
+        "text": "用 Amazon Bedrock 的模型蒸餾，以大模型當教師訓練小模型"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "模型蒸餾能把大模型在特定任務上的能力，轉移給更小、更快、更便宜的模型。",
+      "correctRationale": "在 Amazon Bedrock 中，教師模型會依提供的提示產生回應，再用這些回應微調學生模型，所以不必先準備大量人工標註資料。",
+      "optionRationales": {
+        "A": "仍然使用大模型，還會加長提示，延遲與費用不會因此降低。",
+        "B": "需要大量資料與運算，和缺少資料、想節省成本的條件不合。",
+        "C": "調高 temperature 會讓分類結果更不穩定，也不會提升小模型的能力。",
+        "D": "正確。由大模型產生訓練資料，學生模型在這個任務上可以接近教師的表現。"
+      },
+      "commonTrap": "蒸餾的目的是「變小、變快、變便宜」。如果題目要的是補充最新知識，答案會是 RAG。"
+    },
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "客製化方法的成本取捨",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Customize a model with distillation in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "蒸餾",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0016",
+    "domain": "F3",
+    "task": "F31",
+    "type": "multiple-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "關於輸入與輸出長度，下列哪些敘述正確？（選出 2 個）",
+    "options": [
+      {
+        "id": "A",
+        "text": "提示愈長，每次呼叫計費的輸入 token 通常愈多"
+      },
+      {
+        "id": "B",
+        "text": "調低回應長度上限後，模型會自動把答案濃縮到上限內"
+      },
+      {
+        "id": "C",
+        "text": "調高回應長度上限，可以讓模型讀進更長的文件"
+      },
+      {
+        "id": "D",
+        "text": "調低回應長度上限，會讓每次回應的用詞更一致"
+      },
+      {
+        "id": "E",
+        "text": "到達回應長度上限時會停止輸出，內容可能不完整"
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "summary": "長提示會增加輸入 token；回應長度上限只負責停止輸出。",
+      "correctRationale": "依 token 計價時，輸入與輸出都會算錢。回應長度上限是硬性的停止點，不會改變模型怎麼組織內容，所以可能話沒說完就停了。",
+      "optionRationales": {
+        "A": "正確。提示中的說明、範例與文件都會算進輸入 token。",
+        "B": "上限不會讓模型主動精簡，想要短的回答要在提示中說明。",
+        "C": "一次能讀多長由上下文視窗決定，不是由回應長度上限決定。",
+        "D": "用詞是否一致主要受 temperature、Top P、Top K 影響。",
+        "E": "正確。模型產生到上限就會停止，句子可能中斷。"
+      },
+      "commonTrap": "「上限」和「要求精簡」是兩件事。控制成本時，通常兩種方法一起用。"
+    },
+    "difficultyTier": "basic",
+    "questionType": "concept",
+    "lessonSection": "推論參數如何影響回應",
+    "sources": [
+      {
+        "title": "Generative AI Lens: Control model response length",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp02.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Generative AI Lens: Optimize prompt token length",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp01.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock User Guide: Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "推論參數",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "original-F31-0017",
+    "domain": "F3",
+    "task": "F31",
+    "type": "single-choice",
+    "origin": "original",
+    "copyrightStatus": "original",
+    "guideVersion": "AIF-C01 v1.2",
+    "stem": "某團隊在每次的提示中放入許多範例，品質已經達標。主管想知道這種情境學習的做法和微調相比，成本結構有什麼不同。下列哪一項說明正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "情境學習不必付訓練費，但範例每次都會計入輸入 token"
+      },
+      {
+        "id": "B",
+        "text": "情境學習要先付一筆訓練費，之後每次呼叫的輸入 token 會變少"
+      },
+      {
+        "id": "C",
+        "text": "兩者都會改變模型參數，因此都要付自訂模型的儲存費"
+      },
+      {
+        "id": "D",
+        "text": "兩者都依標註資料的筆數收費，和呼叫的次數沒有關係"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "情境學習把成本放在每次呼叫，微調則要先付訓練費。",
+      "correctRationale": "情境學習只是把範例寫進提示，模型沒有改變，所以沒有訓練費；但範例每次都要送出，呼叫愈多，累積的輸入費用愈高。",
+      "optionRationales": {
+        "A": "正確。範例是提示的一部分，每次呼叫都會重複計費。",
+        "B": "這是微調的成本特性，不是情境學習的。",
+        "C": "情境學習不會改變模型參數，也不會產生需要儲存的自訂模型。",
+        "D": "Amazon Bedrock 的微調訓練費依處理的 token 數計算；情境學習的費用則和呼叫次數有關。"
+      },
+      "commonTrap": "「不用訓練」不等於「比較便宜」。呼叫量很大時，長提示的累積費用可能很可觀。"
+    },
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "客製化方法的成本取捨",
+    "sources": [
+      {
+        "title": "Amazon Bedrock User Guide: Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "title": "Generative AI Lens: Optimize prompt token length",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp01.html",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "authoring": "ai-drafted",
+    "tags": [
+      "情境學習",
+      "微調",
+      "成本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-23"
+  }
+]
