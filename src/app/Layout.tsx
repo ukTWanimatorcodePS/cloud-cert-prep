@@ -21,7 +21,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { allTasks, exams, examTag } from '../content';
-import { APP_VERSION, SITE_NAME } from '../config/project';
+import { APP_VERSION, SITE_NAME, SITE_TAGLINE } from '../config/project';
 import { TutorChat } from '../components/TutorChat';
 import { useModalFocus } from '../components/useModalFocus';
 import { db } from '../data/db';
@@ -60,7 +60,7 @@ function Brand({ small }: { small?: boolean }) {
       </div>
       <div className="min-w-0">
         <div className={`font-extrabold tracking-tight ${small ? 'text-base' : 'text-lg'}`}>{SITE_NAME}</div>
-        {!small && <div className="text-[0.7rem] text-muted">讀講義・練題・補強</div>}
+        {!small && <div className="text-[0.7rem] text-muted">{SITE_TAGLINE}</div>}
       </div>
     </div>
   );

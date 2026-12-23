@@ -19,7 +19,7 @@ items.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 const body = items.map((i) => `${i.name} ${i.version}\n授權：${i.license ?? '未標示'}\n\n${i.text || '（套件未附授權全文，以上列授權名稱為準）'}`);
 writeFileSync(
   'public/third-party-licenses.txt',
-  `AWS 雲端證照備考室使用的第三方套件與授權\n由 npm run licenses 自動產生，共 ${items.length} 個套件。\n\n${'='.repeat(72)}\n${body.join(`\n\n${'='.repeat(72)}\n`)}\n`,
+  `雲端證照備考室使用的第三方套件與授權\n由 npm run licenses 自動產生，共 ${items.length} 個套件。\n\n${'='.repeat(72)}\n${body.join(`\n\n${'='.repeat(72)}\n`)}\n`,
 );
 console.log(`已寫入 ${items.length} 個套件；未附全文：${items.filter((i) => !i.text).map((i) => i.name).join('、') || '無'}`);
 console.log([...new Set(items.map((i) => i.license))].join('、'));

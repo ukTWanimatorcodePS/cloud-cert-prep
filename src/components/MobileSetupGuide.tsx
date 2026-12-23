@@ -21,7 +21,7 @@ export function MobileSetupGuide({ presetId, open, hasKeyPage }: { presetId: str
           <li>向這個服務的提供者取得 API 位址、模型名稱與金鑰（各服務的驗證方式不同），再填到下方欄位。</li>
         )}
         <li>
-          回到本站：切換回「AWS 雲端證照備考室」這個分頁。Android 的 Chrome 通常在網址列旁有分頁按鈕（顯示數字的方框）；iPhone 的 Safari 請開啟分頁總覽，若沒看到分頁圖示，先點「更多」。
+          回到本站：切換回「雲端證照備考室」這個分頁。Android 的 Chrome 通常在網址列旁有分頁按鈕（顯示數字的方框）；iPhone 的 Safari 請開啟分頁總覽，若沒看到分頁圖示，先點「更多」。
           <span className="text-muted">請保留本站分頁不要關閉；若手機重新載入網頁，尚未儲存的內容可能需要重填。</span>
         </li>
         <li>點進「API 金鑰」欄位，長按後選「貼上」；若沒有出現，可使用鍵盤提供的貼上功能。</li>

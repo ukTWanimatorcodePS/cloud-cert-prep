@@ -4,20 +4,20 @@
 
 ## 現況
 
-- 八個批次都已合併到本機 `main`。沒有遠端 repo，沒有推送或公開。
+- 八個批次都已合併到本機 `main`。遠端是私人 repo `ukTWanimatorcodePS/cloud-cert-prep`（2026-12-24 上傳），網站還沒公開。
+- 使用者於 2026-12-24 決定用 GitHub Pages 上線，讓網址點了就能用：<https://uktwanimatorcodeps.github.io/cloud-cert-prep/>。不讓搜尋引擎收錄（`index.html` 的 `noindex`）。repo 改 Public 與開啟 Pages 由使用者操作。本機也可用 `scripts/start-local.cmd` 開啟。
+- **不可直接推送 `main`**：舊提交含本機使用者名稱。要更新遠端時，用 `git commit-tree "main^{tree}" -p publish -m "<說明>"` 建立提交，把本機 `publish` 分支指過去，再執行 `git push origin publish:main`。每次推送前都要使用者同意。
 - 內容 28 份講義、418 題。`check-content.mjs` 0 錯誤、0 警告；型別檢查、lint、建置、319 項單元測試通過；E2E 78 項通過、8 項略過（要設 `PW_CHANNEL=msedge` 使用系統 Edge）。E2E 在改名與內容修正後重跑過（2026-12-23）。
 - 已用正式內容開過網站：28 份講義頁都正常顯示，練題與解析正常。兩張證照的練題與模擬考都已開放並實際試過。
 
 ## 交叉複查（已完成）
 
 - 418 題全部為 `ai-checked`，28 份講義查完並修正。做法與結果見 `docs/reviews/CODEX.md`。
-- 網站已改名為「AWS 雲端證照備考室」（使用者於 2026-12-23 決定）。「與 AWS 無關，也未經 AWS 認可」的聲明保留，不使用 AWS 標誌，儲存名稱前綴 `aws-cert-` 不變。
+- 網站名稱是「雲端證照備考室」，副標題「適用於 AWS AIF-C01、SAA-C03 考試」。曾短暫改名加上 AWS，因不符 AWS 商標指引第 7 條而改回，不要再把 AWS 放進名稱。儲存名稱前綴 `aws-cert-` 不變。
 
 ## 上線前還缺
 
-- `src/config/project.ts` 的 `REPO_URL`（網站的聯絡管道），要等使用者同意建立公開 repo。
 - 用真的螢幕報讀軟體測試，要由人操作。
-- 查 AWS 商標使用規定，再由使用者決定名稱能否公開使用。
 - 21 項合規逐條狀態在 `docs/reviews/SITE.md`。
 
 ## 注意

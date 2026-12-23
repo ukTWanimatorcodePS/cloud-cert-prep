@@ -3,15 +3,16 @@
 /** 網站版本（與 package.json 的 version 一致；單元測試會檢查） */
 export const APP_VERSION = '0.1.0';
 
-/** 網站名稱（使用者於 2026-12-23 決定）。AWS 只用來說明證照範圍；畫面、條款與 README 都要保留「與 AWS 無關，也未經 AWS 認可」 */
-export const SITE_NAME = 'AWS 雲端證照備考室';
+/** 網站名稱。AWS 商標指引第 7 條：不可把 AWS 放進產品或服務名稱 */
+export const SITE_NAME = '雲端證照備考室';
+/** 副標題。格式依 AWS 商標指引第 13 條：自己的品牌＋適用於＋AWS 名稱 */
+export const SITE_TAGLINE = '適用於 AWS AIF-C01、SAA-C03 考試';
 
 /**
- * 【待填】公開的 GitHub repo 網址，格式：https://github.com/<帳號>/<repo>（結尾不加斜線）。
- * 遠端 repo 還沒建立，所以先留 null：畫面不顯示「回報錯誤」等連結，也不會有壞連結。
- * 公開部署前一定要填；`npm run check:release` 會檢查，部署流程沒通過就不會發布。
+ * 公開的 GitHub repo 網址（結尾不加斜線），用於聯絡與「回報錯誤」連結。
+ * 設為 null 時畫面不顯示連結；`npm run check:release` 會擋下部署。
  */
-export const REPO_URL: string | null = null;
+export const REPO_URL: string | null = 'https://github.com/ukTWanimatorcodePS/cloud-cert-prep';
 
 /** 營運者的公開名稱（GitHub 帳號）；不放電子郵件或地址 */
 export const OPERATOR = 'ukTWanimatorcodePS';

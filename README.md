@@ -1,4 +1,6 @@
-# AWS 雲端證照備考室
+# 雲端證照備考室
+
+適用於 AWS AIF-C01、SAA-C03 考試：<https://uktwanimatorcodeps.github.io/cloud-cert-prep/>
 
 準備兩張 AWS 證照的免費中文備考網站：讀講義 → 練題 → 看解析 → 訂正錯題 → 模擬考。
 
@@ -7,7 +9,7 @@
 
 > 個人製作的獨立學習工具，**與 Amazon Web Services（AWS）無關，也未經 AWS 贊助、認可或授權**。講義與題目全部自編，不收錄考古題、外流題或官方練習題。考試規則以[官方考試指南](https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html)為準。
 
-**狀態：尚未公開，講義與題目撰寫中。** 沒有內容的單元會顯示「準備中」，草稿不會出題。更新內容見 [CHANGELOG.md](CHANGELOG.md)。
+**狀態：** 28 份講義、418 題，由 AI 撰寫、另一個 AI 複查，尚未經真人專家審核。更新內容見 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 功能
 

@@ -41,9 +41,9 @@ export default function StatsPage() {
       correct: a.correct ? 1 : 0,
       timeSec: Math.round(a.timeMs / 1000),
     }));
-    downloadText(`AWS雲端證照備考室_${getExam(exam).code}_作答紀錄_${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows, Object.keys(rows[0] ?? { answeredAt: '' })), 'text/csv');
+    downloadText(`雲端證照備考室_${getExam(exam).code}_作答紀錄_${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows, Object.keys(rows[0] ?? { answeredAt: '' })), 'text/csv');
   };
-  const exportJson = async () => downloadText(`AWS雲端證照備考室_備份_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(await exportBackup(), null, 2));
+  const exportJson = async () => downloadText(`雲端證照備考室_備份_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(await exportBackup(), null, 2));
 
   return (
     <>

@@ -152,7 +152,7 @@ export function SettingsPage() {
             <button
               type="button"
               className="btn"
-              onClick={async () => downloadText(`AWS雲端證照備考室_備份_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(await exportBackup(), null, 2))}
+              onClick={async () => downloadText(`雲端證照備考室_備份_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(await exportBackup(), null, 2))}
             >
               <Download size={16} /> 匯出 JSON
             </button>
